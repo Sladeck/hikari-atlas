@@ -23,3 +23,6 @@ npm-debug.log*
 .env.*
 .vscode/
 .idea/
+
+# download counts written by nginx in production (nginx.conf, location = /dl)
+logs/

@@ -2,6 +2,7 @@
 import { ref, watch, onMounted, onBeforeUnmount, computed } from 'vue'
 import Icon from './Icon.vue'
 import { lang, t } from '../i18n.js'
+import { countDownload } from '../downloads.js'
 
 const props = defineProps({ items: Array, index: Number })
 const emit = defineEmits(['close', 'go'])
@@ -83,7 +84,7 @@ function tapImage() { if (touch) showUi.value = !showUi.value; else poke() }
         <div class="nav">
           <button type="button" class="ctl" :aria-label="t('prevImage')" @click="go(-1)"><Icon name="prev" /></button>
           <button type="button" class="ctl" :aria-label="t('nextImage')" @click="go(1)"><Icon name="next" /></button>
-          <a class="ctl" :href="`${base}wallpapers/full/${item.file}_${item.kind}.png`" :download="`hikari-${item.file}-${item.kind}.png`"><Icon name="download" />{{ t('download') }}</a>
+          <a class="ctl" :href="`${base}wallpapers/full/${item.file}_${item.kind}.png`" :download="`hikari-${item.file}-${item.kind}.png`" @click="countDownload(`${item.file}_${item.kind}`)"><Icon name="download" />{{ t('download') }}</a>
           <button ref="closeBtn" type="button" class="ctl" @click="emit('close')"><Icon name="close" />{{ t('close') }}</button>
         </div>
       </div>

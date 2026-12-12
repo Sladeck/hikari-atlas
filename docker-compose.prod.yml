@@ -8,6 +8,9 @@ services:
       context: .
       dockerfile: Dockerfile.prod
     restart: always
+    # download counts (nginx.conf, location = /dl), kept on the host across rebuilds
+    volumes:
+      - ./logs:/var/log/hikari
     networks:
       - web
     labels:

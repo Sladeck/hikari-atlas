@@ -5,6 +5,7 @@
 import { SIZES } from '../sizes.js'
 import Icon from './Icon.vue'
 import { lang, t } from '../i18n.js'
+import { countDownload } from '../downloads.js'
 defineProps({ w: { type: Object, required: true }, flip: { type: Boolean, default: false } })
 defineEmits(['view'])
 const base = import.meta.env.BASE_URL
@@ -30,10 +31,10 @@ const base = import.meta.env.BASE_URL
       <h3 :class="{ ja: lang === 'ja' }">{{ w.name }}</h3>
       <p>{{ w.note }}</p>
       <div class="dl">
-        <a class="ctl" :href="`${base}wallpapers/full/${w.file}_phone.png`" :download="`hikari-${w.file}-phone.png`">
+        <a class="ctl" :href="`${base}wallpapers/full/${w.file}_phone.png`" :download="`hikari-${w.file}-phone.png`" @click="countDownload(`${w.file}_phone`)">
           <Icon name="download" />{{ t('phone') }} <span class="mono">1290×2796 · {{ SIZES[`${w.file}_phone`] }} MB</span>
         </a>
-        <a class="ctl" :href="`${base}wallpapers/full/${w.file}_desktop.png`" :download="`hikari-${w.file}-desktop.png`">
+        <a class="ctl" :href="`${base}wallpapers/full/${w.file}_desktop.png`" :download="`hikari-${w.file}-desktop.png`" @click="countDownload(`${w.file}_desktop`)">
           <Icon name="download" />{{ t('desktop') }} <span class="mono">3840×2160 · {{ SIZES[`${w.file}_desktop`] }} MB</span>
         </a>
       </div>

@@ -7,3 +7,5 @@ dist
 pipeline
 *.md
 .env*
+# download counts, mounted at runtime
+logs

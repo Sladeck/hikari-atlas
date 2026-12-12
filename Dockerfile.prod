@@ -14,5 +14,16 @@ RUN npm run build
 FROM nginx:stable-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
+# Download counts: the log's folder (docker-compose.prod.yml mounts ./logs there so it outlives the
+# container), the ids nginx accepts ("POST:fuji_phone" 1; for each PNG in wallpapers/full), njs for the
+# visitor codes (nginx/downloads.js, loaded by nginx.conf; the module ships with the image), and the
+# script that makes their secret at each start
+COPY nginx/downloads.js /etc/nginx/downloads.js
+COPY nginx/download-secret.sh /docker-entrypoint.d/40-download-secret.sh
+RUN mkdir -p /var/log/hikari \
+ && ls /usr/share/nginx/html/wallpapers/full | sed -n 's/^\([a-z0-9_]*\)\.png$/"POST:\1" 1;/p' > /etc/nginx/download-ids.map \
+ && test -s /etc/nginx/download-ids.map \
+ && chmod 755 /docker-entrypoint.d/40-download-secret.sh \
+ && sed -i '1i load_module modules/ngx_http_js_module.so;' /etc/nginx/nginx.conf
 
 EXPOSE 80
