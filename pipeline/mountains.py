@@ -22,7 +22,7 @@ import numpy as np
 import tifffile
 from scipy.ndimage import gaussian_filter
 import fuji as F
-from common import dl, DESKTOP, PHONE
+from common import dl, save, DESKTOP, PHONE
 
 HALF = 0.2                                              # window around the summit, degrees
 PEAKS = {
@@ -74,11 +74,15 @@ VIEWS["hotaka"]["side"]["desktop"]["half"] = 13
 
 if __name__ == "__main__":
     import fuji_ridges
+    bare = "--bare" in sys.argv                         # the side views without labels or caption, for export_particles.py
     for n in [a for a in sys.argv[1:] if not a.startswith("--")] or list(PEAKS):
         M = load(n)
         print(n, f"model summit {np.nanmax(M.smooth):.0f} m")
         for (W, H), kind in ((DESKTOP, "desktop"), (PHONE, "phone")):
             v = VIEWS[n]["side"][kind]
+            if bare:
+                save(fuji_ridges.render(W, H, None, M, v, bare=True), f"out/{n}_side_bare_{kind}.png")
+                continue
             fuji_ridges.render(W, H, f"out/{n}_side_{kind}.png", M, v,
                                text=(f"{M.jp}  {M.en} from the east", f"The range as layered skylines "
                                      f"{v['step'] * 1000:.0f} m apart, true vertical scale  ·  Copernicus DEM"))

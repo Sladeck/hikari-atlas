@@ -2,7 +2,7 @@
 // header on phones), remembered per browser, and first guessed from the browser's own language.
 // Interface strings live here; chapter text in English is in sections.js, in Japanese in sections.ja.js.
 import { ref, watch, computed } from 'vue'
-import { SECTIONS } from './sections.js'
+import { SECTIONS, SUBJECTS } from './sections.js'
 import { JA } from './sections.ja.js'
 
 const KEY = 'hikari-lang'
@@ -34,12 +34,17 @@ const UI = {
     chapters: 'Chapters',
     allChapters: 'All chapters',
     heads: ['Type', 'Destination', 'Record'],
+    prevScene: (title) => `Previous: ${title}`,
+    nextScene: (title) => `Next: ${title}`,
+    pauseTour: 'Pause the slideshow',
+    playTour: 'Play the slideshow',
+    stops: (subject) => `${subject}: chapters`,
     preview: 'Chapter preview',
     open: (t) => `Open ${t}`,
     count: (n) => `${n} wallpapers`,
     wallpapers: 'Wallpapers',
     countLine: (n) => `${n} PNG · desktop 3840×2160 · phone 1290×2796`,
-    jump: 'Jump to a wallpaper',
+    jump: 'The wallpapers',
     how: "How it's made",
     sources: 'Sources',
     next: 'Next',
@@ -98,12 +103,17 @@ const UI = {
     chapters: '目次',
     allChapters: 'すべての章',
     heads: ['種別', '行先', '記録'],
+    prevScene: (title) => `前へ：${title}`,
+    nextScene: (title) => `次へ：${title}`,
+    pauseTour: 'スライドショーを一時停止',
+    playTour: 'スライドショーを再生',
+    stops: (subject) => `${subject}の章`,
     preview: '章のプレビュー',
     open: (t) => `${t}を開く`,
     count: (n) => `壁紙 ${n}枚`,
     wallpapers: '壁紙',
     countLine: (n) => `PNG ${n}枚 · デスクトップ 3840×2160 · スマートフォン 1290×2796`,
-    jump: '壁紙へ移動',
+    jump: '壁紙',
     how: '作り方',
     sources: '出典',
     next: '次の章',
@@ -160,13 +170,31 @@ function inJapanese(s) {
     ...s, ...j,
     kind: s.kind.jp,
     scene: { ...s.scene, ...j.scene },
+    more: (s.more || []).map((m, k) => ({ ...m, ...j.more?.[k] })),
     scale: { ...s.scale, ...j.scale },
-    wallpapers: s.wallpapers.map((w) => ({ ...w, name: w.jp, note: j.notes[w.file] })),
+    ...grouped(s, s.wallpapers.map((w) => ({ ...w, name: w.jp, note: j.notes[w.file] })), 'jp'),
   }
 }
 function inEnglish(s) {
-  return { ...s, kind: s.kind.en, wallpapers: s.wallpapers.map((w) => ({ ...w, name: w.en })) }
+  return { ...s, kind: s.kind.en, ...grouped(s, s.wallpapers.map((w) => ({ ...w, name: w.en })), 'en') }
+}
+// the chapter page's tabs: the chapter's groups (each wallpaper its own, if it has none), and the
+// wallpapers in tab order
+function grouped(s, wallpapers, key) {
+  const by = Object.fromEntries(wallpapers.map((w) => [w.file, w]))
+  const groups = (s.groups || s.wallpapers.map((w) => ({ id: w.file, en: w.en, jp: w.jp, files: [w.file] })))
+    .map((g) => ({ id: g.id, name: g[key], items: g.files.map((f) => by[f]) }))
+  return { groups, wallpapers: groups.flatMap((g) => g.items) }
 }
 const BOTH = { en: SECTIONS.map(inEnglish), ja: SECTIONS.map(inJapanese) }
 export const sections = computed(() => BOTH[lang.value])
 export const local = (s) => sections.value.find((x) => x.id === s.id)
+
+// the subjects in the current language, each with its chapters (as `sections` gives them), its light
+// and record taken from its first chapter, and `start`, that chapter's index in SECTIONS
+export const subjects = computed(() => SUBJECTS.map((g) => {
+  const chapters = sections.value.filter((x) => x.subject === g.id)
+  return { ...g, name: g.name[lang.value], chapters, accent: chapters[0].accent, record: chapters[0].record,
+    start: SECTIONS.findIndex((x) => x.subject === g.id) }
+}))
+export const subjectOf = (id) => subjects.value.find((g) => g.chapters.some((c) => c.id === id))

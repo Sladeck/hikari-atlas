@@ -37,8 +37,8 @@ onBeforeUnmount(() => { tl?.kill(); io?.disconnect() })
 <template>
   <figure class="fuji" :aria-label="t('anim').fuji[0]">
     <picture ref="el" class="reveal" :style="{ '--sx': SX * 100 + '%', '--sy': SY * 100 + '%' }">
-      <source media="(max-width: 640px)" :srcset="`${base}wallpapers/preview/fuji_phone.webp`" />
-      <img :src="`${base}wallpapers/preview/fuji_desktop.webp`" alt="" width="1920" height="1080" />
+      <source media="(max-width: 640px)" :srcset="`${base}wallpapers/card/fuji_p516.webp`" />
+      <img :src="`${base}wallpapers/card/fuji_d1920.webp`" alt="" width="1920" height="1080" />
     </picture>
     <figcaption class="cap">{{ t('anim').fuji[1] }}</figcaption>
     <div class="counter mono">{{ elev }}</div>

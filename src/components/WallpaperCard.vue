@@ -1,6 +1,7 @@
 <script setup>
 // One wallpaper: the desktop render bleeding into the black page (no frame: the OLED idea is the
 // frame), the phone render inside a phone silhouette, then the note and downloads (phone first).
+// The pictures are wallpapers/card/, shrunk so their thin lines keep their light (publish.py shrink()).
 import { SIZES } from '../sizes.js'
 import Icon from './Icon.vue'
 import { lang, t } from '../i18n.js'
@@ -13,11 +14,15 @@ const base = import.meta.env.BASE_URL
   <article class="card" :class="{ flip }">
     <div class="shots">
       <button type="button" class="shot d" :aria-label="t('viewFull', w.name, t('desktop'))" @click="$emit('view', w.file, 'desktop')">
-        <img :src="`${base}wallpapers/preview/${w.file}_desktop.webp`" :alt="t('alt', w.name, t('desktop'))" width="1920" height="1080" loading="lazy" />
+        <img :src="`${base}wallpapers/card/${w.file}_d1920.webp`"
+             :srcset="`${base}wallpapers/card/${w.file}_d640.webp 640w, ${base}wallpapers/card/${w.file}_d960.webp 960w, ${base}wallpapers/card/${w.file}_d1920.webp 1920w`"
+             sizes="(max-width: 860px) 75vw, 60vw" :alt="t('alt', w.name, t('desktop'))" width="1920" height="1080" loading="lazy" />
       </button>
       <button type="button" class="shot p" :aria-label="t('viewFull', w.name, t('phone'))" @click="$emit('view', w.file, 'phone')">
         <span class="phone">
-          <img :src="`${base}wallpapers/preview/${w.file}_phone.webp`" :alt="t('alt', w.name, t('phone'))" width="516" height="1118" loading="lazy" />
+          <img :src="`${base}wallpapers/card/${w.file}_p516.webp`"
+               :srcset="`${base}wallpapers/card/${w.file}_p258.webp 258w, ${base}wallpapers/card/${w.file}_p516.webp 516w`"
+               sizes="(max-width: 860px) 22vw, 15vw" :alt="t('alt', w.name, t('phone'))" width="516" height="1118" loading="lazy" />
         </span>
       </button>
     </div>

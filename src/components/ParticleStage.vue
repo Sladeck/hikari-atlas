@@ -11,6 +11,7 @@ const props = defineProps({
   scenes: { type: Array, required: true },      // [{ file, threeD }]
   index: { type: Number, default: 0 },
   active: { type: Boolean, default: true },     // false while the stage is hidden: no frames drawn
+  move: { type: Object, default: () => ({ dir: 1, far: false }) },   // how to reach the next index (station.js)
 })
 const emit = defineEmits(['unsupported', 'ready'])
 const base = import.meta.env.BASE_URL
@@ -18,14 +19,14 @@ const canvas = ref(null)
 
 let gl, prog, raf = 0, io, ro, visible = true, intro = 0, startT = 0, loaded = false
 let N = 0, set = 'd', buffers = [], randBuf, aspectFrame = 16 / 9, W = 0, H = 0, dpr = 1
-let alive = true, uni = {}, attr = {}, morph, from = 0, to = 0
+let alive = true, uni = {}, attr = {}, morph, from = 0, to = 0, mv = { dir: 1, far: false }
 const m = { t: 1 }                                         // 0 = scene `from`, 1 = scene `to`
 const abort = new AbortController()
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const VS = `
 attribute vec3 aPos; attribute vec4 aCol; attribute vec3 bPos; attribute vec4 bCol; attribute float aRnd;
-uniform float uT, uTime, uCanvas, uFrame, uFit, uA3, uB3, uRot, uPx, uIntro;
+uniform float uT, uTime, uCanvas, uFrame, uFit, uA3, uB3, uRot, uPx, uIntro, uDir, uFar;
 varying vec4 vCol;
 const float PI = 3.14159265;
 vec2 fitFlat(vec2 p) {                 // fit the scene frame into the canvas, between cover (0) and contain (1)
@@ -52,7 +53,13 @@ void main() {
   vec2 p = mix(A.xy, B.xy, t);
   float swirl = sin(PI * t);
   float ang = aRnd * 6.2831 + uTime * 0.35;
-  p += vec2(cos(ang), sin(ang)) * swirl * (0.18 + 0.35 * fract(aRnd * 7.31));
+  p += vec2(cos(ang), sin(ang)) * swirl * (0.18 + 0.35 * fract(aRnd * 7.31)) * (1.0 - 0.6 * uFar);
+  // the way it goes: within a subject the cloud drifts a little the way it moves; into another
+  // subject it leaves by one side, like a train, and the new scene comes in from the other
+  float near = -uDir * 0.12 * swirl;
+  float u = t < 0.5 ? 2.0 * t : 2.0 * (1.0 - t);
+  float far = (t < 0.5 ? -uDir : uDir) * 2.6 * u * u;
+  p.x += mix(near, far, uFar);
   // opening: everything converges out of a wide ring of darkness
   float it = ease(clamp(uIntro * 1.5 - aRnd * 0.5, 0.0, 1.0));
   vec2 start = vec2(cos(aRnd * 91.0), sin(aRnd * 57.0)) * (1.6 + fract(aRnd * 13.0));
@@ -90,7 +97,7 @@ function setup() {
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE)       // light adds up, never paints over
   gl.clearColor(0, 0, 0, 1)
   // looked up once: the frame loop sets ten uniforms and rebinds two scenes 60 times a second
-  for (const n of ['uT', 'uTime', 'uCanvas', 'uFrame', 'uFit', 'uA3', 'uB3', 'uRot', 'uPx', 'uIntro', 'uGain']) uni[n] = gl.getUniformLocation(prog, n)
+  for (const n of ['uT', 'uTime', 'uCanvas', 'uFrame', 'uFit', 'uA3', 'uB3', 'uRot', 'uPx', 'uIntro', 'uGain', 'uDir', 'uFar']) uni[n] = gl.getUniformLocation(prog, n)
   for (const n of ['aPos', 'aCol', 'bPos', 'bCol', 'aRnd']) attr[n] = gl.getAttribLocation(prog, n)
   return true
 }
@@ -125,6 +132,7 @@ function frame(now) {
   gl.uniform1f(uni.uRot, (reduce ? 0 : time * 0.22) + 0.6)
   gl.uniform1f(uni.uPx, Math.max(1.4, Math.min(W, H) / 640 * 1.5) * dpr)
   gl.uniform1f(uni.uIntro, intro)
+  gl.uniform1f(uni.uDir, mv.dir); gl.uniform1f(uni.uFar, mv.far ? 1 : 0)
   gl.uniform1f(uni.uGain, set === 'd' ? 0.5 : 0.6)
   gl.clear(gl.COLOR_BUFFER_BIT)
   gl.drawArrays(gl.POINTS, 0, N)
@@ -134,13 +142,18 @@ function frame(now) {
 function go(i) {
   if (!buffers[i]) return want(i)
   if (i === to && m.t >= 1) return
+  // crossing into another subject, the light is off to the side for most of the move: restarting
+  // would snap a scene back into the middle, so it lands first and then goes on (done(), below)
+  if (mv.far && m.t < 1 && !reduce) return
   from = m.t < 0.5 ? from : to
   to = i
+  mv = props.move
   morph?.kill()
   if (reduce) { m.t = 1; from = to; return }
   m.t = 0
-  morph = gsap.to(m, { t: 1, duration: 1.9, ease: 'none' })
+  morph = gsap.to(m, { t: 1, duration: 1.9, ease: 'none', onComplete: done })
 }
+function done() { if (props.index !== to) go(props.index) }
 watch(() => props.index, (i) => { if (loaded) go(i) })
 
 async function get(url) {

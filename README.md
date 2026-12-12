@@ -9,7 +9,7 @@ every unlit pixel is exactly `#000000`, so OLED screens switch it off.
 
 | Chapter | What it shows | Wallpapers |
 |---|---|---|
-| 富士山 Mount Fuji and other summits | 10 m contours from above, as a 3D cloud of points and as ridge lines; beside it Kita-dake and Oku-hotaka-dake, the next highest | 7: Fuji ×3, Kita-dake and Oku-hotaka from the east and in ridge lines |
+| 富士山 Mount Fuji and other summits | 10 m contours from above, as a 3D cloud of points and as ridge lines; beside it Kita-dake and Oku-hotaka-dake, the next highest, and Mountains of light, the night lights from Tokyo to Osaka as ridges | 8: Fuji ×3, Kita-dake and Oku-hotaka from the east and in ridge lines, Mountains of light |
 | 地震 Earthquakes | 30,167 quakes of M4.5+ since 1973, size = magnitude, colour = depth | Japan + 6 regions, the plates in 3D, Tōhoku 2011 and Kumamoto 2016 sequences |
 | 火山 Volcanoes | 116 volcanoes and their eruptions from the Smithsonian GVP, coloured by time since the last one | 3: Japan, above the sinking plate, eruption stripes since 1600 |
 | 津波 Tsunami | The 2011 Tōhoku tsunami simulated from the shallow-water equations, striking Japan's coast (the animation) and crossing the Pacific, and the marks it left on Japan's coast | 3: the Pacific, how high it reached, how far inland on the Sendai plain |
@@ -38,13 +38,18 @@ npm run sizes                # after replacing wallpaper PNGs: refresh the sizes
   departure board (発車標, `DepartureBoard.vue`) of every chapter at the left of every page; only
   the pane beside it changes. Pages size themselves against the pane (container queries on `pane`),
   not the window.
+- **Subjects** (`SUBJECTS` in `src/sections.js`): the chapters grouped by what they show, Mountains,
+  Earthquakes, Water and sky, Seasons, Life. The board lists each subject with its chapters as
+  stops; a chapter page shows its subject's chapters as tabs (`SubjectTabs.vue`).
 - **Live stage** (`src/components/StageLayer.vue`, `ParticleStage.vue`): two phases. On the front
-  page (`HomePage.vue`) the stage is the page: pointing at a board row shows that chapter's
+  page (`HomePage.vue`) the stage is the page: pointing at a board stop shows that chapter's
   animation, rebuilding the same 36,000 points of light (22,000 on phones) into its scene (Fuji is
-  real 3D), and the board turns over by itself until touched (`src/station.js`). Clicking opens the
-  chapter's details. On a chapter page the board is plain navigation, and an arrow at the top left
-  of the content returns to the front page, which opens on that chapter. Without WebGL the stage
-  shows the chapters' still images instead.
+  real 3D). A chapter can have more scenes (`more`, Mountains has four). The tour plays every scene
+  in subject order by itself until touched (`src/station.js`); the arrows, the arrow keys and a
+  swipe step through them, and crossing into another subject sends the light out sideways. Phones
+  also get a row of subject chips under the stage. On a chapter page the board is plain
+  navigation, and the front page reopens on that chapter. Without WebGL the stage shows the
+  chapters' still images instead.
 - **Languages** (`src/i18n.js`): the whole site in English or Japanese, one at a time, from the
   EN / 日本語 switch (`LangSwitch.vue`) in the rail, or in the header on phones. Interface strings
   live in `i18n.js`; chapter text is in `src/sections.js` (English) and `src/sections.ja.js`
@@ -57,7 +62,8 @@ npm run sizes                # after replacing wallpaper PNGs: refresh the sizes
 - **Chapters** (`src/components/SectionPage.vue`, content in `src/sections.js`): a live animation
   per chapter (`src/components/anim/`), wallpaper gallery, fullscreen viewer, method and sources.
 - **Assets** (`public/`): `wallpapers/full` PNG downloads, `wallpapers/preview` and
-  `wallpapers/feature` WebP previews, `data/` and `particles/` binary data for the animations,
+  `wallpapers/feature` WebP previews, `wallpapers/card` the chapter pages' pictures and tab
+  thumbnails (shrunk so thin lines keep their light), `data/` and `particles/` binary data for the animations,
   `video/` the pre-rendered tsunami.
 - **Chapter pages**: the build writes a copy of `index.html` per chapter (`fuji.html`,
   `vite.config.js`), so chapter URLs (`/fuji`) answer 200; any other address answers a real 404
@@ -88,7 +94,8 @@ the two `export_*` scripts write the site's data straight into `public/data` and
 | `famous_typhoons.py` | Typhoon Vera (1959) and Hagibis (2019) | the same best track, Natural Earth coastline |
 | `fuji.py`, `fuji_points.py` | Fuji from above, in 3D | 30 m elevation model of Fuji |
 | `fuji_ridges.py` | Fuji's summit cone in ridge lines (works for any mountain) | the same model |
-| `mountains.py` | Kita-dake and Oku-hotaka-dake as layered skylines and ridge lines | Copernicus DEM GLO-30 |
+| `mountains.py` | Kita-dake and Oku-hotaka-dake as layered skylines and ridge lines (`--bare`: the skylines alone, for the front page) | Copernicus DEM GLO-30 |
+| `night_ridges.py` | Mountains of light: the night lights from Tokyo to Osaka as ridge lines | NASA Black Marble 2016 tile D1, the rivers.py land mask |
 | `sakura.py`, `sakura_map.py` | Sakura front chart and map | JMA first-bloom dates, Natural Earth coastline |
 | `sakura_stripes.py` | Sakura stripes | JMA first-bloom dates |
 | `kyoto.py` | Kyoto, 1,200 years | Kyoto peak-bloom dates since 812 (Aono et al., via Our World in Data) |
@@ -98,7 +105,7 @@ the two `export_*` scripts write the site's data straight into `public/data` and
 | `trains.py` | Railway views | 国土数値情報 railway data |
 | `night.py` | Japan at night views, and the nightfall layers for the animation | NASA Black Marble 2016 tile D1, the rivers.py land mask |
 | `export_web.py`, `export_particles.py` | Data for the site's animations | the renders and datasets above |
-| `publish.py` | Copies renders to `public/` and writes the gallery previews | the renders above |
+| `publish.py` | Copies renders to `public/` and writes the previews and the chapter pages' pictures (`--cards` rewrites them all) | the renders above |
 | `og.py` | The share card `public/og.png` (Fuji in ridge lines, 1200×630) | `fuji_ridges.py` |
 
 `common.py` holds the shared idea: light is *added* into a float buffer (never painted over),
@@ -150,7 +157,7 @@ the providers state them, and the credit to use.
 | [生物季節観測累年値](https://www.data.jma.go.jp/sakura/data/download_ruinenchi.html) (かえでの紅葉, いちょうの黄葉) | Japan Meteorological Agency | JMA content terms | Autumn leaves |
 | [Volcanoes of the World](https://volcano.si.edu/) | Global Volcanism Program, Smithsonian Institution (accessed October 2026) | Credit required | Volcanoes |
 | [国土数値情報 鉄道データ](https://nlftp.mlit.go.jp/ksj/) | Ministry of Land, Infrastructure, Transport and Tourism (国土交通省), via [paithiov909/jprailway](https://github.com/paithiov909/jprailway) | MLIT terms (CC BY 4.0 for 2020 and later, 商用可 before); jprailway CC BY 4.0 | Railways |
-| [Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/) (Suomi NPP VIIRS) | NASA Earth Observatory | NASA imagery, credit requested | Japan at night |
+| [Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/) (Suomi NPP VIIRS) | NASA Earth Observatory | NASA imagery, credit requested | Japan at night, Mountains of light |
 | [Solar position equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF) | NOAA Global Monitoring Laboratory | Public domain | Japan at night (nightfall) |
 | [Natural Earth](https://www.naturalearthdata.com/) coastline | Natural Earth | Public domain | Coastlines, the land mask |
 

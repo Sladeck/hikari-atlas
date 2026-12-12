@@ -2,13 +2,16 @@
 // The header's index (目次): one button that drops the departure board down under the header,
 // so every chapter is one tap away from any page without a bar of ten tabs.
 // A disclosure, not a modal: it closes on Escape, a click outside, or any navigation.
-import { ref, watch, onBeforeUnmount, nextTick } from 'vue'
+import { ref, computed, watch, onBeforeUnmount, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 import DepartureBoard from './DepartureBoard.vue'
-import { lang, t } from '../i18n.js'
+import { lang, t, sections } from '../i18n.js'
+import { selected } from '../station.js'
 
-defineProps({ sections: { type: Array, required: true } })           // chapters in the current language
 const route = useRoute()
+// a chapter page's own chapter; on the front page, the one the stage shows
+const here = computed(() => (route.path === '/' ? selected.value : sections.value.findIndex((s) => s.id === route.meta.section?.id)))
+const home = computed(() => route.path === '/')
 const open = ref(false)
 const root = ref(null), button = ref(null)
 
@@ -19,7 +22,7 @@ watch(open, async (v) => {
   if (v) {
     addEventListener('keydown', key); addEventListener('pointerdown', outside)
     await nextTick()
-    const r = root.value; (r?.querySelector('.row.router-link-active') || r?.querySelector('.row'))?.focus({ preventScroll: true })
+    const r = root.value; (r?.querySelector('.stop.router-link-active') || r?.querySelector('.stop.on') || r?.querySelector('.row'))?.focus({ preventScroll: true })
   } else { removeEventListener('keydown', key); removeEventListener('pointerdown', outside) }
 })
 watch(() => route.fullPath, () => close())
@@ -34,7 +37,14 @@ onBeforeUnmount(() => { removeEventListener('keydown', key); removeEventListener
     </button>
     <Transition name="drop">
       <div v-show="open" id="index-panel" class="panel">
-        <DepartureBoard :sections="sections" compact />
+        <DepartureBoard :selected="here" compact />
+        <!-- the front page has no footer on phones: its lines come with the index -->
+        <div v-if="home" class="foot-lines">
+          <p>{{ t('foot1')[0] }}<span class="mono">#000000</span>{{ t('foot1')[1] }}</p>
+          <p>{{ t('foot2') }}</p>
+          <p class="foot-tip">{{ t('foot3')[0] }}<a href="https://ko-fi.com/X6R328MF6B" target="_blank" rel="noopener">{{ t('foot3')[1] }}</a>{{ t('foot3')[2] }}</p>
+          <p class="foot-tip">{{ t('by')[0] }}<a href="https://gmmoulin.com" target="_blank" rel="noopener">{{ t('by')[1] }}</a></p>
+        </div>
       </div>
     </Transition>
   </div>
@@ -55,4 +65,6 @@ onBeforeUnmount(() => { removeEventListener('keydown', key); removeEventListener
 .drop-enter-active, .drop-leave-active { transition: opacity .3s var(--ease-out), transform .4s var(--ease-out), clip-path .45s var(--ease-out); }
 .drop-enter-from, .drop-leave-to { opacity: 0; transform: translateY(-6px); clip-path: inset(0 0 100% 0); }
 @media (max-width: 520px) { .panel { right: 0; width: 100vw; border-inline: 0; } }
+.foot-lines { display: grid; gap: 10px; padding: 20px var(--gutter) 28px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; font-weight: 300; }
+.foot-lines p { margin: 0; }
 </style>

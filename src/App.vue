@@ -56,7 +56,7 @@ watch([() => route.meta.section, () => route.meta.notFound, sections], ([s]) => 
         <span class="brand-name">{{ t('name') }}</span>
       </router-link>
       <LangSwitch class="top-lang" />
-      <IndexMenu v-if="route.path !== '/'" :sections="sections" />
+      <IndexMenu />
     </div>
   </header>
 
@@ -97,7 +97,7 @@ watch([() => route.meta.section, () => route.meta.notFound, sections], ([s]) => 
   .top.chapter .brand-mark { display: none; } }
 .top-lang { margin-left: auto; }
 /* a narrow phone fits the mark, the switch and the index on one line by dropping the wordmark */
-@media (max-width: 420px) { .top.chapter .brand-name { display: none; } }
+@media (max-width: 420px) { .top .brand-name { display: none; } }
 .page-enter-active, .page-leave-active { transition: opacity .35s ease, transform .35s ease; }
 .page-enter-from { opacity: 0; transform: translateY(12px); }
 .page-leave-to { opacity: 0; transform: translateY(-8px); }
@@ -120,7 +120,8 @@ watch([() => route.meta.section, () => route.meta.notFound, sections], ([s]) => 
 @media (max-width: 860px) {
   .shell { display: flex; flex-direction: column; }
   .side { position: static; align-self: stretch; height: auto; overflow: visible; border-right: 0; order: 1; }
-  .shell:not(.home) .side { display: none; }
+  /* the front page is one screen: the chips and the tour on the stage, the board in the header's index */
+  .shell .side, .shell.home .foot { display: none; }
   .layer { position: relative; align-self: stretch; }       /* a column flex item would shrink to its absolute children: 0 px */
   .foot { order: 2; }
 }

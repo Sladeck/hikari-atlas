@@ -28,6 +28,7 @@ export const router = createRouter({
   scrollBehavior(to, from, saved) {
     const pos = saved || { top: 0 }
     if (!from.matched.length) return pos                  // first load: nothing is leaving
+    if (to.path === from.path) return false              // a chapter's view tab (?v=): the page stays where it is
     return new Promise((resolve) => {
       const done = () => resolve(pos)
       entered = done

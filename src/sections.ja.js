@@ -124,6 +124,10 @@ export const JA = {
     title: '富士山と高峰',
     record: '3,776 m',
     scene: { title: '富士山と高峰', line: '光でできた富士山。すべての点が、山の本当の位置にある。標高1,000 mから山頂の3,776 mまで、ゆっくりと回る。' },
+    more: [
+      { title: '東から見た北岳', line: '日本で2番目に高い山頂、南アルプスの北岳（3,193 m）。山並みを約450 mおきの稜線の重なりで描いた。' },
+      { title: '光の山', line: '日本の街の夜の光を、高さとして読んだ。いちばん高い頂は東京。' },
+    ],
     lede: '富士山を光る等高線で描いた。10 mごとに1本、夏の朝焼けの赤富士の色で。裾は藍、斜面は紅、山頂の3,776 mは白。南東の山腹の切れ込みは、最後の噴火である1707年の宝永火口。その隣に、次に高い二つの山頂、南アルプスの北岳と北アルプスの奥穂高岳を、東から見て描いた。',
     facts: [
       ['3,776 m', '山頂'],
@@ -137,17 +141,20 @@ export const JA = {
       fuji_ridges: '円錐の断面を約150 mおきに、南から高さを誇張せずに重ねた。手前の線が後ろの線を隠す。火口の縁と、1707年の火口の縁にそびえる宝永山まで読み取れる近さ。',
       kitadake_side: '日本で2番目に高い山頂、南アルプスの北岳（3,193 m）。南隣には間ノ岳（3,190 m）。山並みを約450 mおきの稜線の重なりとして、東へ30 kmの位置から見た。',
       kitadake_ridges: '東から近づいて見た。線は東壁のふもとから始まる。断面は約150 mおき。山頂に近いほど明るくし、連なる山の中から頂が浮かび上がるようにした。',
-      hotaka_side: '北アルプスの最高峰、奥穂高岳（3,190 m）。北へ6 kmには槍ヶ岳（3,180 m）の穂先。槍・穂高の稜線を、東へ30 kmの位置から重なる断面で見た。',
+      hotaka_side: '北アルプスの最高峰、奥穂高岳（3,190 m）。北へ6 kmには槍ヶ岳（3,180 m）の穂先。槍・穂高の稜線を、東へ30 kmの位置から重なる断面で見た。スマートフォン版は奥穂高岳だけを描く。',
       hotaka_ridges: '東から見た、山頂下の涸沢カールから立ち上がる姿。断面は約150 mおき、山頂に近いほど明るい。',
+      night_ridges: '岩ではなく、街の光でできた山。東海道の夜の光を高さとして読み、太平洋側から約1.2 kmおきの稜線で描いた。左に大阪と京都、中央に名古屋、右の大きなドームが東京。都市のあいだの暗い山地が谷になる。スマートフォン版は東京だけを、関東平野と暗い東京湾の上に描く。',
     },
     method: [
       ['データ', '富士山周辺の1秒角（約30 m）の標高モデル。'],
       ['線', 'マーチングスクエア法で10 mごとに等高線を引き、100 mごとに少し明るくした。主役の円錐が際立つよう、低い丘は暗くしている。'],
       ['稜線', '視線に直交する断面を手前から奥へ描き、画素の列ごとに地平線を記録して、それまでに描いた線より上に出る部分だけを残す。だから手前の線が後ろの線を隠す。アルプスの近景では、山頂から離れるほど光を弱めた。'],
+      ['光の山', 'ここでの高さは光。NASAのブラックマーブル2016（日本の陸地だけ）を、同じ方法で稜線として描いた。NASAの画像は都心で真っ白に飽和するため、高さは数kmの範囲で平均した光の量にした。明るい範囲がもっとも広いところが、もっとも高い頂になる。縦の縮尺は任意。'],
       ['アルプス', '北岳と奥穂高岳は、同じく30 mのCopernicus DEM GLO-30から。この粗さの格子では鋭い山頂が丸まり、間ノ岳が北岳より高く出てしまうため、ラベルには公式の標高を記した。急な地形では10 mの等高線の輪が帯のように詰まるので、側面図は山並みを重なる稜線として描いた。'],
     ],
     sources: [['geovista-data：富士山のDEM', 'https://github.com/bjlittle/geovista-data'],
-      ['Copernicus DEM GLO-30（produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved）', 'https://registry.opendata.aws/copernicus-dem/']],
+      ['Copernicus DEM GLO-30（produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved）', 'https://registry.opendata.aws/copernicus-dem/'],
+      ['NASA Earth Observatory：ブラックマーブル2016（Suomi NPP VIIRS）', 'https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/']],
   },
   rivers: {
     title: '川',

@@ -17,4 +17,6 @@ onBeforeUnmount(stop)
 
 <style scoped>
 .home:focus { outline: none; }
+/* it holds only the hidden heading: clipped to nothing, so the one-screen phone page never scrolls */
+.home { position: relative; height: 0; overflow: hidden; }
 </style>

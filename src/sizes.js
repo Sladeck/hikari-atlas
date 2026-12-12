@@ -38,6 +38,8 @@ export const SIZES = {
  "momiji_stripes_phone": 0.8,
  "night_japan_desktop": 0.8,
  "night_japan_phone": 0.4,
+ "night_ridges_desktop": 2.2,
+ "night_ridges_phone": 0.9,
  "night_rivers_desktop": 2.0,
  "night_rivers_phone": 1.1,
  "night_tokaido_desktop": 2.5,

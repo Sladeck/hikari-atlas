@@ -10,7 +10,7 @@ import DepartureBoard from './DepartureBoard.vue'
 import LangSwitch from './LangSwitch.vue'
 import Icon from './Icon.vue'
 import { sections, lang, t } from '../i18n.js'
-import { selected, auto, DWELL, select, touched } from '../station.js'
+import { selected, scene, auto, DWELL, select, touched } from '../station.js'
 
 const route = useRoute()
 const home = computed(() => route.path === '/')
@@ -24,8 +24,8 @@ function poke() { if (home.value) touched() }
       <router-link to="/" class="name" :class="{ ja: lang === 'ja' }" :aria-label="t('home')">{{ t('name') }}</router-link>
       <LangSwitch />
     </div>
-    <DepartureBoard :sections="sections" :selected="home ? selected : here" :preview="home"
-                    :dwell="home && auto ? DWELL : 0" @select="select" />
+    <DepartureBoard :selected="home ? selected : here" :preview="home"
+                    :dwell="home && auto ? DWELL : 0" :tick="scene" @select="select" />
     <p class="thesis">{{ t('thesis') }}</p>
     <!-- a plain link, not Ko-fi's widget script: nothing of theirs loads on the site -->
     <p class="tip"><a class="ctl" href="https://ko-fi.com/X6R328MF6B" target="_blank" rel="noopener"><Icon name="cup" />{{ t('tip') }}</a>

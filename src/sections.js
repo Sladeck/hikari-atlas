@@ -1,16 +1,23 @@
 // Content for every section: copy, colours, wallpapers, method notes and sources.
 // code, kind and record fill the front page's departure board; scene is the chapter's
-// particle scene there (public/particles/<file>_{d,p}.bin) and still its no-WebGL fallback
+// particle scene there (and more, any further scenes it plays after it) (public/particles/<file>_{d,p}.bin) and still its no-WebGL fallback
 // (public/wallpapers/feature/<still>_{d,p}.webp).
 // Wallpaper files live in public/wallpapers/{preview,full}/<file>_{desktop,phone}.{webp,png}
+// Chapters are grouped by subject (SUBJECTS, at the end): the board lists the subjects, each with its
+// chapters as stops, and SECTIONS runs in that order, so the stage and "next chapter" follow it too.
 
-export const SECTIONS = [
+const CHAPTERS = [
   {
     id: 'fuji',
     code: 'FJ',
     kind: { jp: '大地', en: 'Earth' },
     record: '3,776 m',
     scene: { file: 'fuji3d', threeD: true, title: 'Mount Fuji and other summits', line: 'Fuji built from light: every point sits at its real place on the mountain, from 1,000 m up to the 3,776 m summit, slowly turning.' },
+    // more scenes the front page plays after the first, from this chapter's wallpapers
+    more: [
+      { file: 'kitadake_side', title: 'Kita-dake, seen from the east', line: 'Japan\'s second-highest summit, 3,193 m, in the Southern Alps: the range as layered skylines about 450 m apart.' },
+      { file: 'night_ridges', title: 'Mountains of light', line: 'The night lights of Japan\'s cities, read as height. The highest summit is Tokyo.' },
+    ],
     still: 'fuji_ridges',
     short: 'Fuji',
     kanji: '富士山',
@@ -26,23 +33,32 @@ export const SECTIONS = [
       ['30 m', 'elevation grid'],
     ],
     scale: { label: 'Elevation', from: '0 m', to: '3,776 m', stops: ['#291a73', '#731a8c', '#d91f4d', '#ff6b2e', '#ffcc8c', '#ffffff'] },
+    // the wallpapers' tabs on the chapter page: those that show the same thing share one
+    groups: [
+      { id: 'fuji', en: 'Mount Fuji', jp: '富士山', files: ['fuji', 'fuji_ridges', 'fuji_points'] },
+      { id: 'alps', en: 'The Japanese Alps', jp: '日本アルプス', files: ['kitadake_side', 'kitadake_ridges', 'hotaka_side', 'hotaka_ridges'] },
+      { id: 'light', en: 'Mountains of light', jp: '光の山', files: ['night_ridges'] },
+    ],
     wallpapers: [
       { file: 'fuji', jp: '富士山', en: 'Mount Fuji', note: 'Contours bunch together where the cone is steepest. The flat ring at the base is the old lava plain that surrounds the mountain.' },
       { file: 'fuji_ridges', jp: '稜線の富士', en: 'The summit cone in ridge lines', note: 'Profiles of the cone about 150 m apart, seen from the south at true vertical scale, each hiding the ones behind it. Close enough to read the crater rim, and Hōei, the peak on the rim of the 1707 crater.' },
       { file: 'fuji_points', jp: '光の富士', en: 'Fuji in light', note: 'The 3D view from the front page as a wallpaper: 640,000 points along every 10 m contour from 1,000 m to the summit, each at its real position and true vertical scale, seen in perspective; points behind the near slope are left out. The lower slopes dissolve into the dark; the crater notch sits on top.' },
       { file: 'kitadake_side', jp: '北岳', en: 'Kita-dake from the east', note: 'The second-highest summit in Japan, 3,193 m, in the Southern Alps, with Aino-dake (3,190 m) beside it to the south. The range as layered skylines about 450 m apart, seen from 30 km east.' },
       { file: 'kitadake_ridges', jp: '北岳の稜線', en: 'Kita-dake in ridge lines', note: 'Close up from the east, from the foot of its east face: profiles about 150 m apart, brightest near the summit so the peak stands out from the range.' },
-      { file: 'hotaka_side', jp: '奥穂高岳', en: 'Oku-hotaka-dake from the east', note: 'The highest summit of the Northern Alps, 3,190 m, with the spire of Yari-ga-take (3,180 m) 6 km to the north: the Yari-Hotaka skyline as layered profiles seen from 30 km east.' },
+      { file: 'hotaka_side', jp: '奥穂高岳', en: 'Oku-hotaka-dake from the east', note: 'The highest summit of the Northern Alps, 3,190 m, with the spire of Yari-ga-take (3,180 m) 6 km to the north: the Yari-Hotaka skyline as layered profiles seen from 30 km east. The phone frames Oku-hotaka-dake alone.' },
       { file: 'hotaka_ridges', jp: '奥穂高岳の稜線', en: 'Oku-hotaka-dake in ridge lines', note: 'Close up from the east, rising from the Karasawa cirque below the summit: profiles about 150 m apart, brightest near the summit.' },
+      { file: 'night_ridges', jp: '光の山', en: 'Mountains of light', note: 'Mountains made of city light instead of rock: the night lights of the Tōkaidō, read as height and drawn in ridge lines from the Pacific, about 1.2 km apart. Osaka and Kyoto rise at the left, Nagoya in the middle, and Tokyo is the great dome at the right; the dark mountains between the cities are the valleys. The phone holds Tokyo alone, above the Kantō plain and the dark of its bay.' },
     ],
     method: [
       ['Data', 'A 1 arc-second (about 30 m) elevation model of the Fuji area.'],
       ['Lines', 'Contours traced every 10 m with marching squares; every 100 m slightly brighter. Low hills are dimmed so the cone stays the subject.'],
       ['Ridge lines', 'Profiles across the line of sight are drawn near to far; a running horizon per pixel column keeps only what rises above the lines already drawn, so each line hides the ones behind it. In the close-ups of the Alps the light fades with distance from the summit.'],
+      ['Mountains of light', 'Height here is light, from NASA\'s Black Marble 2016 (Japan\'s land only), drawn in ridge lines the same way. NASA\'s image is pure white over the city cores, so the height is the light averaged over a few kilometres, which makes the widest lit area the highest summit. The vertical scale is arbitrary.'],
       ['The Alps', 'Kita-dake and Oku-hotaka-dake come from the Copernicus DEM GLO-30, also 30 m. A grid that coarse rounds the sharpest summits off and even ranks Aino-dake above Kita-dake, so the labels give the official heights. On ground that steep, 10 m contour rings pile into solid bands, so their side views show the ranges as layered skylines instead.'],
     ],
     sources: [['geovista-data: Fuji DEM', 'https://github.com/bjlittle/geovista-data'],
-      ['Copernicus DEM GLO-30, produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved', 'https://registry.opendata.aws/copernicus-dem/']],
+      ['Copernicus DEM GLO-30, produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved', 'https://registry.opendata.aws/copernicus-dem/'],
+      ['NASA Earth Observatory, Black Marble 2016 (Suomi NPP VIIRS)', 'https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/']],
   },
   {
     id: 'earthquakes',
@@ -62,23 +78,29 @@ export const SECTIONS = [
     facts: [
       ['30,167', 'earthquakes'],
       ['M9.1', 'largest, 11 March 2011'],
-      ['683 km', 'deepest, Izu–Bonin slab'],
+      ['683 km', 'deepest, Izu-Bonin slab'],
     ],
     scale: { label: 'Hypocentre depth', from: '0 km', to: '650 km', stops: ['#ffdb9e', '#ff7330', '#e6294d', '#8c33d9', '#4059ff'] },
+    // the wallpapers' tabs on the chapter page: those that show the same thing share one
+    groups: [
+      { id: 'japan', en: 'All of Japan', jp: '日本全体', files: ['japan', 'quakes_3d'] },
+      { id: 'regions', en: 'Region by region', jp: '地域ごと', files: ['tohoku', 'tokyo', 'kurils', 'izu', 'ryukyu', 'west'] },
+      { id: 'great', en: 'Two great earthquakes', jp: '二つの大地震', files: ['tohoku_2011', 'kumamoto_2016'] },
+    ],
     wallpapers: [
-      { file: 'japan', jp: '日本', en: 'Japan', note: 'Four plates meet under Japan. The bright band is the Japan Trench; the violet branch hanging below is the Pacific plate sinking towards 680 km under the Izu–Bonin arc. The frame holds 27,900 of the 30,167 quakes; the rest lie in the faded tails.' },
-      { file: 'quakes_3d', jp: '沈み込み', en: 'The plates in 3D', note: 'The 22,141 quakes east of 136°E lifted out of the map, each at its real depth, seen from above the Pacific. The bright arc is the trench; beneath it the Pacific plate hangs as a sheet of light, and under the Izu–Bonin arc it plunges almost straight down to 680 km. Depth is stretched twice so the slab can be seen.' },
+      { file: 'japan', jp: '日本', en: 'Japan', note: 'Four plates meet under Japan. The bright band is the Japan Trench; the violet branch hanging below is the Pacific plate sinking towards 680 km under the Izu-Bonin arc. The frame holds 27,900 of the 30,167 quakes; the rest lie in the faded tails.' },
+      { file: 'quakes_3d', jp: '沈み込み', en: 'The plates in 3D', note: 'The 22,141 quakes east of 136°E lifted out of the map, each at its real depth, seen from above the Pacific. The bright arc is the trench; beneath it the Pacific plate hangs as a sheet of light, and under the Izu-Bonin arc it plunges almost straight down to 680 km. Depth is stretched twice so the slab can be seen.' },
       { file: 'tohoku', jp: '東北', en: 'Tōhoku', note: 'The densest glow offshore is the aftershock zone of the 2011 Great Tōhoku earthquake: more than 3,700 quakes of M4.5+ in the following twelve months.' },
       { file: 'tokyo', jp: '東京・関東', en: 'Tokyo & Kantō', note: 'Off the Bōsō Peninsula, three plates meet at one of the few trench-trench-trench triple junctions on Earth.' },
       { file: 'kurils', jp: '北海道・千島', en: 'Hokkaido & Kurils', note: 'The Kuril Trench runs from Hokkaido to Kamchatka. Red and violet flecks are quakes inside the slab, hundreds of kilometres down.' },
-      { file: 'izu', jp: '伊豆・小笠原', en: 'Izu–Bonin Trench', note: 'Subduction in one picture: the amber line is the shallow arc, the violet line beside it is the same plate seen 600 km deeper.' },
+      { file: 'izu', jp: '伊豆・小笠原', en: 'Izu-Bonin Trench', note: 'Subduction in one picture: the amber line is the shallow arc, the violet line beside it is the same plate seen 600 km deeper.' },
       { file: 'ryukyu', jp: '琉球', en: 'Ryūkyū Arc', note: 'The Philippine Sea plate dives under the Ryūkyū islands. Behind the arc, the Okinawa Trough is slowly rifting open.' },
       { file: 'west', jp: '西日本', en: 'Western & Central Japan', note: 'Quieter inland, which makes its big events stand out: Kobe 1995, Kumamoto 2016 and Noto 2024.' },
       { file: 'tohoku_2011', jp: '東日本大震災', en: 'The week after the M9', note: 'Every quake of M2.5 and up that JMA located in the seven days after 14:46 on 11 March 2011: 7,138 of them, filling a zone 500 km long within hours. White marks the first hours, amber the days after; the brightest star is the M9.0 itself.' },
       { file: 'kumamoto_2016', jp: '熊本地震', en: 'Kumamoto 2016', note: 'An M6.5 on 14 April, then an M7.3 on the same fault 28 hours later. The 13,445 quakes of M1.5 and up to the end of 2016 trace the Futagawa and Hinagu faults, white where the first hours struck, then run north-east past Aso towards Ōita as later bursts cool to red.' },
     ],
     method: [
-      ['Data', 'USGS earthquake catalogue (ComCat), magnitude 4.5 and up, 1973 to October 2026, box 121–150°E, 23–47°N. Nuclear tests and landslides are filtered out.'],
+      ['Data', 'USGS earthquake catalogue (ComCat), magnitude 4.5 and up, 1973 to October 2026, box 121 to 150°E, 23 to 47°N. Nuclear tests and landslides are filtered out.'],
       ['Light', 'Each quake is a Gaussian glow added into a float buffer, never painted over, so dense trenches build up light on their own. Quakes of M7+ get four faint rings.'],
       ['Rotation', 'The national view is rotated along its main axis (found with PCA) so the arc fills the long side of the screen. A small arrow marks north.'],
       ['Sequences', 'The Tōhoku and Kumamoto pictures use the JMA earthquake catalogue, which records far smaller quakes than the USGS one. Colour there is time since the first big shock, on a log scale, from white to deep red.'],
@@ -110,6 +132,11 @@ export const SECTIONS = [
       ['22', 'erupted since 2000'],
     ],
     scale: { label: 'Since the last eruption', from: 'this century', to: '10,000 years', stops: ['#fff7e6', '#ffdb8c', '#ff9e40', '#ff5c24', '#e0241f', '#8c0f1f'] },
+    // the wallpapers' tabs on the chapter page: those that show the same thing share one
+    groups: [
+      { id: 'volcanoes', en: 'The volcanoes', jp: '火山', files: ['volcanoes_japan', 'volcanoes_slab'] },
+      { id: 'stripes', en: 'Eruption stripes', jp: '噴火のストライプ', files: ['volcanoes_stripes'] },
+    ],
     wallpapers: [
       { file: 'volcanoes_japan', jp: '日本の火山', en: 'Volcanoes of Japan', note: 'The 116 volcanoes of Japan on the Smithsonian list, the 11 of the Northern Territories among them, over land drawn faintly by its rivers. Aso, with 172 eruptions on record, burns brightest. The white points are the 22 that have erupted since 2000: Sakurajima, Aso and Ontake among them, Etorofu-Yakeyama on Iturup, and Nishinoshima and Fukutoku-Okanoba far out in the Ogasawaras.' },
       { file: 'volcanoes_slab', jp: '沈み込む板の上', en: 'Above the sinking plate', note: 'The same volcanoes over the earthquakes of the Earthquakes chapter, brightest where they are 90 to 160 km deep. Every line of volcanoes stands on the inner edge of that band. Under the volcanoes of northeast Japan and the Kurils the deep quakes sit at a median of 123 km: there the sinking plate gives up its water, and the hot rock above it melts.' },
@@ -148,6 +175,11 @@ export const SECTIONS = [
       ['24 h', 'of the Pacific simulated'],
     ],
     scale: { label: 'Highest wave', from: '5 cm', to: '4 m', stops: ['#06123d', '#004d8c', '#00b3cc', '#8cf2ff', '#ffffff'] },
+    // the wallpapers' tabs on the chapter page: those that show the same thing share one
+    groups: [
+      { id: 'wave', en: 'The wave', jp: '津波', files: ['tsunami'] },
+      { id: 'marks', en: 'What it left on the coast', jp: '海岸に残した跡', files: ['tsunami_heights', 'tsunami_inland'] },
+    ],
     wallpapers: [
       { file: 'tsunami', jp: '津波', en: 'Tōhoku tsunami, 2011', note: 'The highest wave reached at every point of the Pacific in the 24 hours after the earthquake. Faint rings mark each hour of travel time. Japan is the lit land; the labels give when the first wave reached each coast, rounded to the half hour.' },
       { file: 'tsunami_heights', jp: '津波の高さ', en: 'How high it reached', note: 'Every mark the 2011 tsunami left on the coast that the joint survey measured and graded reliable: 5,476 points from Hokkaido to Kyushu. Colour is the height above the tide, up to 40.0 m at Ryōri, Ōfunato.' },
@@ -189,6 +221,11 @@ export const SECTIONS = [
       ['75', 'seasons'],
     ],
     scale: { label: 'Central pressure', from: '1006 hPa', to: '905 hPa', stops: ['#0d38f2', '#008cff', '#1ae6ff', '#b3ffff', '#ffffff'] },
+    // the wallpapers' tabs on the chapter page: those that show the same thing share one
+    groups: [
+      { id: 'all', en: 'Every storm', jp: 'すべての台風', files: ['typhoons', 'typhoon_decades'] },
+      { id: 'two', en: 'Two typhoons', jp: '二つの台風', files: ['isewan_1959', 'hagibis_2019'] },
+    ],
     wallpapers: [
       { file: 'typhoons', jp: '台風', en: 'Northwest Pacific typhoons', note: 'Every storm is a faint line; those that reached 930 hPa or lower are drawn bright, whitest where they peaked. The fan opening north-east is the recurve that brings typhoons to Japan.' },
       { file: 'typhoon_decades', jp: '十年ごと', en: 'Decade by decade', note: 'The same map once for every decade since 1951. The count hardly moves: about 24 to 30 storms a season, four or five of them deepening below 930 hPa, in every full decade. The last panel holds only the six seasons from 2020 to 2025, with fewer violent storms so far (20).' },
@@ -222,6 +259,11 @@ export const SECTIONS = [
       ['15,908 km²', 'Tone basin, the largest'],
     ],
     scale: { label: 'Average flow', from: '0.1 m³/s', to: '400 m³/s', stops: ['#3842d9', '#4085ff', '#8cc7ff', '#dbf0ff', '#ffffff'] },
+    // the wallpapers' tabs on the chapter page: those that show the same thing share one
+    groups: [
+      { id: 'japan', en: 'All of Japan', jp: '日本全体', files: ['rivers_japan', 'rivers_basins'] },
+      { id: 'regions', en: 'Kantō and Hokkaido', jp: '関東と北海道', files: ['rivers_kanto', 'rivers_hokkaido'] },
+    ],
     wallpapers: [
       { file: 'rivers_japan', jp: '日本の川', en: 'Rivers of Japan', note: 'Not one line of coast, only rivers: 42,984 reaches, each lit by its average flow. The white veins are the great rivers; the blue lace between them is the mountain streams, so dense on these steep, rainy islands that the land draws itself.' },
       { file: 'rivers_basins', jp: '流域', en: 'River systems', note: 'The same rivers, each of the 3,141 river systems in its own colour, so the watersheds show where the rain decides which sea it will reach. The largest patches are the Tone in Kantō, the Ishikari in Hokkaido and the Shinano, from Nagano to Niigata.' },
@@ -261,6 +303,11 @@ export const SECTIONS = [
       ['~4 months', 'from Okinawa to Hokkaido'],
     ],
     scale: { label: 'Year', from: '1953', to: '2018', stops: ['#fff7fa', '#ff6ba8'] },
+    // the wallpapers' tabs on the chapter page: those that show the same thing share one
+    groups: [
+      { id: 'front', en: 'The front', jp: '桜前線', files: ['sakura', 'sakura_map'] },
+      { id: 'years', en: 'Over the years', jp: '年ごとの変化', files: ['kyoto', 'sakura_stripes'] },
+    ],
     wallpapers: [
       { file: 'sakura', jp: '桜前線', en: 'The sakura front', note: 'Left to right is the calendar, bottom to top is latitude. The isolated row in April at the bottom is a southern island station; Okinawa\'s January blooms are a different, early cherry.' },
       { file: 'sakura_map', jp: '桜の地図', en: 'Cherry blossom map', note: 'Every JMA observation city as a blossom. The deeper the pink, the earlier that city\'s first bloom now comes compared with the 1950s: 81 of 100 cities bloom earlier, the median city by about 5 days over 66 years. Pale blossoms have barely moved.' },
@@ -271,8 +318,8 @@ export const SECTIONS = [
       ['Data', 'JMA phenological observations: first-bloom date of the reference cherry tree at each station.'],
       ['Flowers', 'Each bloom is a five-petal sprite, randomly turned, blended additively so busy weeks glow.'],
       ['Stripes', 'For the 100 cities with 30+ years of records, each first-bloom date is compared with that city\'s own average. Nine days early or more is full pink, nine days late full blue; a missing year leaves a gap in the thread.'],
-      ['Kyoto', 'Peak-bloom dates of Prunus jamasakura in Kyoto compiled by Yasuyuki Aono from historical documents, extended to the present. Pink measures how much earlier than the 812–1850 average (about 15 April) each year bloomed.'],
-      ['Map', 'For each city with 30+ years of records, the trend of its first-bloom day is fitted with a Theil–Sen slope, which ignores odd years. Four station positions that were geocoded to towns abroad in the source file are corrected to their JMA sites.'],
+      ['Kyoto', 'Peak-bloom dates of Prunus jamasakura in Kyoto compiled by Yasuyuki Aono from historical documents, extended to the present. Pink measures how much earlier than the 812 to 1850 average (about 15 April) each year bloomed.'],
+      ['Map', 'For each city with 30+ years of records, the trend of its first-bloom day is fitted with a Theil-Sen slope, which ignores odd years. Four station positions that were geocoded to towns abroad in the source file are corrected to their JMA sites.'],
     ],
     sources: [
       ['JMA さくらの開花日', 'https://www.data.jma.go.jp/sakura/data/index.html'],
@@ -301,6 +348,11 @@ export const SECTIONS = [
       ['+3 days', 'per decade, median city'],
     ],
     scale: { label: 'Autumn', from: '1953', to: '2025', stops: ['#ffcc52', '#fa2933'] },
+    // the wallpapers' tabs on the chapter page: those that show the same thing share one
+    groups: [
+      { id: 'fronts', en: 'The fronts', jp: '紅葉と黄葉の前線', files: ['momiji', 'icho'] },
+      { id: 'change', en: 'How it changed', jp: '変化', files: ['momiji_map', 'momiji_stripes'] },
+    ],
     wallpapers: [
       { file: 'momiji', jp: '紅葉前線', en: 'The autumn leaf front', note: 'Left to right is the calendar, bottom to top is latitude. Each maple leaf is one city in one autumn, gold for the 1950s, crimson for the last autumns. In almost every row the crimson leaves sit to the right of the gold: the red arrives later than it used to.' },
       { file: 'icho', jp: '銀杏の黄葉', en: 'Ginkgo gold', note: 'The same chart for the ginkgo trees JMA watches beside the maples: the day their leaves first turn yellow, at 82 cities. The ginkgo usually turns about five days before the maple, and it has drifted later too, by about 2.3 days per decade at the median city.' },
@@ -310,7 +362,7 @@ export const SECTIONS = [
     method: [
       ['Data', 'JMA phenological observations: the first day the reference maple at each station is judged to have turned red, and the first day its ginkgo turns yellow, 1953 to 2025. A few stations watch a substitute species; JMA counts those, and so do these pictures.'],
       ['Leaves', 'Each date is a leaf, blended additively so the busiest weeks glow. A date that slips into January stays with its autumn.'],
-      ['Map', 'For each city with 30 or more autumns on record, the trend of its first red day is fitted with a Theil–Sen slope, which ignores odd years. Station positions are those of the sakura chapter, with the same four corrections.'],
+      ['Map', 'For each city with 30 or more autumns on record, the trend of its first red day is fitted with a Theil-Sen slope, which ignores odd years. Station positions are those of the sakura chapter, with the same four corrections.'],
       ['Stripes', 'For the 75 cities with 30 or more autumns, each date is compared with that city\'s own average. Twelve days late or more is full red, twelve days early full blue; a missing autumn leaves a gap in the thread.'],
       ['Animation', 'A date line sweeps from October into January, and a leaf lands at every city, all 73 autumns at once, as the line passes the day its maple turned red.'],
     ],
@@ -339,6 +391,11 @@ export const SECTIONS = [
       ['1964', 'first Shinkansen'],
     ],
     scale: { label: 'Official line colours', from: 'JR', to: 'Shinkansen', stops: ['#00b261', '#ff8c00', '#e6334d', '#1a80e6', '#ffffff'] },
+    // the wallpapers' tabs on the chapter page: those that show the same thing share one
+    groups: [
+      { id: 'cities', en: 'The cities', jp: '都市圏', files: ['trains_tokyo', 'trains_kansai'] },
+      { id: 'japan', en: 'All of Japan', jp: '日本全体', files: ['trains_japan'] },
+    ],
     wallpapers: [
       { file: 'trains_tokyo', jp: '東京', en: 'Tokyo', note: 'The Yamanote loop with every line that crosses it. The white lines are the Tōhoku, Jōetsu and Tōkaidō Shinkansen meeting at Tokyo Station.' },
       { file: 'trains_kansai', jp: '関西', en: 'Osaka, Kyoto & Kobe', note: 'Three cities joined by competing parallel lines: JR, Hankyu, Hanshin and Keihan all race between Osaka, Kyoto and Kobe.' },
@@ -374,6 +431,11 @@ export const SECTIONS = [
       ['81%', 'of the land dark'],
     ],
     scale: { label: 'Light', from: 'dim towns', to: 'city cores', stops: ['#ff8c33', '#ffbd6b', '#ffe6b8', '#ffffff'] },
+    // the wallpapers' tabs on the chapter page: those that show the same thing share one
+    groups: [
+      { id: 'japan', en: 'All of Japan', jp: '日本全体', files: ['night_japan', 'night_rivers'] },
+      { id: 'tokaido', en: 'The Tōkaidō', jp: '東海道', files: ['night_tokaido'] },
+    ],
     wallpapers: [
       { file: 'night_japan', jp: '夜の日本', en: 'Japan at night', note: 'Every light on Japan\'s islands in 2016, the same rotated frame as the Rivers chapter, warm amber where the light is faint and white where it is brightest. The lights of Korea, China and Russia are switched off at the coast, so the islands float alone.' },
       { file: 'night_tokaido', jp: '東海道', en: 'The Tōkaidō corridor', note: 'Tokyo, Nagoya and Osaka, and the almost unbroken string of cities between them along the old Tōkaidō road, where the Shinkansen runs today. Tokyo Bay is the dark notch in the brightest light. The phone wallpaper holds Kantō alone.' },
@@ -391,3 +453,15 @@ export const SECTIONS = [
     ],
   },
 ]
+
+// The subjects, in board order, each with its chapters as stops (by id). code is the subject's line
+// badge; its light is its first chapter's accent, and its record that chapter's record.
+export const SUBJECTS = [
+  { id: 'mountains', code: 'MT', kanji: '山', name: { en: 'Mountains', ja: '山' }, chapters: ['fuji', 'volcanoes'] },
+  { id: 'quakes', code: 'EQ', kanji: '地震', name: { en: 'Earthquakes', ja: '地震' }, chapters: ['earthquakes', 'tsunami'] },
+  { id: 'water', code: 'WS', kanji: '水', name: { en: 'Water and sky', ja: '水と空' }, chapters: ['rivers', 'typhoons'] },
+  { id: 'seasons', code: 'SE', kanji: '季節', name: { en: 'Seasons', ja: '季節' }, chapters: ['sakura', 'momiji'] },
+  { id: 'life', code: 'LF', kanji: '暮らし', name: { en: 'Life', ja: '暮らし' }, chapters: ['night', 'railways'] },
+]
+const byId = Object.fromEntries(CHAPTERS.map((c) => [c.id, c]))
+export const SECTIONS = SUBJECTS.flatMap((g) => g.chapters.map((id) => ({ ...byId[id], subject: g.id })))
