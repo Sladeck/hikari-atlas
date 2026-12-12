@@ -84,12 +84,14 @@ const CHAPTERS = [
     // the wallpapers' tabs on the chapter page: those that show the same thing share one
     groups: [
       { id: 'japan', en: 'All of Japan', jp: '日本全体', files: ['japan', 'quakes_3d'] },
+      { id: 'trench', en: 'The Japan Trench', jp: '日本海溝', files: ['trench_ridges'] },
       { id: 'regions', en: 'Region by region', jp: '地域ごと', files: ['tohoku', 'tokyo', 'kurils', 'izu', 'ryukyu', 'west'] },
       { id: 'great', en: 'Two great earthquakes', jp: '二つの大地震', files: ['tohoku_2011', 'kumamoto_2016'] },
     ],
     wallpapers: [
       { file: 'japan', jp: '日本', en: 'Japan', note: 'Four plates meet under Japan. The bright band is the Japan Trench; the violet branch hanging below is the Pacific plate sinking towards 680 km under the Izu-Bonin arc. The frame holds 27,900 of the 30,167 quakes; the rest lie in the faded tails.' },
       { file: 'quakes_3d', jp: '沈み込み', en: 'The plates in 3D', note: 'The 22,141 quakes east of 136°E lifted out of the map, each at its real depth, seen from above the Pacific. The bright arc is the trench; beneath it the Pacific plate hangs as a sheet of light, and under the Izu-Bonin arc it plunges almost straight down to 680 km. Depth is stretched twice so the slab can be seen.' },
+      { file: 'trench_ridges', jp: '日本海溝', en: 'The Japan Trench', note: 'The sea floor off Tōhoku in ridge lines, seen from the south: profiles across the trench 4 km apart, each running down the slope from Honshu, over the trench and onto the Pacific plate. The trench is the violet canyon, 7.8 km deep in this view; on the right the Pacific plate lies flat, dotted with seamounts, on its way under Japan. The 2011 M9.0 began on the slope about 100 km west of the trench. Depth is stretched eight times.' },
       { file: 'tohoku', jp: '東北', en: 'Tōhoku', note: 'The densest glow offshore is the aftershock zone of the 2011 Great Tōhoku earthquake: more than 3,700 quakes of M4.5+ in the following twelve months.' },
       { file: 'tokyo', jp: '東京・関東', en: 'Tokyo & Kantō', note: 'Off the Bōsō Peninsula, three plates meet at one of the few trench-trench-trench triple junctions on Earth.' },
       { file: 'kurils', jp: '北海道・千島', en: 'Hokkaido & Kurils', note: 'The Kuril Trench runs from Hokkaido to Kamchatka. Red and violet flecks are quakes inside the slab, hundreds of kilometres down.' },
@@ -105,10 +107,12 @@ const CHAPTERS = [
       ['Rotation', 'The national view is rotated along its main axis (found with PCA) so the arc fills the long side of the screen. A small arrow marks north.'],
       ['Sequences', 'The Tōhoku and Kumamoto pictures use the JMA earthquake catalogue, which records far smaller quakes than the USGS one. Colour there is time since the first big shock, on a log scale, from white to deep red.'],
       ['3D view', 'Each quake is placed at its longitude, latitude and depth in kilometres, depth stretched twice, and seen through a perspective camera from above the Pacific. West of 136°E the quakes fade out, so the view holds the Pacific plate alone.'],
+      ['The trench', 'The sea floor from ETOPO 2022 at 1 arc-minute (about 1.85 km), cut into profiles across the trench\'s general line off Tōhoku, which runs roughly 15 to 20° east of north, and drawn in ridge lines from the south like Fuji\'s, each line hiding what lies behind it. Colour is depth; depth is stretched eight times.'],
     ],
     sources: [
       ['USGS ANSS Comprehensive Earthquake Catalog', 'https://earthquake.usgs.gov/fdsnws/event/1/'],
       ['JMA earthquake catalogue (震源データ)', 'https://www.data.jma.go.jp/eqev/data/bulletin/hypo.html'],
+      ['ETOPO 2022 Global Relief Model, 60 arc-seconds (NOAA NCEI)', 'https://doi.org/10.25921/fd45-gt74'],
     ],
   },
   {

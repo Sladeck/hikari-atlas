@@ -74,6 +74,8 @@ export const SIZES = {
  "trains_kansai_phone": 0.7,
  "trains_tokyo_desktop": 1.5,
  "trains_tokyo_phone": 1.1,
+ "trench_ridges_desktop": 4.0,
+ "trench_ridges_phone": 1.7,
  "tsunami_desktop": 2.3,
  "tsunami_heights_desktop": 1.3,
  "tsunami_heights_phone": 0.8,
