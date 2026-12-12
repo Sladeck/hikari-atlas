@@ -75,6 +75,8 @@ const CHAPTERS = [
     anim: 'quakes',
     lede:
       'Every earthquake of magnitude 4.5 or more recorded around Japan since 1973. Each point of light is one quake: size is magnitude, colour is depth. No coastline is drawn. The plates draw Japan by themselves.',
+    // a few quiet words under the opening, for the people these events took
+    memory: { title: 'In memory', text: 'Some of these points of light are earthquakes that took many lives, among them Kobe in 1995, Tōhoku in 2011, Kumamoto in 2016 and Noto in 2024. I know they were disasters, and that for many families the grief has not ended. These pictures are not here to make light of them or to add to that pain. They are here only to share what the data shows, with respect for everyone who died, and for everyone who lost someone or their home.' },
     facts: [
       ['30,167', 'earthquakes'],
       ['M9.1', 'largest, 11 March 2011'],
@@ -173,6 +175,7 @@ const CHAPTERS = [
     anim: 'tsunami',
     lede:
       'The 2011 Tōhoku tsunami, simulated from the shallow-water equations on the real depth of the ocean. The animation follows its first three hours on Japan\'s coast: in the simulation the wave reaches Fukushima Daiichi after 41 minutes and Sendai after 65. The Pacific picture shows where it went next. Its bright beams are not drawn by hand: undersea ridges act like lenses and channel the energy towards Hawaii, Chile and New Zealand. Two pictures show what it did on Japan\'s own coast, from the marks the water left: how high it climbed, and how far inland it went.',
+    memory: { title: 'In memory', text: 'On 11 March 2011 the tsunami took thousands of lives along the coast of Tōhoku, and many people have still not been found. I know it was a disaster, and that for many families the grief has not ended. These pictures are not here to make light of that day or to add to its pain. They are here only to share what the data shows, with respect for everyone who died, and for everyone who lost someone or their home.' },
     facts: [
       ['41 min', 'to Fukushima Daiichi, simulated'],
       ['~700 km/h', 'wave speed over deep ocean'],

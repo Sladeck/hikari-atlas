@@ -149,6 +149,12 @@ onMounted(async () => {
       </div>
     </section>
 
+    <!-- a few quiet words for the people a disaster took, before its pictures -->
+    <aside v-if="sec.memory" class="wrap memory" :aria-labelledby="`${sec.id}-mem`">
+      <h2 :id="`${sec.id}-mem`" class="memory-title">{{ sec.memory.title }}</h2>
+      <p class="memory-text">{{ sec.memory.text }}</p>
+    </aside>
+
     <section class="wrap gallery" :aria-labelledby="`${sec.id}-wp`">
       <header class="gallery-head">
         <h2 :id="`${sec.id}-wp`">{{ t('wallpapers') }} <span class="count">{{ t('countLine', sec.wallpapers.length * 2) }}</span></h2>
@@ -231,6 +237,10 @@ h1 { margin: 0; font-family: var(--sans); font-weight: 300; font-size: clamp(30p
 .scale-label { font-size: 13px; color: var(--dim); }
 .scale .bar { height: 4px; display: block; }
 .scale .ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--dim); }
+
+.memory { display: grid; gap: 8px; margin-top: 48px; padding-left: 16px; border-left: 1px solid var(--edge); max-width: 72ch; }
+.memory-title { margin: 0; font-size: 13px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.memory-text { margin: 0; font-size: 15px; font-weight: 300; line-height: 1.7; color: var(--dim); }
 
 .gallery { display: grid; gap: 24px; padding-block: 56px 72px; }
 .gallery-head { display: grid; gap: 16px; }
