@@ -11,20 +11,17 @@ import { lang, t, subjects } from '../i18n.js'
 const props = defineProps({
   selected: { type: Number, default: -1 },        // the chosen chapter, as an index in SECTIONS
   compact: { type: Boolean, default: false },     // the header's index menu: rows only
-  dwell: { type: Number, default: 0 },            // seconds until the board moves on by itself (0 = still)
-  tick: { type: Number, default: 0 },             // the stage's scene: the dwell line restarts with each one
   preview: { type: Boolean, default: false },     // rows preview a scene before opening (the live stage)
 })
 const emit = defineEmits(['select'])
 
-const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const hover = window.matchMedia('(hover: hover)').matches
 const clock = ref('')
-let tick = 0
+let clockTimer = 0
 
 function now() { clock.value = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit' }) + ' JST' }
-onMounted(() => { if (!props.compact) { now(); tick = setInterval(now, 15000) } })      // Japan time, like every board in Japan
-onBeforeUnmount(() => clearInterval(tick))
+onMounted(() => { if (!props.compact) { now(); clockTimer = setInterval(now, 15000) } })      // Japan time, like every board in Japan
+onBeforeUnmount(() => clearInterval(clockTimer))
 
 const has = (g, i) => i >= g.start && i < g.start + g.chapters.length
 const subjectTarget = (g) => (has(g, props.selected) ? props.selected : g.start)
@@ -60,8 +57,6 @@ function press(v) { pressing = v }
               <span class="dot" aria-hidden="true"></span>
               <span class="st">{{ c.title }}</span>
               <span class="st-rec mono">{{ c.record }}</span>
-              <span v-if="dwell && g.start + j === selected && !reduce" :key="`dwell-${tick}`" class="dwell"
-                    :style="{ animationDuration: dwell + 's' }" aria-hidden="true"></span>
             </router-link>
           </li>
         </ol>
@@ -119,12 +114,8 @@ function press(v) { pressing = v }
 .stop.on .dot { background: var(--lc); box-shadow: 0 0 12px color-mix(in srgb, var(--lc) 70%, transparent); }
 .stop.on .st { color: var(--sc); }
 /* how long until the board moves on by itself */
-.dwell { position: absolute; left: calc(var(--pad) + var(--badge) + var(--gap)); right: var(--pad); bottom: 2px; height: 1px;
-  background: var(--lc); transform-origin: left; animation: dwell linear both; opacity: .8; }
-@keyframes dwell { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 .compact { --row: 50px; --pad: 12px; }
 @container (max-width: 400px) { .board { --gap: 12px; --pad: 10px; --badge: 42px; } }
 @media (hover: none), (any-pointer: coarse), (max-width: 860px) { .board { --stop: 44px; } }   /* a finger's size */
-@media (prefers-reduced-motion: reduce) { .dwell { display: none; } }
 </style>

@@ -11,7 +11,7 @@ import Icon from './Icon.vue'
 import ParticleStage from './ParticleStage.vue'
 import { SECTIONS } from '../sections.js'
 import { sections, subjects, t } from '../i18n.js'
-import { STOPS, scene, selected, reduce, touched, select, step, move, paused, togglePause } from '../station.js'
+import { STOPS, scene, selected, reduce, touched, select, step, move, paused, togglePause, auto, lap, DWELL } from '../station.js'
 
 const route = useRoute()
 const base = import.meta.env.BASE_URL
@@ -105,6 +105,8 @@ function cancel() { swipe = null }
         </picture>
       </Transition>
     </template>
+    <!-- wide screens: a line across the top fills while the tour waits for the next scene -->
+    <div v-if="auto && !reduce" :key="lap" class="timer" :style="{ '--lc': g.accent, animationDuration: DWELL + 's' }" aria-hidden="true"></div>
     <div class="veil" aria-hidden="true"></div>
     <!-- on phones the words sit under the stage, never on the light; the slot keeps its height between scenes -->
     <div class="cap-slot">
@@ -145,6 +147,9 @@ function cancel() { swipe = null }
   transition: opacity .45s var(--ease-out), visibility 0s; }
 .layer:not(.shown) { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .35s ease, visibility 0s linear .35s; }
 .still { position: absolute; inset: 0; }
+.timer { position: absolute; top: 0; left: 0; right: 0; z-index: 3; height: 2px; pointer-events: none;
+  background: var(--lc); transform-origin: left; animation: timer linear both; opacity: .85; }
+@keyframes timer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .still img { width: 100%; height: 100%; object-fit: cover; }
 .still-enter-active, .still-leave-active { transition: opacity 1.2s var(--ease-out); }
 .still-enter-from, .still-leave-to { opacity: 0; }
@@ -202,6 +207,7 @@ function cancel() { swipe = null }
 /* ---------- phones: the front page is one screen, no scrolling: the subjects on top, the stage
    filling what is left, the tour and the words at the bottom, in reach of the thumb ---------- */
 @media (max-width: 860px) {
+  .timer { display: none; }
   /* at least the screen under the header, the stage taking what the rows leave; a screen too short
      for a 160 px stage (a phone on its side) scrolls rather than squash it */
   .layer { height: auto; min-height: calc(100vh - var(--hdr, 69px)); min-height: calc(100svh - var(--hdr, 69px));

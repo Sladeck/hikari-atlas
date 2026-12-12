@@ -21,7 +21,8 @@ export const selected = computed({
   get: () => STOPS[scene.value].ci,
   set: (ci) => { if (STOPS[scene.value].ci !== ci) scene.value = first(ci) },
 })
-export const auto = ref(false)                        // the tour is running (and the dwell line showing)
+export const auto = ref(false)                        // the tour is running (and the stage's timer line showing)
+export const lap = ref(0)                             // counts each wait for the next scene: the timer line restarts with it
 export const paused = ref(reduce)                     // the visitor stopped the tour with the pause button
 export const move = ref({ dir: 1, far: false })
 let timer = 0, resumeAt = 0, running = false
@@ -38,6 +39,7 @@ function schedule() {
   clearTimeout(timer)
   auto.value = running && !paused.value && performance.now() >= resumeAt
   if (!running || paused.value) return
+  if (auto.value) lap.value++
   timer = setTimeout(() => {
     if (document.visibilityState === 'visible' && performance.now() >= resumeAt) go(scene.value + 1, 1)
     schedule()
