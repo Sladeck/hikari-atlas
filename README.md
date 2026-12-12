@@ -72,6 +72,14 @@ npm run sizes                # after replacing wallpaper PNGs: refresh the sizes
   `SECTIONS` (`vite.config.js`). `index.html` holds the canonical link and the JSON-LD; `App.vue`
   updates the title, canonical, `og:url` and description for each chapter. Old `#/fuji` links are
   redirected in `src/router.js`.
+- **Download counts** (`src/downloads.js`): each Download button also sends a POST to
+  `/dl?f=<file>_<kind>`, which nginx logs to `logs/downloads.log` on the server as the time, that
+  id and a visitor code (`nginx.conf`): a scrambled stand-in for the address that changes every day
+  and at every container start (`nginx/downloads.js`), so no address is stored.
+  `scripts/downloads.sh [YYYY-MM | last-month]` totals it per wallpaper, phone and desktop, once per
+  visitor and day; `scripts/downloads-report.sh` emails last month's totals. Right-click, long-press
+  and dragging are refused on the wallpaper images (`src/main.js`, `src/styles.css`), so saving
+  goes through the buttons.
 - **Content-Security-Policy**: written into every page at build (`vite.config.js`), with the hashes
   of `index.html`'s inline script and handlers computed there, so editing them needs no hand update.
 

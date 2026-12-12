@@ -28,6 +28,8 @@ a { color: var(--accent); text-underline-offset: 4px; text-decoration-thickness:
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 button { font: inherit; color: inherit; }
 img, video, canvas { max-width: 100%; display: block; }
+/* no iOS long-press "Save image" on the wallpapers, nor dragging one out (the rest is in main.js) */
+img[src*="/wallpapers/"] { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; }
 .wrap { max-width: var(--maxw); margin: 0 auto; padding-inline: var(--gutter); }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
