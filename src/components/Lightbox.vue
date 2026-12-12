@@ -12,7 +12,7 @@ const failed = ref(false)
 const showUi = ref(true)
 const closeBtn = ref(null), dialog = ref(null)
 let touch = window.matchMedia('(hover: none), (pointer: coarse)').matches
-let timer = 0, lastFocus = null, tx = null, ty = null
+let timer = 0, lastFocus = null, tx = null, ty = null, lastTouch = 0
 
 const item = computed(() => props.items[props.index])
 
@@ -58,7 +58,10 @@ onBeforeUnmount(() => {
   clearTimeout(timer)
   lastFocus?.focus?.({ preventScroll: true })
 })
-function touchstart(e) { touch = true; tx = e.touches[0].clientX; ty = e.touches[0].clientY; poke() }
+// a tap must not show the controls on its own: tapImage toggles them, and touchstart or the mousemove
+// the browser fires after a tap would turn them back on just before the toggle hid them again
+function touchstart(e) { touch = true; lastTouch = Date.now(); tx = e.touches[0].clientX; ty = e.touches[0].clientY }
+function mousemove() { if (Date.now() - lastTouch < 1000) return; poke() }
 function touchend(e) {
   if (tx === null) return
   const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = ty = null
@@ -71,7 +74,7 @@ function tapImage() { if (touch) showUi.value = !showUi.value; else poke() }
 <template>
   <Teleport to="body">
     <div ref="dialog" class="lb" :class="{ ui: showUi }" role="dialog" aria-modal="true" :aria-label="t('alt', item.name, t(item.kind))"
-         @click.self="emit('close')" @mousemove="poke" @touchstart.passive="touchstart" @touchend="touchend">
+         @click.self="emit('close')" @mousemove="mousemove" @touchstart.passive="touchstart" @touchend="touchend">
       <img :src="src" :alt="t('alt', item.name, t(item.kind))" @click="tapImage" />
       <span v-if="loading" class="status">{{ t('loadingFull') }}</span>
       <span v-if="failed" class="status">{{ t('failedFull') }}</span>
