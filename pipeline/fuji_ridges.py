@@ -38,12 +38,21 @@ class Cam:
 # near / far along the line of sight, half the width of each line, the spacing of the lines
 VIEW = {"desktop": dict(near=-3.85, far=7.17, step=0.167, half=6.35,
                         cam=dict(dist=19, cam_h=7.5, az_deg=0, target_h=2.6, fov_deg=31, y_frac=0.43)),
-        "phone": dict(near=-5.08, far=5.49, step=0.134, half=4.08,
-                      cam=dict(dist=17, cam_h=7.0, az_deg=0, target_h=2.7, fov_deg=26, y_frac=0.50))}
+        # the phone from higher up and a little east of south (the Hōei crater faces it), the lines
+        # running from the summit down towards the viewer so the cone and its flank fill the height
+        "phone": dict(near=-8, far=7, step=0.134, half=5, spot=5.5, w=1.3,
+                      cam=dict(dist=15, cam_h=10, az_deg=-30, target_h=2.3, fov_deg=28, y_frac=0.38))}
 F.jp, F.height = "富士山", 3776
 F.summit_name = "剣ヶ峰  3,776 m"
 F.labels = [(138.75207, 35.34292, "宝永山  Hōei, 1707 crater")]   # the peak on the rim of the 1707 crater
-SIDES = {0: "south", -90: "east", 90: "west", 180: "north"}
+WINDS = ["north", "north-north-east", "north-east", "east-north-east", "east", "east-south-east", "south-east",
+         "south-south-east", "south", "south-south-west", "south-west", "west-south-west", "west",
+         "west-north-west", "north-west", "north-north-west"]
+
+
+def side(az_deg):
+    """Where Cam's camera stands, on the 16-point compass (az 0 = from the south, 90 = from the west)."""
+    return WINDS[round(((180 + az_deg) % 360) / 22.5) % 16]
 
 
 def height(M, lon, lat):
@@ -125,10 +134,10 @@ def render(W, H, out, M=F, view=None, text=None, bare=False):
         px, py, _ = peak
         d.line([(px, py - 16 * u), (px, py - 70 * u)], fill=grey, width=max(1, int(u)))
         d.text((px, py - 82 * u), getattr(M, "summit_name", f"{M.jp}  {M.height:,} m"), font=f, fill=grey, anchor="ms")
-    side = SIDES.get(round(V["cam"]["az_deg"] / 90) * 90, "side")
+    where = side(V["cam"]["az_deg"])
     what = "Mount Fuji's summit cone" if M is F else M.en
     title, desc = text or (f"{M.jp}  {what}", f"{len(rows)} ridge lines {V['step'] * 1000:.0f} m apart, seen from the "
-                                   f"{side}, true vertical scale  ·  {'30 m DEM' if M is F else 'Copernicus DEM'}")
+                                   f"{where}, true vertical scale  ·  {'30 m DEM' if M is F else 'Copernicus DEM'}")
     caption(im, title, desc, ramp=F.RAMP)
     save(im, out)
 

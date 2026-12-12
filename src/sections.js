@@ -26,7 +26,7 @@ const CHAPTERS = [
     accent: '#ff8a4c',
     anim: 'fuji',
     lede:
-      'Mount Fuji as glowing contour lines, one every 10 metres, coloured like the red Fuji of a summer sunrise: indigo at the foot, crimson on the slopes, white at the 3,776 m summit. The notch on the south-east flank is the Hōei crater of 1707, the last eruption. Beside it stand the next two highest summits, Kita-dake in the Southern Alps and Oku-hotaka-dake in the Northern Alps, seen from the east.',
+      'Mount Fuji as glowing contour lines, one every 10 metres, coloured like the red Fuji of a summer sunrise: indigo at the foot, crimson on the slopes, white at the 3,776 m summit. The notch on the south-east flank is the Hōei crater of 1707, the last eruption. Beside it stand the next two highest summits, Kita-dake in the Southern Alps and Oku-hotaka-dake in the Northern Alps, seen from the east, and on the phone along their ranges.',
     facts: [
       ['3,776 m', 'summit'],
       ['10 m', 'between contours'],
@@ -41,13 +41,13 @@ const CHAPTERS = [
     ],
     wallpapers: [
       { file: 'fuji', jp: '富士山', en: 'Mount Fuji', note: 'Contours bunch together where the cone is steepest. The flat ring at the base is the old lava plain that surrounds the mountain.' },
-      { file: 'fuji_ridges', jp: '稜線の富士', en: 'The summit cone in ridge lines', note: 'Profiles of the cone about 150 m apart, seen from the south at true vertical scale, each hiding the ones behind it. Close enough to read the crater rim, and Hōei, the peak on the rim of the 1707 crater.' },
-      { file: 'fuji_points', jp: '光の富士', en: 'Fuji in light', note: 'The 3D view from the front page as a wallpaper: 640,000 points along every 10 m contour from 1,000 m to the summit, each at its real position and true vertical scale, seen in perspective; points behind the near slope are left out. The lower slopes dissolve into the dark; the crater notch sits on top.' },
-      { file: 'kitadake_side', jp: '北岳', en: 'Kita-dake from the east', note: 'The second-highest summit in Japan, 3,193 m, in the Southern Alps, with Aino-dake (3,190 m) beside it to the south. The range as layered skylines about 450 m apart, seen from 30 km east.' },
-      { file: 'kitadake_ridges', jp: '北岳の稜線', en: 'Kita-dake in ridge lines', note: 'Close up from the east, from the foot of its east face: profiles about 150 m apart, brightest near the summit so the peak stands out from the range.' },
-      { file: 'hotaka_side', jp: '奥穂高岳', en: 'Oku-hotaka-dake from the east', note: 'The highest summit of the Northern Alps, 3,190 m, with the spire of Yari-ga-take (3,180 m) 6 km to the north: the Yari-Hotaka skyline as layered profiles seen from 30 km east. The phone frames Oku-hotaka-dake alone.' },
-      { file: 'hotaka_ridges', jp: '奥穂高岳の稜線', en: 'Oku-hotaka-dake in ridge lines', note: 'Close up from the east, rising from the Karasawa cirque below the summit: profiles about 150 m apart, brightest near the summit.' },
-      { file: 'night_ridges', jp: '光の山', en: 'Mountains of light', note: 'Mountains made of city light instead of rock: the night lights of the Tōkaidō, read as height and drawn in ridge lines from the Pacific, about 1.2 km apart. Osaka and Kyoto rise at the left, Nagoya in the middle, and Tokyo is the great dome at the right; the dark mountains between the cities are the valleys. The phone holds Tokyo alone, above the Kantō plain and the dark of its bay.' },
+      { file: 'fuji_ridges', jp: '稜線の富士', en: 'The summit cone in ridge lines', note: 'Profiles of the cone about 150 m apart, seen from the south at true vertical scale, each hiding the ones behind it. Close enough to read the crater rim, and Hōei, the peak on the rim of the 1707 crater. The phone looks down from higher up, from the south-south-east, so the cone and its flank fill the screen.' },
+      { file: 'fuji_points', jp: '光の富士', en: 'Fuji in light', note: 'The 3D view from the front page as a wallpaper: 640,000 points along every 10 m contour from 1,000 m to the summit, each at its real position and true vertical scale, seen in perspective; points behind the near slope are left out. The lower slopes dissolve into the dark; the crater notch sits on top. The phone looks down more steeply, so the cone fills the screen.' },
+      { file: 'kitadake_side', jp: '北岳', en: 'Kita-dake as layered skylines', note: 'The second-highest summit in Japan, 3,193 m, in the Southern Alps, with Aino-dake (3,190 m) beside it to the south. The range as layered skylines about 450 m apart, seen from 30 km east. The phone looks along the range from the north-north-west, from higher up, so the range runs into the distance and fills the screen.' },
+      { file: 'kitadake_ridges', jp: '北岳の稜線', en: 'Kita-dake in ridge lines', note: 'Close up from the east, from the foot of its east face: profiles about 150 m apart, brightest near the summit so the peak stands out from the range. The phone looks down along the range from the north-north-west.' },
+      { file: 'hotaka_side', jp: '奥穂高岳', en: 'Oku-hotaka-dake as layered skylines', note: 'The highest summit of the Northern Alps, 3,190 m, with the spire of Yari-ga-take (3,180 m) 6 km to the north: the Yari-Hotaka skyline as layered profiles seen from 30 km east. The phone looks along the range from the south-east, with Yari-ga-take beyond.' },
+      { file: 'hotaka_ridges', jp: '奥穂高岳の稜線', en: 'Oku-hotaka-dake in ridge lines', note: 'Close up from the east, rising from the Karasawa cirque below the summit: profiles about 150 m apart, brightest near the summit. The phone looks down along the range from the south-south-east.' },
+      { file: 'night_ridges', jp: '光の山', en: 'Mountains of light', note: 'Mountains made of city light instead of rock: the night lights of the Tōkaidō, read as height and drawn in ridge lines from the Pacific, about 1.2 km apart. Osaka and Kyoto rise at the left, Nagoya in the middle, and Tokyo is the great dome at the right; the dark mountains between the cities are the valleys. The phone looks along the corridor from high above, beyond Tokyo, with lines about 2.5 km apart: Tokyo\'s dome in front, Shizuoka and Hamamatsu along the coast at the left, Nagoya and Osaka far off.' },
     ],
     method: [
       ['Data', 'A 1 arc-second (about 30 m) elevation model of the Fuji area.'],
@@ -87,6 +87,7 @@ const CHAPTERS = [
     groups: [
       { id: 'japan', en: 'All of Japan', jp: '日本全体', files: ['japan', 'quakes_3d'] },
       { id: 'trench', en: 'The Japan Trench', jp: '日本海溝', files: ['trench_ridges'] },
+      { id: 'nankai', en: 'The Nankai Trough', jp: '南海トラフ', files: ['nankai_ridges', 'nankai_sea'] },
       { id: 'regions', en: 'Region by region', jp: '地域ごと', files: ['tohoku', 'tokyo', 'kurils', 'izu', 'ryukyu', 'west'] },
       { id: 'great', en: 'Two great earthquakes', jp: '二つの大地震', files: ['tohoku_2011', 'kumamoto_2016'] },
     ],
@@ -94,6 +95,8 @@ const CHAPTERS = [
       { file: 'japan', jp: '日本', en: 'Japan', note: 'Four plates meet under Japan. The bright band is the Japan Trench; the violet branch hanging below is the Pacific plate sinking towards 680 km under the Izu-Bonin arc. The frame holds 27,900 of the 30,167 quakes; the rest lie in the faded tails.' },
       { file: 'quakes_3d', jp: '沈み込み', en: 'The plates in 3D', note: 'The 22,141 quakes east of 136°E lifted out of the map, each at its real depth, seen from above the Pacific. The bright arc is the trench; beneath it the Pacific plate hangs as a sheet of light, and under the Izu-Bonin arc it plunges almost straight down to 680 km. Depth is stretched twice so the slab can be seen.' },
       { file: 'trench_ridges', jp: '日本海溝', en: 'The Japan Trench', note: 'The sea floor off Tōhoku in ridge lines, seen from the south: profiles across the trench 4 km apart, each running down the slope from Honshu, over the trench and onto the Pacific plate. The trench is the violet canyon, 7.8 km deep in this view; on the right the Pacific plate lies flat, dotted with seamounts, on its way under Japan. The 2011 M9.0 began on the slope about 100 km west of the trench. Depth is stretched eight times.' },
+      { file: 'nankai_ridges', jp: '南海トラフ', en: 'The Nankai Trough', note: 'The sea floor off Shikoku and the Kii Peninsula in ridge lines, seen from off Kyushu: profiles across the trough, stacked towards Suruga Bay. The trough is the violet channel at the foot of the slope, where the Philippine Sea plate sinks under Japan. In this data it is about 4.9 km deep off Shikoku and shallows to about 3.7 km towards Suruga Bay. On the right, seamounts stand on the plate on its way to the trough. Depth is stretched ten times.' },
+      { file: 'nankai_sea', jp: '海から', en: 'From the sea', note: 'The same trough seen from the Philippine Sea, looking north: seamounts in front, the trough as a violet band across the middle, then the slope climbing to the coast and the mountains of Shikoku and Kii. The two most recent great earthquakes along this trough, Tōnankai in December 1944 (M7.9) and Nankai in December 1946 (M8.0), broke this plate boundary. Depth and height are stretched ten times.' },
       { file: 'tohoku', jp: '東北', en: 'Tōhoku', note: 'The densest glow offshore is the aftershock zone of the 2011 Great Tōhoku earthquake: more than 3,700 quakes of M4.5+ in the following twelve months.' },
       { file: 'tokyo', jp: '東京・関東', en: 'Tokyo & Kantō', note: 'Off the Bōsō Peninsula, three plates meet at one of the few trench-trench-trench triple junctions on Earth.' },
       { file: 'kurils', jp: '北海道・千島', en: 'Hokkaido & Kurils', note: 'The Kuril Trench runs from Hokkaido to Kamchatka. Red and violet flecks are quakes inside the slab, hundreds of kilometres down.' },
@@ -110,11 +113,13 @@ const CHAPTERS = [
       ['Sequences', 'The Tōhoku and Kumamoto pictures use the JMA earthquake catalogue, which records far smaller quakes than the USGS one. Colour there is time since the first big shock, on a log scale, from white to deep red.'],
       ['3D view', 'Each quake is placed at its longitude, latitude and depth in kilometres, depth stretched twice, and seen through a perspective camera from above the Pacific. West of 136°E the quakes fade out, so the view holds the Pacific plate alone.'],
       ['The trench', 'The sea floor from ETOPO 2022 at 1 arc-minute (about 1.85 km), cut into profiles across the trench\'s general line off Tōhoku, which runs roughly 15 to 20° east of north, and drawn in ridge lines from the south like Fuji\'s, each line hiding what lies behind it. Colour is depth; depth is stretched eight times.'],
+      ['The Nankai Trough', 'The same ETOPO 2022 sea floor, cut into profiles across the trough\'s general line, about 61° east of north, which runs through its floor found every half degree from 133.5 to 138.5°E. The view from the sea turns the profiles a quarter, so they run along the trough. The trough is under 5 km deep, so colour spans 5 km and depth is stretched ten times. The small map of Japan beside the caption draws the trough\'s line. The 1944 and 1946 earthquakes are as the Headquarters for Earthquake Research Promotion gives them.'],
     ],
     sources: [
       ['USGS ANSS Comprehensive Earthquake Catalog', 'https://earthquake.usgs.gov/fdsnws/event/1/'],
       ['JMA earthquake catalogue (震源データ)', 'https://www.data.jma.go.jp/eqev/data/bulletin/hypo.html'],
       ['ETOPO 2022 Global Relief Model, 60 arc-seconds (NOAA NCEI)', 'https://doi.org/10.25921/fd45-gt74'],
+      ['Headquarters for Earthquake Research Promotion: the 1944 Tonankai and 1946 Nankai earthquakes', 'https://www.hp1039.jishin.go.jp/eqchreng/7-2-1.htm'],
     ],
   },
   {
@@ -141,11 +146,14 @@ const CHAPTERS = [
     // the wallpapers' tabs on the chapter page: those that show the same thing share one
     groups: [
       { id: 'volcanoes', en: 'The volcanoes', jp: '火山', files: ['volcanoes_japan', 'volcanoes_slab'] },
+      { id: 'aso', en: 'The Aso caldera', jp: '阿蘇カルデラ', files: ['aso_ridges', 'aso_skyline'] },
       { id: 'stripes', en: 'Eruption stripes', jp: '噴火のストライプ', files: ['volcanoes_stripes'] },
     ],
     wallpapers: [
       { file: 'volcanoes_japan', jp: '日本の火山', en: 'Volcanoes of Japan', note: 'The 116 volcanoes of Japan on the Smithsonian list, the 11 of the Northern Territories among them, over land drawn faintly by its rivers. Aso, with 172 eruptions on record, burns brightest. The white points are the 22 that have erupted since 2000: Sakurajima, Aso and Ontake among them, Etorofu-Yakeyama on Iturup, and Nishinoshima and Fukutoku-Okanoba far out in the Ogasawaras.' },
       { file: 'volcanoes_slab', jp: '沈み込む板の上', en: 'Above the sinking plate', note: 'The same volcanoes over the earthquakes of the Earthquakes chapter, brightest where they are 90 to 160 km deep. Every line of volcanoes stands on the inner edge of that band. Under the volcanoes of northeast Japan and the Kurils the deep quakes sit at a median of 123 km: there the sinking plate gives up its water, and the hot rock above it melts.' },
+      { file: 'aso_ridges', jp: '阿蘇カルデラ', en: 'The Aso caldera', note: 'Aso, in the middle of Kyushu, in ridge lines seen from the south-south-west, and on the phone from the north, looking down over the floor to the cones. The caldera is 25 km from north to south and 17 km from east to west, left by four great eruptions of pyroclastic flows between about 270,000 and 90,000 years ago. Its rim runs round the caldera; inside, the floor lies flat, and the central cones stand in a line roughly east to west across the middle, highest Taka-dake at 1,592 m. Naka-dake, 1,506 m, has kept erupting through history, and with 172 eruptions on record Aso burns brightest in the first picture. Heights are stretched twice, three times on the phone.' },
+      { file: 'aso_skyline', jp: '重なる稜線', en: 'As layered skylines', note: 'The same caldera as layered skylines. On the desktop it is seen from the west: the slopes outside the rim in front, then the rim, with the central cones rising beyond it. On the phone it is seen from the south: the central cones in front, and the flat floor running back to the north rim. Heights are stretched twice, three times on the phone.' },
       { file: 'volcanoes_stripes', jp: '噴火の縞', en: 'Eruption stripes', note: 'One thread per volcano, south at the bottom, from 1600 to today; each of the 825 confirmed eruptions lights its thread for as long as it lasted. The record grows dense after 1900, as observation spread, and some threads hardly go dark: Sakurajima has erupted almost without pause since 1955, Suwanosejima since 2004.' },
     ],
     method: [
@@ -154,10 +162,13 @@ const CHAPTERS = [
       ['Plate', 'Earthquakes from the USGS catalogue, as in the Earthquakes chapter, weighted to glow brightest between 90 and 160 km deep. The 123 km figure is the median depth of the quakes deeper than 40 km within 30 km of the 59 land volcanoes of the Northeast Japan and Kuril arcs.'],
       ['Stripes', 'The 825 confirmed eruptions since 1600, at 68 volcanoes, each drawn from its start to its end (eruptions still going run to today), with a burst at its start. Colour and brightness follow the VEI, the 0 to 8 scale of explosivity. The Smithsonian files Sakurajima under the Aira caldera and Tarumae under Shikotsu; the labels use the names Japan knows.'],
       ['Animation', 'The same eruptions year by year: a ring of light at each start, a glow for as long as it lasts, then an ember cooling over about 25 years.'],
+      ['Aso', 'The ground from the Copernicus DEM GLO-30 (30 m), drawn in ridge lines as Fuji is in its chapter. A kilometre of relief over 25 km reads flat, so heights are stretched: twice on the desktop, three times on the phone, where the views are closer. The caldera\'s size and history and the heights of its peaks are JMA\'s. The small map of Japan beside the caption marks where it is.'],
     ],
     sources: [
       ['Global Volcanism Program, Smithsonian Institution: Volcanoes of the World (accessed October 2026)', 'https://volcano.si.edu/'],
       ['USGS ANSS Comprehensive Earthquake Catalog', 'https://earthquake.usgs.gov/fdsnws/event/1/'],
+      ['Copernicus DEM GLO-30, produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved', 'https://registry.opendata.aws/copernicus-dem/'],
+      ['JMA: Asosan (阿蘇山)', 'https://www.data.jma.go.jp/vois/data/fukuoka/503_Asosan/503_index.html'],
     ],
   },
   {

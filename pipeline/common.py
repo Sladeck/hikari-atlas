@@ -90,7 +90,7 @@ def caption(im, title, desc="", ramp=None, phone=None):
     """Bottom-left: a short title, and under it a smaller dim line saying what the picture is, led by
     an optional thin colour bar (list of rgb 0..1). The description wraps onto more lines rather than
     run past the strip export_particles.py blanks, and a soft halo dims the light under the words so
-    they read over any picture."""
+    they read over any picture. Returns the title's baseline (y), so locator() can sit above it."""
     W, H = im.size
     phone = H > W if phone is None else phone
     u = H / 2160 if not phone else W / 1290 * 0.9
@@ -136,6 +136,7 @@ def caption(im, title, desc="", ramp=None, phone=None):
             d.line([(x + i, first - lh // 2), (x + i, first - lh // 2 + lh)], fill=tuple(int(v * 255 * 0.6) for v in c))
     for pos, text, f, fill, anchor in lines:
         d.text(pos, text, font=f, fill=fill, anchor=anchor)
+    return ty
 
 
 def save(im, path):
@@ -184,3 +185,39 @@ def add_sprite(canvas, x, y, sprite, rgb, w=1.0):
         return
     s = sprite[y0 - (yi - h):y1 - (yi - h), x0 - (xi - h):x1 - (xi - h)]
     canvas.buf[y0:y1, x0:x1] += (s * w)[..., None] * np.asarray(rgb, np.float32)
+
+
+def locator(im, lon, lat, title_y, phone=None, size=230):
+    """A small outline of Japan's four main islands above the caption, with a dot where the picture
+    is, so a close-up says where in Japan it stands. lon/lat may be arrays (a line, e.g. a trough).
+    title_y: the caption title's baseline, as caption() returns it (the title rises when the
+    description wraps)."""
+    from rivers import japan_polygons
+    W, H = im.size
+    phone = H > W if phone is None else phone
+    u = H / 2160 if not phone else W / 1290 * 0.9
+    L0, L1, A0, A1 = 129.2, 146.0, 30.8, 45.6
+    k = np.cos(np.radians(38))
+    s = size * u / (A1 - A0)                               # px per degree of latitude
+    x0 = int(W * (0.06 if phone else 0.025))
+    yb = title_y - 84 * u                                  # the map's bottom, clear of the title
+    P = lambda lo, la: (x0 + (np.asarray(lo) - L0) * k * s, yb - (np.asarray(la) - A0) * s)
+    rings = [r for r in japan_polygons() if np.ptp(r[:, 0]) + np.ptp(r[:, 1]) > 0.35
+             and L0 < r[:, 0].mean() < L1 and A0 < r[:, 1].mean() < A1]
+    mask = Image.new("L", im.size, 0)                      # a soft halo so the outline reads over the lines
+    md = ImageDraw.Draw(mask)
+    for r in rings:
+        md.polygon(list(zip(*P(r[:, 0], r[:, 1]))), fill=255, outline=255, width=int(14 * u))
+    m = gaussian_filter(np.asarray(mask, np.float32) / 255, 12 * u)
+    a = np.asarray(im.convert("RGB"), np.float32) * (1 - np.clip(m * 1.8, 0, 0.94))[..., None]
+    im.paste(Image.fromarray((a + 0.5).astype(np.uint8)))
+    d = ImageDraw.Draw(im)
+    for r in rings:
+        d.line(list(zip(*P(np.r_[r[:, 0], r[0, 0]], np.r_[r[:, 1], r[0, 1]]))), fill=(90, 90, 90), width=max(1, int(1.5 * u)))
+    lo, la = np.atleast_1d(lon), np.atleast_1d(lat)
+    px, py = P(lo, la)
+    if len(px) > 1:
+        d.line(list(zip(px, py)), fill=(220, 220, 220), width=max(2, int(4 * u)))
+    else:
+        rr = 7 * u
+        d.ellipse([px[0] - rr, py[0] - rr, px[0] + rr, py[0] + rr], fill=(230, 230, 230))

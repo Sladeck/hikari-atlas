@@ -20,7 +20,7 @@ KM = 111.32
 
 
 class Cam:
-    """Perspective camera from the south, dist km out, cam_h km up, aimed at target_h km above the
+    """Perspective camera looking along +y (north, or Geo's look bearing), dist km out, cam_h km up, aimed at target_h km above the
     view's centre; screen centre at y_frac of the height."""
     def __init__(self, W, H, dist, cam_h, target_h, fov_deg, y_frac):
         self.C = np.array([0.0, -dist, cam_h])
@@ -47,15 +47,19 @@ def surface(A, sigma_km, detail, power, broad=0.0):
 
 
 class Geo:
-    """km east / north of a centre <-> lon / lat."""
-    def __init__(self, lon, lat):
+    """km across / along the view from a centre <-> lon / lat. look: the compass bearing the camera
+    looks along (0 = north, the camera to the south; 254 = west-south-west, from Tokyo to Osaka)."""
+    def __init__(self, lon, lat, look=0.0):
         self.lon, self.lat, self.k = lon, lat, np.cos(np.radians(lat))
+        self.fe, self.fn = np.sin(np.radians(look)), np.cos(np.radians(look))
 
-    def lonlat(self, e, n):
+    def lonlat(self, x, y):
+        e, n = x * self.fn + y * self.fe, -x * self.fe + y * self.fn
         return self.lon + e / (KM * self.k), self.lat + n / KM
 
     def en(self, lon, lat):
-        return (lon - self.lon) * KM * self.k, (lat - self.lat) * KM
+        e, n = (lon - self.lon) * KM * self.k, (lat - self.lat) * KM
+        return e * self.fn - n * self.fe, e * self.fe + n * self.fn
 
 
 def height(S, G, e, n):
@@ -70,8 +74,14 @@ CITIES = [(139.767, 35.681, "東京  Tokyo"), (139.638, 35.444, "横浜  Yokoham
 VIEW = {"desktop": dict(centre=(137.55, 35.2), near=-80, far=120, step=1.25, half=300, top=66.0,
                         surf=(3.0, 0.3, 1.3, 1.5), cities=[0, 2, 3, 4, 5, 6],
                         cam=dict(dist=470, cam_h=175, target_h=0, fov_deg=60, y_frac=0.60)),
-        # the phone: Tokyo's dome and the Kanto plain around it, on the same surface
-        "phone": dict(centre=(139.62, 35.62), near=-45, far=75, step=1.2, half=95, top=55.0,
+        # the phone looks along the corridor instead, from high above beyond Tokyo (to the
+        # east-north-east) towards Osaka: the 400 km run down the screen, Tokyo in front, Nagoya and
+        # Osaka far off, Shizuoka and Hamamatsu along the coast at the left
+        "phone": dict(centre=(137.6, 35.1), look=254, near=-260, far=230, step=2.5, half=90, top=55.0,
+                      surf=(3.0, 0.3, 1.3, 1.5), cities=[0, 1, 2, 3, 5, 6], where="Tokyo to Osaka, seen from beyond Tokyo",
+                      cam=dict(dist=360, cam_h=320, target_h=0, fov_deg=34, y_frac=0.42)),
+        # the front page's particles (export_particles.py) keep the earlier phone view: Tokyo's dome
+        "front": dict(centre=(139.62, 35.62), near=-45, far=75, step=1.2, half=95, top=55.0,
                       surf=(3.0, 0.3, 1.3, 1.5), cities=[0],
                       cam=dict(dist=210, cam_h=95, target_h=8, fov_deg=36, y_frac=0.58))}
 
@@ -81,7 +91,7 @@ def render(W, H, out, A, view=None, bare=False):
     phone = H > W
     V = view or VIEW["phone" if phone else "desktop"]
     S = surface(A, *V["surf"])
-    G = Geo(*V["centre"])
+    G = Geo(*V["centre"], V.get("look", 0.0))
     cam = Cam(W, H, **V["cam"])
     z = min(W, H) / 2160 if not phone else W / 1290 * 0.75
     rows = np.arange(V["near"], V["far"] + 1e-9, V["step"])
@@ -123,12 +133,15 @@ def render(W, H, out, A, view=None, bare=False):
         hx, hy = float(hx[0]), float(hy[0])
         if not (0 < hx < W and 0 < hy < H):
             continue
-        top = horizon[max(int(hx) - 4, 0):int(hx) + 5].min()
-        d.line([(hx, hy - 14 * u), (hx, top - 60 * u)], fill=grey, width=max(1, int(u)))   # from the summit up past the skyline
-        d.text((hx, top - 72 * u), name, font=f, fill=grey, anchor="ms")
-    where = "Kanto" if phone else "Tokyo to Osaka"
+        # from the summit up past the skyline; looking along the corridor the near cities stand in
+        # front of the far ones, so each label sits just above its own summit instead
+        top = hy if V.get("look") else horizon[max(int(hx) - 4, 0):int(hx) + 5].min()
+        d.line([(hx, hy - 14 * u), (hx, top - 60 * u)], fill=grey, width=max(1, int(u)))
+        d.text((hx, top - 72 * u), name, font=f, fill=grey, anchor="ms",                   # a dark halo where it sits on the lines
+               stroke_width=int(4 * u) if V.get("look") else 0, stroke_fill=(0, 0, 0))
+    where = V.get("where", "Tokyo to Osaka from the Pacific")
     caption(im, "光の山  Mountains of light",
-            f"{where} from the Pacific, {len(rows)} lines {V['step'] * 1000:.0f} m apart, height = light at night  ·  NASA Black Marble",
+            f"{where}, {len(rows)} lines {V['step'] * 1000:.0f} m apart, height = light at night  ·  NASA Black Marble",
             ramp=[c for _, c in N.LAMP])
     save(im, out)
 
@@ -138,4 +151,4 @@ if __name__ == "__main__":
     render(*DESKTOP, "out/night_ridges_desktop.png", A)
     render(*PHONE, "out/night_ridges_phone.png", A)
     render(*DESKTOP, "out/night_ridges_bare_desktop.png", A, bare=True)
-    render(*PHONE, "out/night_ridges_bare_phone.png", A, bare=True)
+    render(*PHONE, "out/night_ridges_bare_phone.png", A, VIEW["front"], bare=True)

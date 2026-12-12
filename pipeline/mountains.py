@@ -50,24 +50,34 @@ def load(name):
                            SUMMIT=p["summit"], ecolor=F.ecolor, RAMP=F.RAMP)
 
 
-# both peaks from the east (az -90, a little turned for Kita-dake so Aino-dake stands clear).
-# Side: the range as layered skylines, widely spaced profiles from a low camera 30 km out.
+# both peaks from the east on the desktop (az -90, a little turned for Kita-dake so Aino-dake stands
+# clear). Side: the range as layered skylines, widely spaced profiles from a low camera 30 km out.
 # Ridges: close up, the lines starting just in front of the summit's east face (Kita-dake's
 # buttress, Hotaka's Karasawa cirque), light falling off away from the summit (spot, km).
-def _views(az):
+# The phone looks along the range instead (phone_az, from the north or south, turned so the twin
+# summits and their labels stand apart): the ranges run north to south, so from the east their
+# length lay across the narrow screen as a thin band; seen along it, the length runs into the
+# distance and the range fills the height. The camera is higher, looking down onto the ridges.
+def _views(az, phone_az):
     return {
         "side": {"desktop": dict(near=-9, far=14, step=0.5, half=10, spot=8, w=1.9,
                                  cam=dict(dist=30, cam_h=3.6, az_deg=az, target_h=2.6, fov_deg=21, y_frac=0.56)),
-                 "phone": dict(near=-7, far=12, step=0.4, half=6, spot=6, w=1.9,
+                 "phone": dict(near=-10, far=12, step=0.4, half=5, spot=7, w=1.9,
+                               cam=dict(dist=21, cam_h=8, az_deg=phone_az, target_h=2.0, fov_deg=21, y_frac=0.38)),
+                 # the front page's particles (--bare) keep the earlier phone view from the east
+                 "front": dict(near=-7, far=12, step=0.4, half=6, spot=6, w=1.9,
                                cam=dict(dist=26, cam_h=3.8, az_deg=az, target_h=2.85, fov_deg=12, y_frac=0.52))},
         "ridges": {"desktop": dict(near=-2.5, far=6.5, step=0.167, half=6.5, spot=4.5,
                                    cam=dict(dist=17, cam_h=6.6, az_deg=az, target_h=2.4, fov_deg=33, y_frac=0.45)),
-                   "phone": dict(near=-2.5, far=5.5, step=0.134, half=4.2, spot=3.5,
-                                 cam=dict(dist=15, cam_h=6.2, az_deg=az, target_h=2.6, fov_deg=24, y_frac=0.50))},
+                   "phone": dict(near=-10, far=11, step=0.134, half=5, spot=6,
+                                 cam=dict(dist=17, cam_h=11, az_deg=phone_az, target_h=2.0, fov_deg=30, y_frac=0.38))},
     }
 
 
-VIEWS = {"kitadake": _views(-80), "hotaka": _views(-95)}
+# Kita-dake from the north-north-west, Hotaka from the south-south-east (the ridges) and the
+# south-east (the skylines, from lower down, where Yari-ga-take would hide behind Oku-hotaka's label)
+VIEWS = {"kitadake": _views(-80, 160), "hotaka": _views(-95, -20)}
+VIEWS["hotaka"]["side"]["phone"]["cam"]["az_deg"] = -35
 VIEWS["hotaka"]["side"]["desktop"]["cam"]["fov_deg"] = 27      # wide enough for Yari-ga-take, 6 km north
 VIEWS["hotaka"]["side"]["desktop"]["half"] = 13
 
@@ -81,9 +91,11 @@ if __name__ == "__main__":
         for (W, H), kind in ((DESKTOP, "desktop"), (PHONE, "phone")):
             v = VIEWS[n]["side"][kind]
             if bare:
+                v = VIEWS[n]["side"]["front" if kind == "phone" else kind]
                 save(fuji_ridges.render(W, H, None, M, v, bare=True), f"out/{n}_side_bare_{kind}.png")
                 continue
+            side = fuji_ridges.side(v["cam"]["az_deg"])
             fuji_ridges.render(W, H, f"out/{n}_side_{kind}.png", M, v,
-                               text=(f"{M.jp}  {M.en} from the east", f"The range as layered skylines "
+                               text=(f"{M.jp}  {M.en} from the {side}", f"The range as layered skylines "
                                      f"{v['step'] * 1000:.0f} m apart, true vertical scale  ·  Copernicus DEM"))
             fuji_ridges.render(W, H, f"out/{n}_ridges_{kind}.png", M, VIEWS[n]["ridges"][kind])
