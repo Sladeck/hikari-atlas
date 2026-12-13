@@ -90,6 +90,7 @@ const CHAPTERS = [
       { id: 'nankai', en: 'The Nankai Trough', jp: '南海トラフ', files: ['nankai_ridges', 'nankai_sea'] },
       { id: 'regions', en: 'Region by region', jp: '地域ごと', files: ['tohoku', 'tokyo', 'kurils', 'izu', 'ryukyu', 'west'] },
       { id: 'great', en: 'Two great earthquakes', jp: '二つの大地震', files: ['tohoku_2011', 'kumamoto_2016'] },
+      { id: 'moving', en: 'Japan is moving', jp: '動く列島', files: ['japan_moving'] },
     ],
     wallpapers: [
       { file: 'japan', jp: '日本', en: 'Japan', note: 'Four plates meet under Japan. The bright band is the Japan Trench; the violet branch hanging below is the Pacific plate sinking towards 680 km under the Izu-Bonin arc. The frame holds 27,900 of the 30,167 quakes; the rest lie in the faded tails.' },
@@ -105,6 +106,7 @@ const CHAPTERS = [
       { file: 'west', jp: '西日本', en: 'Western & Central Japan', note: 'Quieter inland, which makes its big events stand out: Kobe 1995, Kumamoto 2016 and Noto 2024.' },
       { file: 'tohoku_2011', jp: '東日本大震災', en: 'The week after the M9', note: 'Every quake of M2.5 and up that JMA located in the seven days after 14:46 on 11 March 2011: 7,138 of them, filling a zone 500 km long within hours. White marks the first hours, amber the days after; the brightest star is the M9.0 itself.' },
       { file: 'kumamoto_2016', jp: '熊本地震', en: 'Kumamoto 2016', note: 'An M6.5 on 14 April, then an M7.3 on the same fault 28 hours later. The 13,445 quakes of M1.5 and up to the end of 2016 trace the Futagawa and Hinagu faults, white where the first hours struck, then run north-east past Aso towards Ōita as later bursts cool to red.' },
+      { file: 'japan_moving', jp: '動く列島', en: 'Japan is moving', note: 'The ground itself, measured by 1,319 GPS stations against the Eurasian plate. Each line follows the land\'s drift, as bright as it is fast. Eastern Hokkaido and the Pacific coast of Shikoku are dragged west-north-west by the plates sinking under them, about 3 to 4 cm a year, while San\'in, Hokuriku and northern Kyushu barely move. All of Tōhoku runs the other way, east-south-east towards the trench, still pulled by the 2011 earthquake: each station is its average over its whole record.' },
     ],
     method: [
       ['Data', 'USGS earthquake catalogue (ComCat), magnitude 4.5 and up, 1973 to October 2026, box 121 to 150°E, 23 to 47°N. Nuclear tests and landslides are filtered out.'],
@@ -114,12 +116,14 @@ const CHAPTERS = [
       ['3D view', 'Each quake is placed at its longitude, latitude and depth in kilometres, depth stretched twice, and seen through a perspective camera from above the Pacific. West of 136°E the quakes fade out, so the view holds the Pacific plate alone.'],
       ['The trench', 'The sea floor from ETOPO 2022 at 1 arc-minute (about 1.85 km), cut into profiles across the trench\'s general line off Tōhoku, which runs roughly 15 to 20° east of north, and drawn in ridge lines from the south like Fuji\'s, each line hiding what lies behind it. Colour is depth; depth is stretched eight times.'],
       ['The Nankai Trough', 'The same ETOPO 2022 sea floor, cut into profiles across the trough\'s general line, about 61° east of north, which runs through its floor found every half degree from 133.5 to 138.5°E. The view from the sea turns the profiles a quarter, so they run along the trough. The trough is under 5 km deep, so colour spans 5 km and depth is stretched ten times. The small map of Japan beside the caption draws the trough\'s line. The 1944 and 1946 earthquakes are as the Headquarters for Earthquake Research Promotion gives them.'],
+      ['GPS', 'Station velocities from the Nevada Geodetic Laboratory\'s MIDAS solutions in the IGS20 frame, turned to a fixed Eurasian plate with a rotation fitted on the laboratory\'s Eurasian stations. The 1,319 stations from Kyushu to Hokkaido are blended into one smooth field over the land, and each line follows it, brighter where the ground moves faster. The map is turned so the islands run along the screen.'],
     ],
     sources: [
       ['USGS ANSS Comprehensive Earthquake Catalog', 'https://earthquake.usgs.gov/fdsnws/event/1/'],
       ['JMA earthquake catalogue (震源データ)', 'https://www.data.jma.go.jp/eqev/data/bulletin/hypo.html'],
       ['ETOPO 2022 Global Relief Model, 60 arc-seconds (NOAA NCEI)', 'https://doi.org/10.25921/fd45-gt74'],
       ['Headquarters for Earthquake Research Promotion: the 1944 Tonankai and 1946 Nankai earthquakes', 'https://www.hp1039.jishin.go.jp/eqchreng/7-2-1.htm'],
+      ['Nevada Geodetic Laboratory, MIDAS GPS velocities (IGS20)', 'https://geodesy.unr.edu/'],
     ],
   },
   {
@@ -243,18 +247,27 @@ const CHAPTERS = [
     groups: [
       { id: 'all', en: 'Every storm', jp: 'すべての台風', files: ['typhoons', 'typhoon_decades'] },
       { id: 'two', en: 'Two typhoons', jp: '二つの台風', files: ['isewan_1959', 'hagibis_2019'] },
+      { id: 'wind', en: 'Winds', jp: '風', files: ['nanmadol_2022', 'monsoon', 'jetstream', 'kosa'] },
     ],
     wallpapers: [
       { file: 'typhoons', jp: '台風', en: 'Northwest Pacific typhoons', note: 'Every storm is a faint line; those that reached 930 hPa or lower are drawn bright, whitest where they peaked. The fan opening north-east is the recurve that brings typhoons to Japan.' },
       { file: 'typhoon_decades', jp: '十年ごと', en: 'Decade by decade', note: 'The same map once for every decade since 1951. The count hardly moves: about 24 to 30 storms a season, four or five of them deepening below 930 hPa, in every full decade. The last panel holds only the six seasons from 2020 to 2025, with fewer violent storms so far (20).' },
       { file: 'isewan_1959', jp: '伊勢湾台風', en: 'Typhoon Vera, 1959', note: 'The deadliest typhoon of postwar Japan. Vera deepened to 895 hPa on 23 September, made landfall on the Kii Peninsula on the evening of the 26th and drove a storm surge into Ise Bay; more than 5,000 people died or went missing. Each bead is six hours of travel: they spread apart as the storm races north across Honshu.' },
       { file: 'hagibis_2019', jp: '令和元年東日本台風', en: 'Typhoon Hagibis, 2019', note: 'Hagibis deepened to 915 hPa on 7 October, then curved north and made landfall on the Izu Peninsula on the evening of the 12th, its rain bursting river banks across eastern Japan. Each bead is six hours: the slow, bright days over the ocean, then the long strides as it sped away past Tōhoku.' },
+      { file: 'nanmadol_2022', jp: '台風ナンマドル', en: 'Typhoon Nanmadol, 2022', note: 'The wind 10 m above the sea at 3 in the afternoon on 18 September 2022, a few hours before Nanmadol came ashore near Kagoshima. Each line follows the wind, as bright as it is fast, so the storm draws its own spiral around the calm eye. This 25 km model reaches 36 m/s; it smooths the core, and the real eyewall was fiercer.' },
+      { file: 'monsoon', jp: '冬の季節風', en: 'The snow monsoon', note: 'A cold outbreak on 8 January 2021. The wind near the ground pours off the continent, crosses the warm Sea of Japan, which fills it with moisture, and climbs the mountains of the Japan Sea coast, where the moisture falls as snow. Whiter lines are colder air 1,500 m up. The phone is turned so the wind comes down the screen onto Honshu.' },
+      { file: 'jetstream', jp: '偏西風', en: 'The jet stream', note: 'The wind 10 km up at 9 in the morning on 8 February 2025. Winter is the jet\'s season: it runs out of China, over Japan and into the Pacific, here at up to 117 m/s, about 423 km/h, over Japan. Flights heading east ride it, flights heading west fly into it. The phone is turned so the jet runs up the screen.' },
+      { file: 'kosa', jp: '黄砂', en: 'Yellow sand', note: 'In April 2023 a dust storm over Mongolia and northern China sent dust to Japan. These are 6,000 parcels of air set off over the Gobi on 10 April and carried for four days by the wind 3 km up: 69% of them passed over Japan or within about 50 km of its coast. They show where the air went, not the dust itself. The phone is turned so the air rises from the Gobi at the bottom to Japan at the top.' },
     ],
     method: [
       ['Data', 'JMA RSMC Tokyo best track: 6-hourly position, grade and central pressure of every storm since 1951.'],
       ['Colour', 'Lower pressure means a stronger storm: deep blue at birth, cyan as it deepens, white at its peak. Extratropical tails fade to violet.'],
+      ['Wind', 'NOAA GFS analyses on a 0.25° grid, about 25 km: the wind 10 m up for Nanmadol and the monsoon, at 250 hPa, about 10 km up, for the jet stream, and at 700 hPa, about 3 km up, every six hours for the yellow sand. Each line follows the wind both ways from a seed, brighter where it is faster. The yellow sand follows parcels through the changing wind instead, an hour at a time.'],
     ],
-    sources: [['JMA RSMC Tokyo best track data', 'https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/besttrack.html']],
+    sources: [
+      ['JMA RSMC Tokyo best track data', 'https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/besttrack.html'],
+      ['NOAA Global Forecast System (GFS) analyses, NOAA Open Data on AWS', 'https://registry.opendata.aws/noaa-gfs-bdp-pds/'],
+    ],
   },
   {
     id: 'rivers',
@@ -281,7 +294,7 @@ const CHAPTERS = [
     groups: [
       { id: 'japan', en: 'All of Japan', jp: '日本全体', files: ['rivers_japan', 'rivers_basins'] },
       { id: 'regions', en: 'Kantō and Hokkaido', jp: '関東と北海道', files: ['rivers_kanto', 'rivers_hokkaido'] },
-      { id: 'kuroshio', en: 'Kuroshio', jp: '黒潮', files: ['kuroshio', 'kuroshio_along'] },
+      { id: 'kuroshio', en: 'Ocean currents', jp: '海流', files: ['kuroshio', 'kuroshio_along', 'oyashio'] },
     ],
     wallpapers: [
       { file: 'rivers_japan', jp: '日本の川', en: 'Rivers of Japan', note: 'Not one line of coast, only rivers: 42,984 reaches, each lit by its average flow. The white veins are the great rivers; the blue lace between them is the mountain streams, so dense on these steep, rainy islands that the land draws itself.' },
@@ -290,12 +303,14 @@ const CHAPTERS = [
       { file: 'rivers_hokkaido', jp: '北海道', en: 'Hokkaido', note: 'The Ishikari drains the heart of the island from the Daisetsu mountains to the Sea of Japan. With the Shinano it carries more water than any other river in Japan, about 490 m³/s on average in this data. The phone wallpaper is framed on its basin.' },
       { file: 'kuroshio', jp: '黒潮', en: 'Kuroshio, the black current', note: 'The river in the sea. On 1 October 2025 the Kuroshio enters from the south-west, slips through the Tokara Strait, runs along Shikoku and Kii and leaves the coast off the Boso peninsula, where it reached 2.15 m/s, about four knots. Past Japan it meanders east into the Pacific, shedding eddies on both sides. The phone wallpaper follows it from the Tokara Strait to Boso.' },
       { file: 'kuroshio_along', jp: '黒潮に沿って', en: 'Along the Kuroshio', note: 'The same day with the map turned so the current runs along the screen: up the phone, across the desktop, from the Tokara Strait to the Boso peninsula. North is no longer up; Japan\'s coast lies to the left of the current on the phone and above it on the desktop.' },
+      { file: 'oyashio', jp: '潮目', en: 'Where the currents meet', note: 'Off Tōhoku on 15 March 2025. The warm Kuroshio, in gold, leaves the coast and meanders east; the cold Oyashio, in blue, comes down from the north to meet it. Where they meet the sea breaks into eddies 100 to 300 km across, warm rings and cold rings, and the mixing water off Sanriku makes it one of Japan\'s richest fishing grounds.' },
     ],
     method: [
       ['Data', 'HydroRIVERS v1.0, from WWF and McGill University, traced from 15 arc-second (about 500 m) terrain: every river draining at least 10 km² or carrying at least 0.1 m³/s. Flows are modelled long-term averages, so they differ a little from gauged figures.'],
       ['Light', 'Each reach adds light along its length, more for more water (the square root of its flow), coloured from indigo to white on a log scale. Nothing is painted over, so confluences glow where the water gathers.'],
       ['Japan', 'Only reaches on Japan\'s islands in the Natural Earth 10 m land outlines are kept, the four islands of the Northern Territories among them, so no river from the continent, Sakhalin or Taiwan enters the frame. The national view is rotated so the islands run along the screen.'],
       ['Kuroshio', 'Surface geostrophic currents for 1 October 2025 from NOAA CoastWatch, worked out from the height of the sea measured by satellite altimeters, on a 0.25° grid. Each line follows the flow for a fixed distance, brighter and whiter where the water is faster, so the current draws itself; near the coast the grid has no data, so it stays dark. The turned wallpapers rotate the map about the current\'s axis.'],
+      ['Oyashio', 'The same NOAA CoastWatch currents for 15 March 2025, each line coloured by that day\'s sea surface temperature from MUR, a blend of satellite measurements on a 0.01° grid.'],
       ['Basins', 'Every reach records the outlet of its whole river system. Each system gets its own hue, the largest ones the most distinct.'],
       ['Animation', 'The rivers flow from their springs down to the sea, ordered by distance to the sea along the river: the far headwaters light first, every reach lights from its upstream end down, and all of them reach the coast together. The counter ends on the longest path from a spring to the sea in this data, the Tone\'s, 299.5 km. Official lengths, measured on finer maps, are longer: 322 km for the Tone and 367 km for the Shinano, Japan\'s longest river, which this data sends to the sea through the shorter Ōkōzu channel.'],
     ],
@@ -303,6 +318,7 @@ const CHAPTERS = [
       ['HydroRIVERS v1.0, Lehner & Grill (2013), HydroSHEDS', 'https://www.hydrosheds.org/products/hydrorivers'],
       ['Natural Earth 10 m land', 'https://www.naturalearthdata.com/'],
       ['NOAA CoastWatch, sea surface height and geostrophic currents (nesdisSSH1day)', 'https://coastwatch.pfeg.noaa.gov/erddap/info/nesdisSSH1day/index.html'],
+      ['NOAA CoastWatch, MUR sea surface temperature (jplMURSST41)', 'https://coastwatch.pfeg.noaa.gov/erddap/info/jplMURSST41/index.html'],
     ],
   },
   {

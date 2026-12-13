@@ -45,26 +45,27 @@ AXIS = ((129.9, 29.6), (141.6, 35.4))
 
 class RotFrame:
     """lon/lat -> pixels on a map turned so the segment a -> b runs from the bottom to the top of the
-    screen through its centre, filling the height but `pad` at each end. Local km, equirectangular."""
-    def __init__(self, W, H, a, b, pad=0.1, up=True):
-        self.W, self.H = W, H
+    screen through its centre, filling the height but `pad` at each end. Local km, equirectangular.
+    foot: the share of the height kept clear at the bottom (for the caption plate)."""
+    def __init__(self, W, H, a, b, pad=0.1, up=True, foot=0.0):
+        self.W, self.H, self.cy = W, H, H * (1 - foot) / 2
         self.lon0, self.lat0 = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
         self.kx, self.ky = 111.32 * np.cos(np.radians(self.lat0)), 110.57
         dx, dy = (b[0] - a[0]) * self.kx, (b[1] - a[1]) * self.ky
         # turn a -> b to point straight up (a phone) or to the right (a desktop)
         th = (np.pi / 2 if up else 0.0) - np.arctan2(dy, dx)
         self.c, self.s_ = np.cos(th), np.sin(th)
-        self.scale = (H if up else W) * (1 - 2 * pad) / np.hypot(dx, dy)    # px per km
+        self.scale = (H * (1 - foot) if up else W) * (1 - 2 * pad) / np.hypot(dx, dy)    # px per km
         self.deg = np.degrees(th)
 
     def __call__(self, lon, lat):
         x = (np.asarray(lon) - self.lon0) * self.kx; y = (np.asarray(lat) - self.lat0) * self.ky
         xr, yr = x * self.c - y * self.s_, x * self.s_ + y * self.c
-        return self.W / 2 + xr * self.scale, self.H / 2 - yr * self.scale
+        return self.W / 2 + xr * self.scale, self.cy - yr * self.scale
 
     def bounds(self):
         """The lon/lat box around the screen's corners."""
-        px = np.array([0, self.W, 0, self.W]) - self.W / 2; py = self.H / 2 - np.array([0, 0, self.H, self.H])
+        px = np.array([0, self.W, 0, self.W]) - self.W / 2; py = self.cy - np.array([0, 0, self.H, self.H])
         xr, yr = px / self.scale, py / self.scale
         x, y = xr * self.c + yr * self.s_, -xr * self.s_ + yr * self.c
         lon, lat = self.lon0 + x / self.kx, self.lat0 + y / self.ky
@@ -126,7 +127,7 @@ def render(W, H, box=DESKTOP_BOX, seed=7, frame=None, note=None):
             rgb = np.array([0.15, 0.75, 1.0])[None] * (1 - tt[:, None] ** 2) + np.array([0.85, 1.0, 1.0])[None] * tt[:, None] ** 2
             c.add_polyline(px[g, k], py[g, k], rgb, w=(0.003 + 0.6 * tt ** 1.8) * fade[g], step=0.8)
     im = c.finish(core=0.7, glow=5, glow_amt=0.35, gain=1.4)
-    caption(im, "Kuroshio, the black current",
+    caption(im, "黒潮  Kuroshio, the black current",
             (note or "Surface currents around Japan on 1 October 2025, each line as bright as the water is fast")
             + "  ·  NOAA CoastWatch, geostrophic currents from satellite altimetry")
     return im
