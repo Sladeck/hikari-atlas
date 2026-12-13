@@ -65,11 +65,14 @@ npm run sizes                # after replacing wallpaper PNGs: refresh the sizes
   `wallpapers/feature` WebP previews, `wallpapers/card` the chapter pages' pictures and tab
   thumbnails (shrunk so thin lines keep their light), `data/` and `particles/` binary data for the animations,
   `video/` the pre-rendered tsunami.
-- **Chapter pages**: the build writes a copy of `index.html` per chapter (`fuji.html`,
-  `vite.config.js`), so chapter URLs (`/fuji`) answer 200; any other address answers a real 404
+- **Gallery** (`src/components/GalleryPage.vue`, `/gallery`): every wallpaper on one page, pictures
+  only, with a Desktop / Phone tab (`?k=phone`) and the fullscreen viewer. Linked from the rail and
+  the header's 目次 menu.
+- **Chapter pages**: the build writes a copy of `index.html` per chapter and per other page (`fuji.html`,
+  `gallery.html`; `SECTIONS` and `PAGES` in `vite.config.js`), so their URLs (`/fuji`) answer 200; any other address answers a real 404
   with `index.html` as the body, and the app shows its "not found" page (`NotFound.vue`).
 - **Search engines**: `public/robots.txt` points to `sitemap.xml`, which the build writes from
-  `SECTIONS` (`vite.config.js`). `index.html` holds the canonical link and the JSON-LD; `App.vue`
+  `SECTIONS` and `PAGES` (`vite.config.js`). `index.html` holds the canonical link and the JSON-LD; `App.vue`
   updates the title, canonical, `og:url` and description for each chapter. Old `#/fuji` links are
   redirected in `src/router.js`.
 - **Download counts** (`src/downloads.js`): each Download button also sends a POST to

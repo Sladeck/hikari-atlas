@@ -35,12 +35,13 @@ watch(
 )
 // the tab's title, description and address, in the current language
 const head = (sel, attr, v) => document.head.querySelector(sel)?.setAttribute(attr, v)
-watch([() => route.meta.section, () => route.meta.notFound, sections], ([s]) => {
-  document.title = s ? `${local(s).title} · ${t('name')}` : route.meta.notFound ? `${t('notFound').tab} · ${t('name')}` : t('name')
-  const url = `https://hikari-atlas.com${s ? `/${s.id}` : '/'}`
+watch([() => route.meta.section, () => route.meta.notFound, () => route.meta.gallery, sections], ([s, , g]) => {
+  document.title = s ? `${local(s).title} · ${t('name')}` : g ? `${t('gallery')} · ${t('name')}`
+    : route.meta.notFound ? `${t('notFound').tab} · ${t('name')}` : t('name')
+  const url = `https://hikari-atlas.com${s ? `/${s.id}` : g ? '/gallery' : '/'}`
   head('link[rel=canonical]', 'href', url)
   head('meta[property="og:url"]', 'content', url)
-  head('meta[name=description]', 'content', s ? local(s).scene.line : t('thesis'))
+  head('meta[name=description]', 'content', s ? local(s).scene.line : g ? t('galleryLine') : t('thesis'))
 }, { immediate: true })
 </script>
 

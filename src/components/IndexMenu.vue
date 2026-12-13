@@ -5,6 +5,7 @@
 import { ref, computed, watch, onBeforeUnmount, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 import DepartureBoard from './DepartureBoard.vue'
+import Icon from './Icon.vue'
 import { lang, t, sections } from '../i18n.js'
 import { selected } from '../station.js'
 
@@ -38,6 +39,7 @@ onBeforeUnmount(() => { removeEventListener('keydown', key); removeEventListener
     <Transition name="drop">
       <div v-show="open" id="index-panel" class="panel">
         <DepartureBoard :selected="here" compact />
+        <div class="more"><router-link to="/gallery" class="ctl"><Icon name="grid" />{{ t('gallery') }}</router-link></div>
         <!-- the front page has no footer on phones: its lines come with the index -->
         <div v-if="home" class="foot-lines">
           <p>{{ t('foot1')[0] }}<span class="mono">#000000</span>{{ t('foot1')[1] }}</p>
@@ -65,6 +67,10 @@ onBeforeUnmount(() => { removeEventListener('keydown', key); removeEventListener
 .drop-enter-active, .drop-leave-active { transition: opacity .3s var(--ease-out), transform .4s var(--ease-out), clip-path .45s var(--ease-out); }
 .drop-enter-from, .drop-leave-to { opacity: 0; transform: translateY(-6px); clip-path: inset(0 0 100% 0); }
 @media (max-width: 520px) { .panel { right: 0; width: 100vw; border-inline: 0; } }
+.more { padding: 14px var(--gutter); border-top: 1px solid var(--line); }
+.more .ctl { width: 100%; min-height: 44px; }
+.more .ctl svg { width: 16px; height: 16px; }
+.more .router-link-active { border-color: var(--accent); color: var(--accent); }
 .foot-lines { display: grid; gap: 10px; padding: 20px var(--gutter) 28px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; font-weight: 300; }
 .foot-lines p { margin: 0; }
 </style>

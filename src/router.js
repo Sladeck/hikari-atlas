@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import SectionPage from './components/SectionPage.vue'
 import HomePage from './components/HomePage.vue'
 import NotFound from './components/NotFound.vue'
+import GalleryPage from './components/GalleryPage.vue'
 import { SECTIONS } from './sections.js'
 
 // pages cross-fade out-in, so the scroll waits until the new page is in (App calls pageEntered);
@@ -16,13 +17,15 @@ if (location.hash.startsWith('#/')) {
   try { history.replaceState(null, '', location.hash.slice(1)) } catch { /* another origin */ }
 }
 
-// history mode: each chapter has its own URL for search engines. The build writes a copy of
-// index.html per chapter (vite.config.js); nginx serves anything else as a 404 with index.html
+// history mode: each chapter, and the gallery of every wallpaper, has its own URL for search engines.
+// The build writes a copy of index.html for each (vite.config.js, SECTIONS and PAGES); nginx serves
+// anything else as a 404 with index.html
 export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', component: HomePage },
     ...SECTIONS.map((s) => ({ path: `/${s.id}`, component: SectionPage, props: { section: s }, meta: { section: s } })),
+    { path: '/gallery', component: GalleryPage, meta: { gallery: true } },     // every wallpaper, pictures only
     { path: '/:pathMatch(.*)*', component: NotFound, meta: { notFound: true } },     // nginx sends these with a 404 status
   ],
   scrollBehavior(to, from, saved) {

@@ -24,6 +24,7 @@ function poke() { if (home.value) touched() }
       <router-link to="/" class="name" :class="{ ja: lang === 'ja' }" :aria-label="t('home')">{{ t('name') }}</router-link>
       <LangSwitch />
     </div>
+    <router-link to="/gallery" class="ctl gallery-link"><Icon name="grid" />{{ t('gallery') }}</router-link>
     <DepartureBoard :selected="home ? selected : here" :preview="home" @select="select" />
     <p class="thesis">{{ t('thesis') }}</p>
     <!-- a plain link, not Ko-fi's widget script: nothing of theirs loads on the site -->
@@ -45,7 +46,9 @@ function poke() { if (home.value) touched() }
 .by { font-size: 13px; font-weight: 300; color: var(--dim); }
 .by a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--edge); transition: color .2s; }
 .by a:hover { color: var(--accent); text-decoration-color: currentColor; }
-.tip .ctl svg { width: 16px; height: 16px; }
+.tip .ctl svg, .gallery-link svg { width: 16px; height: 16px; }
+.gallery-link { align-self: flex-start; min-height: 44px; }
+.gallery-link.router-link-active { border-color: var(--accent); color: var(--accent); }
 .thesis { margin: auto 0 0; padding-top: 12px; max-width: 40ch; font-weight: 300; font-size: 14px; line-height: 1.55; color: var(--dim); }
 
 /* phones: the header carries the name, so the rail is just the board under the front page's stage */
