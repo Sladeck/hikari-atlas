@@ -35,7 +35,7 @@ def render(W, H, out, k=3.0):
     mx, my = (0.08, 0.07) if phone else (0.07, 0.11)
     nc, ny = len(cities), Y1 - Y0 + 1
     if phone:      # years run down, cities south -> north left to right
-        cw, ch = W * (1 - 2 * mx) / nc, H * (1 - 2 * my - 0.04) / ny
+        cw, ch = W * (1 - 2 * mx) / nc, H * (1 - 2 * my - 0.075) / ny     # ends above the caption plate
     else:          # years run right, cities south -> north bottom to top
         cw, ch = W * (1 - 2 * mx) / ny, H * (1 - 2 * my) / nc
     cv = Canvas(W, H)

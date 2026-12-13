@@ -47,13 +47,13 @@ def lights():
 class Frame:
     """The Rivers chapter's rotated national view (or a north-up box), with its inverse, so every
     output pixel can look up the light under it."""
-    def __init__(self, W, H, box=None):
+    def __init__(self, W, H, box=None, foot=0.13):
         self.W, self.H = W, H
         if box is None:
             import rivers
             R = rivers.load()
             main = R["pts"][::7]; main = main[main[:, 1] > 30.9]
-            P = rivers.RotProj(W, H, main)
+            P = rivers.RotProj(W, H, main, foot=foot)
             self.k, self.lon0, self.lat0, self.th = P.k, P.lon0, P.lat0, P.th
             self.s, self.uc, self.vc, self.res = P.s, P.uc, P.vc, P.res
         else:
@@ -148,7 +148,7 @@ def export_nightfall(OUT, W, H, tag, A, view=None):
     and the minute each pixel's sun sets (PNG, 0 = no light), on the same frame as the wallpaper.
     `view`: frame the country for a W x view window (the phone stage's 3:4) in the middle of W x H."""
     V = view or H
-    F = Frame(W, V)
+    F = Frame(W, V, foot=0.05)                          # the animation's framing, as it was exported
     L = sample(A, F)
     I = np.clip(L, 0, 1) ** 1.8
     img = np.clip(1 - np.exp(-lamp(np.clip(L, 0, 1)) * I[..., None] * 1.3 * 1.9), 0, 1) ** 0.9

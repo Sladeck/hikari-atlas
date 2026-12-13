@@ -224,7 +224,7 @@ def stripes(W, H, out, k=3.0):
     mx, my = (0.08, 0.07) if phone else (0.07, 0.11)
     nc, ny = len(cities), y1 - y0 + 1
     if phone:
-        cw, ch = W * (1 - 2 * mx) / nc, H * (1 - 2 * my - 0.04) / ny
+        cw, ch = W * (1 - 2 * mx) / nc, H * (1 - 2 * my - 0.075) / ny     # ends above the caption plate
     else:
         cw, ch = W * (1 - 2 * mx) / ny, H * (1 - 2 * my) / nc
     cv = Canvas(W, H)

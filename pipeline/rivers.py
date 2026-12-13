@@ -102,7 +102,9 @@ def load():
 
 class RotProj:
     """Whole country, rotated so the islands run along the long side of the screen (as trains.py)."""
-    def __init__(self, W, H, pts):
+    def __init__(self, W, H, pts, foot=0.13):
+        """foot: the share of a phone's height kept clear at the bottom (the caption plate; the
+        chapter animations, export_web.py, keep their 0.05)."""
         self.W, self.H, self.lon0, self.lat0 = W, H, 137.0, 36.0
         self.k = np.cos(np.radians(self.lat0))
         u, v = (pts[:, 0] - self.lon0) * self.k, pts[:, 1] - self.lat0
@@ -111,7 +113,7 @@ class RotProj:
         self.th = -phi if W >= H else np.pi / 2 - phi
         ur, vr = self._rot(u, v)
         lu, hu = np.percentile(ur, [0.05, 99.95]); lv, hv = np.percentile(vr, [0.05, 99.95])
-        res = 0.05 * H if H > W else 0.0
+        res = foot * H if H > W else 0.0
         self.s = min(W * 0.97 / (hu - lu), (H - res) * 0.95 / (hv - lv))
         self.uc, self.vc, self.res = (lu + hu) / 2, (lv + hv) / 2, res
 

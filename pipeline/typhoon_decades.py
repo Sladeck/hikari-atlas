@@ -23,7 +23,7 @@ def label(a, b):
 def render(W, H, out):
     phone = H > W
     cols, rows = (2, 4) if phone else (4, 2)
-    mx, top, bottom = (0.05 * W, 0.05 * H, 0.09 * H) if phone else (0.03 * W, 0.04 * H, 0.08 * H)
+    mx, top, bottom = (0.05 * W, 0.05 * H, 0.135 * H) if phone else (0.03 * W, 0.04 * H, 0.08 * H)   # phone: clear of the plate
     gap = 0.012 * max(W, H)
     pw = int((W - 2 * mx - (cols - 1) * gap) / cols)
     ph = int((H - top - bottom - (rows - 1) * gap) / rows)

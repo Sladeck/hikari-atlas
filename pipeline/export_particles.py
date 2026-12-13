@@ -49,9 +49,18 @@ def write(name, x, y, z, rgb, a):
 def from_render(img, kind, n, gamma=1.35):
     im = np.asarray(Image.open(f"out/{img}_{kind}.png").convert("RGB"), np.float32) / 255
     H, W, _ = im.shape
-    # drop the caption strip and a thin border
+    # drop the caption (its plate, as common.save recorded it, with a margin; else the old strip) and a thin border
     lum = im.max(-1)
-    lum[int(H * (0.93 if kind == "desktop" else 0.90)):, : int(W * (0.6 if kind == "desktop" else 0.8))] = 0
+    rects = {}                                       # common.save appends one line per render; the last one counts
+    if os.path.exists("out/captions.jsonl"):
+        for line in open("out/captions.jsonl"):
+            rects.update(json.loads(line))
+    if rects.get(f"{img}_{kind}"):                   # null: rendered with the old text caption
+        x0, y0, x1, y1 = rects[f"{img}_{kind}"]
+        m = int(0.01 * W)
+        lum[max(0, y0 - m): y1 + m, max(0, x0 - m): x1 + m] = 0
+    else:
+        lum[int(H * (0.93 if kind == "desktop" else 0.90)):, : int(W * (0.6 if kind == "desktop" else 0.8))] = 0
     lum[:, :2] = lum[:, -2:] = 0
     # sample on a 2x downscaled grid to keep it fast, then jitter inside the cell
     s = 2

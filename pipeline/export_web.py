@@ -131,7 +131,7 @@ def rivers(OUT):
     import rivers as rv
     R = rv.load()
     main = R["pts"][::7]; main = main[main[:, 1] > 30.9]
-    Pd, Pp = rv.RotProj(DW, DH, main), Band(rv.RotProj(PW, PV, main))
+    Pd, Pp = rv.RotProj(DW, DH, main), Band(rv.RotProj(PW, PV, main, foot=0.05))   # the animation's framing, as exported
     off, pts = R["off"], R["pts"]
     xs, offs = [], [0]
     for i in range(len(off) - 1):

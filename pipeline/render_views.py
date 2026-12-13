@@ -166,9 +166,8 @@ def render(df, name, view, W, H, phone):
     stats = caption(im, d[fade > 0.5], view, W, H, phone)
     os.makedirs(OUT, exist_ok=True)
     kind = "phone" if phone else "desktop"
-    im.save(f"{OUT}/{name}_{kind}.png", optimize=True)
-    black = float((arr.max(-1) == 0).mean())
-    print(f"{name:9s} {kind:7s} {len(d):6d} quakes  black={black:.1%}")
+    common.save(im, f"{OUT}/{name}_{kind}.png")            # also records where the caption's plate sits
+    print(f"{name:9s} {kind:7s} {len(d):6d} quakes")                 # common.save printed the black share
     return stats
 
 

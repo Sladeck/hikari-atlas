@@ -53,7 +53,7 @@ ST = np.stack([_st.lng.astype(float).values, _st.lat.astype(float).values], 1)
 
 class RotProj:
     """Whole country: rotate so the main islands run along the long side (like Fault Light)."""
-    def __init__(self, W, H):
+    def __init__(self, W, H, foot=0.13):                  # foot: a phone's bottom share kept for the caption plate
         self.W, self.H, self.lon0, self.lat0 = W, H, 137.0, 36.0
         self.k = np.cos(np.radians(self.lat0))
         pts = np.concatenate([g[::20] for g, *_ in SEGS])
@@ -63,7 +63,7 @@ class RotProj:
         self.th = -phi if W >= H else np.pi / 2 - phi
         ur, vr = self._rot(u, v)
         lu, hu = np.percentile(ur, [0.3, 99.7]); lv, hv = np.percentile(vr, [0.3, 99.7])
-        res = 0.05 * H if H > W else 0.0
+        res = foot * H if H > W else 0.0
         self.s = min(W * 0.97 / (hu - lu), (H - res) * 0.95 / (hv - lv))
         self.uc, self.vc, self.res = (lu + hu) / 2, (lv + hv) / 2, res
 

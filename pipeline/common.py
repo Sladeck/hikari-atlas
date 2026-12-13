@@ -86,11 +86,41 @@ class Canvas:
         return Image.fromarray(arr)
 
 
+# captions are drawn on a plate (plate()); HIKARI_CAPTION=text brings back the old plain text
+CAPTION = os.environ.get("HIKARI_CAPTION", "plate")
+
+
+def _as_plate(im, title, desc, ramp, phone):
+    """The usual caption arguments, drawn as a plate: "富士山  Mount Fuji" gives the Japanese name and
+    the title, "what it shows  ·  source" the description and the source, and the ramp the key and
+    the plate's light (its most vivid colour)."""
+    import re
+    m = re.match(r"^([^\x00-\x7f][^ ]*?)\s{2,}(.*)$", title)
+    jp, en = (m.group(1), m.group(2)) if m else ("", title)
+    what, src = (desc.rsplit("  ·  ", 1) + [""])[:2] if "  ·  " in desc else (desc, "")
+    if ramp is not None:
+        r = np.asarray(ramp, np.float32)
+        acc = r[np.argmax(r.max(1) - r.min(1) + 0.3 * r.max(1))]
+    else:
+        acc = (0.75, 0.75, 0.75)
+    plate(im, jp, en, what, src, accent=tuple(acc), ramp=ramp, phone=phone)
+    return _PLATE_TOP[0]
+
+
+_PLATE_TOP = [0]
+_PLATE_RECT = [None]                                       # the last plate drawn (x0, y0, x1, y1), until saved
+
+
 def caption(im, title, desc="", ramp=None, phone=None):
-    """Bottom-left: a short title, and under it a smaller dim line saying what the picture is, led by
-    an optional thin colour bar (list of rgb 0..1). The description wraps onto more lines rather than
-    run past the strip export_particles.py blanks, and a soft halo dims the light under the words so
-    they read over any picture. Returns the title's baseline (y), so locator() can sit above it."""
+    """The caption, bottom-left. By default on a plate (plate(), through _as_plate()); it returns the
+    plate's top (y), so locator() can sit above it.
+    With HIKARI_CAPTION=text, the old plain text: a short title, and under it a smaller dim line saying
+    what the picture is, led by an optional thin colour bar (list of rgb 0..1). The description wraps
+    onto more lines rather than run past the strip export_particles.py blanks, and a soft halo dims the
+    light under the words so they read over any picture. Returns the title's baseline (y)."""
+    if CAPTION == "plate":
+        return _as_plate(im, title, desc, ramp, phone)
+    _PLATE_RECT[0] = "text"                                # save() records that this render has no plate
     W, H = im.size
     phone = H > W if phone is None else phone
     u = H / 2160 if not phone else W / 1290 * 0.9
@@ -139,8 +169,105 @@ def caption(im, title, desc="", ramp=None, phone=None):
     return ty
 
 
+def plate(im, jp, title, desc, source, accent=(0.6, 0.85, 1.0), ramp=None, ramp_ends=None, phone=None):
+    """The caption on a plate: a black rounded panel (true black inside, for OLED), a thin edge in
+    the picture's own light, the Japanese name in that light, the English title, what the picture
+    shows, and a last line with the colour key and the source, small and dim.
+    Desktop: the Japanese name large in a column of its own, bottom-left. Phone: compact, the name and
+    the title on one line, low on the screen but clear of the home bar."""
+    W, H = im.size
+    phone = H > W if phone is None else phone
+    acc = np.asarray(accent, np.float32)
+    col = lambda k: tuple(int(v * 255 * k) for v in acc)
+    if phone:
+        u = W / 1290
+        fj, ft = ImageFont.truetype(F_REG, int(46 * u)), ImageFont.truetype(F_LIGHT, int(34 * u))
+        fd, fs = ImageFont.truetype(F_LIGHT, int(23 * u)), ImageFont.truetype(F_LIGHT, int(19 * u))
+        pad, lh = 28 * u, 32 * u
+        x0, y1 = W * 0.06, H - 150 * u
+        maxw = W * 0.88 - 2 * pad
+        tx0 = pad                                                     # one column; the name leads the title
+    else:
+        u = H / 2160
+        fj, ft = ImageFont.truetype(F_REG, int(64 * u)), ImageFont.truetype(F_LIGHT, int(36 * u))
+        fd, fs = ImageFont.truetype(F_LIGHT, int(22 * u)), ImageFont.truetype(F_LIGHT, int(18 * u))
+        pad, lh = 34 * u, 32 * u
+        x0, y1 = W * 0.025, H - 64 * u
+        jw = fj.getlength(jp) if jp else 0
+        tx0 = pad + jw + 30 * u if jp else pad                        # the text column, after the name
+        maxw = W * 0.36 - tx0 - pad                                   # a readable measure
+    rows = []
+    for word in desc.split(" "):
+        if rows and fd.getlength(rows[-1] + " " + word) <= maxw:
+            rows[-1] += " " + word
+        else:
+            rows.append(word)
+    rw, rh = int((120 if phone else 150) * u), max(2, int(4 * u))
+    key = ramp is not None
+    tail = (ramp_ends + "    " if ramp_ends else "") + (source or "")
+    tail_x = (rw + 16 * u) if key else 0
+    head_w = (fj.getlength(jp) + 18 * u if (phone and jp) else 0) + ft.getlength(title)
+    textw = max([head_w] + [fd.getlength(r) for r in rows] + [tail_x + fs.getlength(tail)])
+    head_h = (fj.size if phone and jp else ft.size) * 1.15
+    body_h = head_h + 10 * u + len(rows) * lh + ((8 * u + max(fs.size, rh) * 1.3) if (key or tail) else 0)
+    ph = max(body_h, 0 if phone or not jp else fj.size * 1.2) + 2 * pad
+    pw = tx0 + textw + pad
+    y0 = y1 - ph
+    r = (14 if phone else 18) * u
+
+    # the panel: black inside, and a short soft shadow so its edge does not cut the light abruptly
+    m = Image.new("L", im.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle([x0, y0, x0 + pw, y1], r, fill=255)
+    mf = np.asarray(m, np.float32) / 255
+    mm = np.maximum(mf, gaussian_filter(mf, 12 * u) * 0.7)
+    a = np.asarray(im.convert("RGB"), np.float32) * (1 - np.clip(mm, 0, 1))[..., None]
+    a = (a + 0.5).astype(np.uint8)
+    a[mf > 0] = 0
+    im.paste(Image.fromarray(a))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([x0, y0, x0 + pw, y1], r, outline=col(0.32), width=max(1, int(1.5 * u)))
+
+    tx, y = x0 + tx0, y0 + pad
+    if phone:
+        base = y + head_h * 0.82                                      # the name and the title share a baseline
+        hx = tx
+        if jp:
+            d.text((hx, base), jp, font=fj, fill=col(0.85), anchor="ls")
+            hx += fj.getlength(jp) + 18 * u
+        d.text((hx, base), title, font=ft, fill=(215, 215, 215), anchor="ls")
+    else:
+        if jp:
+            d.text((x0 + pad, y0 + pad), jp, font=fj, fill=col(0.85), anchor="lt")
+            lx = x0 + pad + jw + 15 * u
+            d.line([(lx, y0 + pad * 0.9), (lx, y1 - pad * 0.9)], fill=col(0.25), width=max(1, int(u)))
+        d.text((tx, y), title, font=ft, fill=(215, 215, 215), anchor="lt")
+    y += head_h + 10 * u
+    for row in rows:
+        d.text((tx, y), row, font=fd, fill=(135, 135, 135), anchor="lt")
+        y += lh
+    if key or tail:
+        mid = y + 8 * u + max(fs.size, rh) * 0.55
+        if key:
+            rmp = np.asarray(ramp, np.float32)
+            for i in range(rw):
+                p = i / (rw - 1) * (len(rmp) - 1); k = int(p); t = p - k
+                cc = rmp[k] * (1 - t) + rmp[min(k + 1, len(rmp) - 1)] * t
+                d.line([(tx + i, mid - rh / 2), (tx + i, mid + rh / 2)], fill=tuple(int(v * 255 * 0.8) for v in cc))
+        if tail:
+            d.text((tx + tail_x, mid), tail, font=fs, fill=(105, 105, 105), anchor="lm")
+    _PLATE_TOP[0] = y0
+    _PLATE_RECT[0] = (x0, y0, x0 + pw, y1)
+    return im
+
+
 def save(im, path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    if _PLATE_RECT[0] is not None:                         # where the plate sits, for export_particles.py
+        import json                                        # one line per render, appended (scripts run in parallel)
+        rect = None if _PLATE_RECT[0] == "text" else [round(v) for v in _PLATE_RECT[0]]   # None: plain text caption
+        with open(os.path.join(HERE, "out", "captions.jsonl"), "a") as f:
+            f.write(json.dumps({os.path.splitext(os.path.basename(path))[0]: rect}) + "\n")
+        _PLATE_RECT[0] = None
     im.save(path, optimize=True)
     a = np.asarray(im)
     print(f"{path}: black={(a.max(-1) == 0).mean():.1%}")
@@ -190,8 +317,8 @@ def add_sprite(canvas, x, y, sprite, rgb, w=1.0):
 def locator(im, lon, lat, title_y, phone=None, size=230):
     """A small outline of Japan's four main islands above the caption, with a dot where the picture
     is, so a close-up says where in Japan it stands. lon/lat may be arrays (a line, e.g. a trough).
-    title_y: the caption title's baseline, as caption() returns it (the title rises when the
-    description wraps)."""
+    title_y: what caption() returns: the plate's top (or, with HIKARI_CAPTION=text, the title's
+    baseline, which rises when the description wraps)."""
     from rivers import japan_polygons
     W, H = im.size
     phone = H > W if phone is None else phone
