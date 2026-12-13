@@ -152,6 +152,7 @@ const CHAPTERS = [
       { id: 'volcanoes', en: 'The volcanoes', jp: '火山', files: ['volcanoes_japan', 'volcanoes_slab'] },
       { id: 'aso', en: 'The Aso caldera', jp: '阿蘇カルデラ', files: ['aso_ridges', 'aso_skyline'] },
       { id: 'stripes', en: 'Eruption stripes', jp: '噴火のストライプ', files: ['volcanoes_stripes'] },
+      { id: 'onsen', en: 'Hot springs', jp: '温泉', files: ['onsen'] },
     ],
     wallpapers: [
       { file: 'volcanoes_japan', jp: '日本の火山', en: 'Volcanoes of Japan', note: 'The 116 volcanoes of Japan on the Smithsonian list, the 11 of the Northern Territories among them, over land drawn faintly by its rivers. Aso, with 172 eruptions on record, burns brightest. The white points are the 22 that have erupted since 2000: Sakurajima, Aso and Ontake among them, Etorofu-Yakeyama on Iturup, and Nishinoshima and Fukutoku-Okanoba far out in the Ogasawaras.' },
@@ -159,6 +160,7 @@ const CHAPTERS = [
       { file: 'aso_ridges', jp: '阿蘇カルデラ', en: 'The Aso caldera', note: 'Aso, in the middle of Kyushu, in ridge lines seen from the south-south-west, and on the phone from the north, looking down over the floor to the cones. The caldera is 25 km from north to south and 17 km from east to west, left by four great eruptions of pyroclastic flows between about 270,000 and 90,000 years ago. Its rim runs round the caldera; inside, the floor lies flat, and the central cones stand in a line roughly east to west across the middle, highest Taka-dake at 1,592 m. Naka-dake, 1,506 m, has kept erupting through history, and with 172 eruptions on record Aso burns brightest in the first picture. Heights are stretched twice, three times on the phone.' },
       { file: 'aso_skyline', jp: '重なる稜線', en: 'As layered skylines', note: 'The same caldera as layered skylines. On the desktop it is seen from the west: the slopes outside the rim in front, then the rim, with the central cones rising beyond it. On the phone it is seen from the south: the central cones in front, and the flat floor running back to the north rim. Heights are stretched twice, three times on the phone.' },
       { file: 'volcanoes_stripes', jp: '噴火の縞', en: 'Eruption stripes', note: 'One thread per volcano, south at the bottom, from 1600 to today; each of the 825 confirmed eruptions lights its thread for as long as it lasted. The record grows dense after 1900, as observation spread, and some threads hardly go dark: Sakurajima has erupted almost without pause since 1955, Suwanosejima since 2004.' },
+      { file: 'onsen', jp: '温泉', en: 'Onsen, where the ground is warm', note: 'The hot springs that OpenStreetMap\'s volunteers have mapped from Kyushu to Hokkaido: 278 springs and 736 onsen baths fed by them, 1,014 points of light. They follow the warm ground: 45% lie within 30 km of one of the volcanoes on this page, against 13% of Japan\'s shrines. Only part of Japan\'s onsen are mapped, so the picture shows where they cluster rather than how many there are.' },
     ],
     method: [
       ['Data', 'Volcanoes of the World, from the Global Volcanism Program of the Smithsonian Institution: every Holocene volcano it lists for Japan (105) and for the Northern Territories, which it files as Japan administered by Russia (11), and the 1,769 eruptions recorded at these 116, 1,492 confirmed. JMA\'s own list of 111 active volcanoes, which also takes in the Northern Territories, counts some differently.'],
@@ -167,12 +169,14 @@ const CHAPTERS = [
       ['Stripes', 'The 825 confirmed eruptions since 1600, at 68 volcanoes, each drawn from its start to its end (eruptions still going run to today), with a burst at its start. Colour and brightness follow the VEI, the 0 to 8 scale of explosivity. The Smithsonian files Sakurajima under the Aira caldera and Tarumae under Shikotsu; the labels use the names Japan knows.'],
       ['Animation', 'The same eruptions year by year: a ring of light at each start, a glow for as long as it lasts, then an ember cooling over about 25 years.'],
       ['Aso', 'The ground from the Copernicus DEM GLO-30 (30 m), drawn in ridge lines as Fuji is in its chapter. A kilometre of relief over 25 km reads flat, so heights are stretched: twice on the desktop, three times on the phone, where the views are closer. The caldera\'s size and history and the heights of its peaks are JMA\'s. The small map of Japan beside the caption marks where it is.'],
+      ['Onsen', 'OpenStreetMap, from the Geofabrik extract of Japan of 13 December 2026: every point or outline tagged natural=hot_spring, and every public bath tagged bath:type=onsen, outlines placed at the mean of their points, each a soft dot of light on the turned national view of the Rivers chapter. OSM is mapped by volunteers, so the density follows how thoroughly each place is mapped as well as what is there.'],
     ],
     sources: [
       ['Global Volcanism Program, Smithsonian Institution: Volcanoes of the World (accessed October 2026)', 'https://volcano.si.edu/'],
       ['USGS ANSS Comprehensive Earthquake Catalog', 'https://earthquake.usgs.gov/fdsnws/event/1/'],
       ['Copernicus DEM GLO-30, produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved', 'https://registry.opendata.aws/copernicus-dem/'],
       ['JMA: Asosan (阿蘇山)', 'https://www.data.jma.go.jp/vois/data/fukuoka/503_Asosan/503_index.html'],
+      ['OpenStreetMap contributors (ODbL), Geofabrik extract of Japan', 'https://download.geofabrik.de/asia/japan/index.html'],
     ],
   },
   {
@@ -474,21 +478,25 @@ const CHAPTERS = [
     groups: [
       { id: 'japan', en: 'All of Japan', jp: '日本全体', files: ['night_japan', 'night_rivers'] },
       { id: 'tokaido', en: 'The Tōkaidō', jp: '東海道', files: ['night_tokaido'] },
+      { id: 'shrines', en: 'The shrines', jp: '神社', files: ['shrines'] },
     ],
     wallpapers: [
       { file: 'night_japan', jp: '夜の日本', en: 'Japan at night', note: 'Every light on Japan\'s islands in 2016, the same rotated frame as the Rivers chapter, warm amber where the light is faint and white where it is brightest. The lights of Korea, China and Russia are switched off at the coast, so the islands float alone.' },
       { file: 'night_tokaido', jp: '東海道', en: 'The Tōkaidō corridor', note: 'Tokyo, Nagoya and Osaka, and the almost unbroken string of cities between them along the old Tōkaidō road, where the Shinkansen runs today. Tokyo Bay is the dark notch in the brightest light. The phone wallpaper holds Kantō alone.' },
       { file: 'night_rivers', jp: '光と川', en: 'Light and rivers', note: 'The lights over the faint river network of the Rivers chapter. The cities crowd onto the plains where the rivers meet the sea; upstream, the valleys stay dark all the way to the springs.' },
+      { file: 'shrines', jp: '神社', en: 'Jinja, the shrines', note: 'Every place OpenStreetMap tags as Shinto from Kyushu to Hokkaido, 53,634 of them, each a point of vermilion. Like the lights on this page they draw the plains and valleys where people live, and the mountains between stay dark.' },
     ],
     method: [
       ['Data', 'NASA Earth Observatory Black Marble 2016: a composite of the best cloud-free nights of each month of the year from the VIIRS day/night band on the Suomi NPP satellite, at 15 arc-seconds (about 500 m). This grayscale image is NASA\'s visual stretch of the light, not a calibrated measurement, so the shares on this page are measured in the image.'],
       ['Japan', 'Only light on Japan\'s islands, the land of the Rivers chapter grown by about 4 km for the coast and its harbours, is kept. The rest of the picture is pixels switched off.'],
       ['Light', 'The stretch is eased back towards linear light so the city cores keep their streets, then coloured from amber for the faintest glow to white for the brightest.'],
       ['Animation', 'Nightfall on the autumn equinox, 23 September 2025: each pixel comes on over about 20 minutes after its own sunset, computed from NOAA\'s solar equations. The sun sets first on Iturup, around 17:05 JST, then on eastern Hokkaido around 17:15, and last on the Ryukyus, after 18:40; Tokyo goes dark at 17:38.'],
+      ['Shrines', 'OpenStreetMap, from the Geofabrik extract of Japan of 13 December 2026: every point or outline tagged religion=shinto, outlines placed at the mean of their points, each a soft dot of light on the turned national view of the Rivers chapter. A shrine mapped as several features counts more than once, and OSM is mapped by volunteers, so the density follows how thoroughly each place is mapped as well as what is there.'],
     ],
     sources: [
       ['NASA Earth Observatory, Black Marble 2016 (Suomi NPP VIIRS)', 'https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/'],
       ['NOAA Global Monitoring Laboratory, General solar position calculations', 'https://gml.noaa.gov/grad/solcalc/solareqns.PDF'],
+      ['OpenStreetMap contributors (ODbL), Geofabrik extract of Japan', 'https://download.geofabrik.de/asia/japan/index.html'],
     ],
   },
 ]
