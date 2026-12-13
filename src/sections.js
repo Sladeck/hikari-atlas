@@ -281,23 +281,28 @@ const CHAPTERS = [
     groups: [
       { id: 'japan', en: 'All of Japan', jp: '日本全体', files: ['rivers_japan', 'rivers_basins'] },
       { id: 'regions', en: 'Kantō and Hokkaido', jp: '関東と北海道', files: ['rivers_kanto', 'rivers_hokkaido'] },
+      { id: 'kuroshio', en: 'Kuroshio', jp: '黒潮', files: ['kuroshio', 'kuroshio_along'] },
     ],
     wallpapers: [
       { file: 'rivers_japan', jp: '日本の川', en: 'Rivers of Japan', note: 'Not one line of coast, only rivers: 42,984 reaches, each lit by its average flow. The white veins are the great rivers; the blue lace between them is the mountain streams, so dense on these steep, rainy islands that the land draws itself.' },
       { file: 'rivers_basins', jp: '流域', en: 'River systems', note: 'The same rivers, each of the 3,141 river systems in its own colour, so the watersheds show where the rain decides which sea it will reach. The largest patches are the Tone in Kantō, the Ishikari in Hokkaido and the Shinano, from Nagano to Niigata.' },
       { file: 'rivers_kanto', jp: '関東', en: 'Kantō and the Tone', note: 'Japan\'s largest river basin, 15,908 km² in this data. The Tone gathers the rivers of Gunma and Tochigi and runs east to the Pacific at Chōshi. It once emptied into Tokyo Bay; engineers of the Edo period turned it east, and the Arakawa and the Tama still reach the bay on their own.' },
       { file: 'rivers_hokkaido', jp: '北海道', en: 'Hokkaido', note: 'The Ishikari drains the heart of the island from the Daisetsu mountains to the Sea of Japan. With the Shinano it carries more water than any other river in Japan, about 490 m³/s on average in this data. The phone wallpaper is framed on its basin.' },
+      { file: 'kuroshio', jp: '黒潮', en: 'Kuroshio, the black current', note: 'The river in the sea. On 1 October 2025 the Kuroshio enters from the south-west, slips through the Tokara Strait, runs along Shikoku and Kii and leaves the coast off the Boso peninsula, where it reached 2.15 m/s, about four knots. Past Japan it meanders east into the Pacific, shedding eddies on both sides. The phone wallpaper follows it from the Tokara Strait to Boso.' },
+      { file: 'kuroshio_along', jp: '黒潮に沿って', en: 'Along the Kuroshio', note: 'The same day with the map turned so the current runs along the screen: up the phone, across the desktop, from the Tokara Strait to the Boso peninsula. North is no longer up; Japan\'s coast lies to the left of the current on the phone and above it on the desktop.' },
     ],
     method: [
       ['Data', 'HydroRIVERS v1.0, from WWF and McGill University, traced from 15 arc-second (about 500 m) terrain: every river draining at least 10 km² or carrying at least 0.1 m³/s. Flows are modelled long-term averages, so they differ a little from gauged figures.'],
       ['Light', 'Each reach adds light along its length, more for more water (the square root of its flow), coloured from indigo to white on a log scale. Nothing is painted over, so confluences glow where the water gathers.'],
       ['Japan', 'Only reaches on Japan\'s islands in the Natural Earth 10 m land outlines are kept, the four islands of the Northern Territories among them, so no river from the continent, Sakhalin or Taiwan enters the frame. The national view is rotated so the islands run along the screen.'],
+      ['Kuroshio', 'Surface geostrophic currents for 1 October 2025 from NOAA CoastWatch, worked out from the height of the sea measured by satellite altimeters, on a 0.25° grid. Each line follows the flow for a fixed distance, brighter and whiter where the water is faster, so the current draws itself; near the coast the grid has no data, so it stays dark. The turned wallpapers rotate the map about the current\'s axis.'],
       ['Basins', 'Every reach records the outlet of its whole river system. Each system gets its own hue, the largest ones the most distinct.'],
       ['Animation', 'The rivers flow from their springs down to the sea, ordered by distance to the sea along the river: the far headwaters light first, every reach lights from its upstream end down, and all of them reach the coast together. The counter ends on the longest path from a spring to the sea in this data, the Tone\'s, 299.5 km. Official lengths, measured on finer maps, are longer: 322 km for the Tone and 367 km for the Shinano, Japan\'s longest river, which this data sends to the sea through the shorter Ōkōzu channel.'],
     ],
     sources: [
       ['HydroRIVERS v1.0, Lehner & Grill (2013), HydroSHEDS', 'https://www.hydrosheds.org/products/hydrorivers'],
       ['Natural Earth 10 m land', 'https://www.naturalearthdata.com/'],
+      ['NOAA CoastWatch, sea surface height and geostrophic currents (nesdisSSH1day)', 'https://coastwatch.pfeg.noaa.gov/erddap/info/nesdisSSH1day/index.html'],
     ],
   },
   {
