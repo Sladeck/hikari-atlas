@@ -53,9 +53,7 @@ def render(W, H):
                 bright=lambda s: np.clip((s - lo) / (hi - lo), 0, 1), colour=colour, width=0.5, curve=1.8, floor=0.002)
     im = c.finish(core=0.7, glow=5, glow_amt=0.3, gain=1.6 if H > W else 1.1)   # the zoomed phone: fewer lines a screen
     plate(im, "冬の季節風", "The snow monsoon",
-          "8 January 2021, 9 in the morning: cold air pours off the continent and across the Sea of Japan, "
-          "gathers moisture over the warm sea and drops it as snow on the mountains of the Japan Sea coast. "
-          "Lines follow the wind near the ground, as bright as it is fast, as white as the air 1,500 m up is cold.",
+          "Cold air off the continent brings snow to the Japan Sea coast, 8 January 2021.",
           "NOAA GFS analysis: 10 m wind, 850 hPa temperature, 00 UTC", accent=(0.65, 0.85, 1.0),
           ramp=[s[1] for s in STOPS], ramp_ends="0 to -20 °C at 1,500 m")
     return im

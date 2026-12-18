@@ -116,9 +116,7 @@ def render(W, H):
                 bright=lambda s: np.clip((s - lo) / (hi - lo), 0, 1), colour=colour, width=0.5, curve=1.3, floor=0.004)
     im = c.finish(core=0.7, glow=4, glow_amt=0.3, gain=1.3)
     plate(im, "動く列島", "Japan is moving",
-          f"The ground itself, measured by {len(S)} GPS stations against the Eurasian plate: each line follows "
-          "the land's drift, as bright as it is fast. Each station's average over its whole record, in Tōhoku "
-          "blending the squeeze before 2011 with the pull toward the trench since.",
+          f"The drift of the ground at {len(S)} GPS stations, each line as bright as the land moves fast.",
           "Nevada Geodetic Laboratory, MIDAS GPS velocities (IGS20, Eurasia fixed)",
           accent=(1.0, 0.6, 0.3), ramp=[(1.0, 0.32, 0.12), (1.0, 0.72, 0.35), (1.0, 0.96, 0.88)], ramp_ends=f"{lo} to {hi} mm a year")
     return im

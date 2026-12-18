@@ -11,6 +11,7 @@ import numpy as np
 from PIL import ImageDraw, ImageFont
 import sakura as sk
 from common import Canvas, caption, save, DESKTOP, PHONE, F_LIGHT
+from common import SHOW_LABELS
 
 d = sk.df
 n = d.groupby("l_code").year.transform("size")
@@ -59,25 +60,26 @@ def render(W, H, out, k=3.0):
     z = min(W, H) / 2160
     im = cv.finish(core=2.2 * z, glow=7 * z, glow_amt=0.4, gain=2.2, gamma=0.85, black=1.5e-2)
 
-    dr = ImageDraw.Draw(im)
-    u = z * (1.5 if phone else 1)
-    f = ImageFont.truetype(F_LIGHT, int(18 * u))
-    tick = (80, 70, 75)
-    for yr in (1960, 1980, 2000, Y1):
-        j = yr - Y0 + 0.5
-        if phone:
-            dr.text((W * mx - 14 * u, H * my + j * ch), str(yr), font=f, fill=tick, anchor="rm")
-        else:
-            dr.text((W * mx + j * cw, H * (1 - my) + 30 * u), str(yr), font=f, fill=tick, anchor="mm")
-    for name in ("NAHA", "KAGOSHIMA", "TOKYO", "SENDAI", "SAPPORO", "WAKKANAI"):
-        hit = cities[cities.name == name]
-        if not len(hit):
-            continue
-        i = ROW[hit.index[0]] + 0.5
-        if phone:
-            dr.text((W * mx + i * cw, H * my - 16 * u), name.title(), font=f, fill=tick, anchor="ls")
-        else:
-            dr.text((W * mx - 14 * u, H * (1 - my) - i * ch), name.title(), font=f, fill=tick, anchor="rm")
+    if SHOW_LABELS:                                   # labels on the picture: off, these are wallpapers
+        dr = ImageDraw.Draw(im)
+        u = z * (1.5 if phone else 1)
+        f = ImageFont.truetype(F_LIGHT, int(18 * u))
+        tick = (80, 70, 75)
+        for yr in (1960, 1980, 2000, Y1):
+            j = yr - Y0 + 0.5
+            if phone:
+                dr.text((W * mx - 14 * u, H * my + j * ch), str(yr), font=f, fill=tick, anchor="rm")
+            else:
+                dr.text((W * mx + j * cw, H * (1 - my) + 30 * u), str(yr), font=f, fill=tick, anchor="mm")
+        for name in ("NAHA", "KAGOSHIMA", "TOKYO", "SENDAI", "SAPPORO", "WAKKANAI"):
+            hit = cities[cities.name == name]
+            if not len(hit):
+                continue
+            i = ROW[hit.index[0]] + 0.5
+            if phone:
+                dr.text((W * mx + i * cw, H * my - 16 * u), name.title(), font=f, fill=tick, anchor="ls")
+            else:
+                dr.text((W * mx - 14 * u, H * (1 - my) - i * ch), name.title(), font=f, fill=tick, anchor="rm")
     caption(im, f"桜の縞  Sakura stripes, {Y0}–{Y1}",
             f"Each of {len(cities)} cities against its own average: pink early, blue late  ·  JMA",
             ramp=[LATE * 0.5, MID * 0.4, EARLY])

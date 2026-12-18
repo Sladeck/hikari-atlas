@@ -88,6 +88,10 @@ class Canvas:
 
 # captions are drawn on a plate (plate()); HIKARI_CAPTION=text brings back the old plain text
 CAPTION = os.environ.get("HIKARI_CAPTION", "plate")
+# wallpapers carry only the plate's title and description: no labels, axes or north arrows on the
+# picture, and no colour key or source line on the plate (the chapter page gives those).
+# HIKARI_LABELS=1 brings them all back.
+SHOW_LABELS = os.environ.get("HIKARI_LABELS") == "1"
 
 
 def _as_plate(im, title, desc, ramp, phone):
@@ -120,6 +124,8 @@ def caption(im, title, desc="", ramp=None, phone=None):
     light under the words so they read over any picture. Returns the title's baseline (y)."""
     if CAPTION == "plate":
         return _as_plate(im, title, desc, ramp, phone)
+    if not SHOW_LABELS:                                    # as plate(): no colour bar, no source
+        ramp, desc = None, desc.rsplit("  ·  ", 1)[0]
     _PLATE_RECT[0] = "text"                                # save() records that this render has no plate
     W, H = im.size
     phone = H > W if phone is None else phone
@@ -172,9 +178,11 @@ def caption(im, title, desc="", ramp=None, phone=None):
 def plate(im, jp, title, desc, source, accent=(0.6, 0.85, 1.0), ramp=None, ramp_ends=None, phone=None):
     """The caption on a plate: a black rounded panel (true black inside, for OLED), a thin edge in
     the picture's own light, the Japanese name in that light, the English title, what the picture
-    shows, and a last line with the colour key and the source, small and dim.
+    shows, and (with HIKARI_LABELS=1 only) a last line with the colour key and the source, small and dim.
     Desktop: the Japanese name large in a column of its own, bottom-left. Phone: compact, the name and
     the title on one line, low on the screen but clear of the home bar."""
+    if not SHOW_LABELS:
+        source, ramp, ramp_ends = None, None, None
     W, H = im.size
     phone = H > W if phone is None else phone
     acc = np.asarray(accent, np.float32)

@@ -43,9 +43,7 @@ def render(W, H):
                 bright=lambda s: np.clip((s - lo) / (hi - lo), 0, 1), colour=colour, width=0.9, curve=2.0, floor=0.001)
     im = c.finish(core=0.7, glow=6, glow_amt=0.4, gain=1.7)
     plate(im, "台風", "Typhoon Nanmadol",
-          "18 September 2022, 3 in the afternoon, a few hours before it came ashore near Kagoshima. "
-          f"The wind near the sea curls into the eye, as bright as it is fast: up to {sp.max():.0f} m/s in this "
-          "25 km model, which smooths the core; the real eyewall was fiercer.",
+          "The winds of 18 September 2022, hours before it came ashore near Kagoshima.",
           "NOAA GFS analysis: 10 m wind, 06 UTC", accent=(0.85, 0.55, 1.0),
           ramp=[(0.45, 0.25, 1.0), (0.85, 0.55, 1.0), (1, 0.95, 1)], ramp_ends=f"{lo} to {hi} m/s")
     return im

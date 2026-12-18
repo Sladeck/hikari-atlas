@@ -11,6 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import map_coordinates, gaussian_filter, binary_dilation
 from common import caption, save, DESKTOP, PHONE, F_LIGHT
+from common import SHOW_LABELS
 from japan_land import JP, land_mask, light_japan
 
 S = np.load("out/tsunami_sim.npz")
@@ -132,32 +133,33 @@ def render(W, H, out, bare=False):
     if bare:
         save(im, out)
         return
-    d = ImageDraw.Draw(im)
-    u = H / 2160 if not phone else W / 1290 * 0.9
-    f = ImageFont.truetype(F_LIGHT, int(17 * u))
-    P = lambda lo, la: px(W, H, box, lo, la)
-    (jlo, jla), (elo, ela) = LABEL_AT[kind]
-    halo(d, P(jlo, jla), "日本  Japan", ImageFont.truetype(F_LIGHT, int(22 * u)), u, (190, 165, 130), "mm")
-    ex, ey = P(*EPI)
-    label(d, f, u, ex, ey, "震源  Epicentre, magnitude 9.0", *P(elo, ela), "lm")
-    for key, jpn, en, lo, la in PLACES:
-        x, y = P(lo, la)
-        if not (0 < x < W and 0 < y < H):
-            continue
-        right = x > W * 0.8
-        tx, ty = x + (-60 if right else 60) * u, y - 40 * u
-        label(d, f, u, x, y, f"{jpn}  {en}, {hours(arrival_at(lo, la))}", tx, ty, "rm" if right else "lm")
-    # hour rings: where the line out from the epicentre first meets each one
-    (tlo, tla), hrs = RING_LABELS[kind]
-    tx, ty = P(tlo, tla)
-    for s in np.linspace(0, 1, 4000):
-        x, y = ex + (tx - ex) * s, ey + (ty - ey) * s
-        a = arr[int(y), int(x)]
-        if hrs and hrs[0] <= a < 90:
-            halo(d, (x, y), f"{hrs[0]} h", f, u, (110, 150, 155), "mm")
-            hrs = hrs[1:]
+    if SHOW_LABELS:                                   # labels on the picture: off, these are wallpapers
+        d = ImageDraw.Draw(im)
+        u = H / 2160 if not phone else W / 1290 * 0.9
+        f = ImageFont.truetype(F_LIGHT, int(17 * u))
+        P = lambda lo, la: px(W, H, box, lo, la)
+        (jlo, jla), (elo, ela) = LABEL_AT[kind]
+        halo(d, P(jlo, jla), "日本  Japan", ImageFont.truetype(F_LIGHT, int(22 * u)), u, (190, 165, 130), "mm")
+        ex, ey = P(*EPI)
+        label(d, f, u, ex, ey, "震源  Epicentre, magnitude 9.0", *P(elo, ela), "lm")
+        for key, jpn, en, lo, la in PLACES:
+            x, y = P(lo, la)
+            if not (0 < x < W and 0 < y < H):
+                continue
+            right = x > W * 0.8
+            tx, ty = x + (-60 if right else 60) * u, y - 40 * u
+            label(d, f, u, x, y, f"{jpn}  {en}, {hours(arrival_at(lo, la))}", tx, ty, "rm" if right else "lm")
+        # hour rings: where the line out from the epicentre first meets each one
+        (tlo, tla), hrs = RING_LABELS[kind]
+        tx, ty = P(tlo, tla)
+        for s in np.linspace(0, 1, 4000):
+            x, y = ex + (tx - ex) * s, ey + (ty - ey) * s
+            a = arr[int(y), int(x)]
+            if hrs and hrs[0] <= a < 90:
+                halo(d, (x, y), f"{hrs[0]} h", f, u, (110, 150, 155), "mm")
+                hrs = hrs[1:]
     caption(im, "津波  The Tōhoku tsunami, 2011",
-            "The highest wave in 24 hours, simulated on the real ocean depth; one ring an hour", ramp=RAMP)
+            "The highest wave in 24 hours, one ring an hour", ramp=RAMP)
     save(im, out)
 
 

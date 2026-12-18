@@ -96,8 +96,7 @@ def render(W, H):
         c.add_polyline(px[:, k], py[:, k], rgb, w=(0.012 + 0.16 * tt ** 1.6) * fade * g, step=0.8)
     im = c.finish(core=0.7, glow=5, glow_amt=0.3, gain=1.1)
     plate(im, "黄砂", "Yellow sand",
-          "Where the air over the Gobi went from 10 April 2023, the week a dust storm over Mongolia and northern China "
-          f"reached Japan's skies: 6,000 parcels of air carried by the wind 3 km up for four days, {jp.mean():.0%} of them passed over Japan or within about 50 km of its coast.",
+          f"Air leaving the Gobi on 10 April 2023, followed for four days: {jp.mean():.0%} of it reached Japan.",
           "NOAA GFS analyses, 700 hPa wind every 6 hours; trajectories, not measured dust", accent=(1.0, 0.75, 0.4),
           ramp=[(1.0, 0.62, 0.25), (1.0, 0.92, 0.72)], ramp_ends="5 to 35 m/s")
     return im

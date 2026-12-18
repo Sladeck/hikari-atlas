@@ -12,6 +12,7 @@ from PIL import ImageDraw, ImageFont
 from scipy.ndimage import map_coordinates
 import fuji as F
 from common import Canvas, caption, save, F_LIGHT, DESKTOP, PHONE
+from common import SHOW_LABELS
 
 KM = 111.32                                             # km per degree of latitude
 
@@ -107,37 +108,38 @@ def render(W, H, out, M=F, view=None, text=None, bare=False):
     im = cv.finish(core=0.45 * max(1, z), glow=4 * z, glow_amt=0.4, gain=3.2, black=1.5e-2)
     if bare:
         return im
-    d = ImageDraw.Draw(im)
-    u = H / 2160 if not phone else W / 1290 * 0.9
-    f = ImageFont.truetype(F_LIGHT, int(17 * u))
-    grey = (110, 110, 110)
-    labels = list(M.labels)
-    if M is not F:                                       # a 30 m model can misorder twin summits: label the real one
-        labels.insert(0, (M.SUMMIT[0], M.SUMMIT[1], f"{M.jp}  {M.height:,} m"))
-        peak = None
-    for plon, plat, name in labels:
-        e, n = (plon - M.SUMMIT[0]) * KM * kk, (plat - M.SUMMIT[1]) * KM
-        hx, hy, _ = cam.project(np.array([e]), np.array([n]), height(M, np.array([plon]), np.array([plat])) / 1000)
-        hx, hy = float(hx[0]), float(hy[0])
-        if not (0 < hx < W and 0 < hy < H):
-            continue
-        if hy <= horizon[int(hx)] + 3:                   # on the skyline: a short leader straight up
-            d.line([(hx, hy - 16 * u), (hx, hy - 60 * u)], fill=grey, width=max(1, int(u)))
-            d.text((hx, hy - 72 * u), name, font=f, fill=grey, anchor="ms")
-        else:                                            # on the near face: out into the dark beside it
-            tw = d.textlength(name, font=f)
-            lx = min(hx + 0.09 * W, W - tw - 0.04 * W)
-            ly = horizon[int(lx):int(lx + tw) + 1].min() - 46 * u
-            d.line([(hx, hy - 8 * u), (lx - 6 * u, ly + 6 * u)], fill=grey, width=max(1, int(u)))
-            d.text((lx, ly), name, font=f, fill=grey, anchor="ls")
-    if peak:                                            # the summit, with a leader line
-        px, py, _ = peak
-        d.line([(px, py - 16 * u), (px, py - 70 * u)], fill=grey, width=max(1, int(u)))
-        d.text((px, py - 82 * u), getattr(M, "summit_name", f"{M.jp}  {M.height:,} m"), font=f, fill=grey, anchor="ms")
+    if SHOW_LABELS:                                   # labels on the picture: off, these are wallpapers
+        d = ImageDraw.Draw(im)
+        u = H / 2160 if not phone else W / 1290 * 0.9
+        f = ImageFont.truetype(F_LIGHT, int(17 * u))
+        grey = (110, 110, 110)
+        labels = list(M.labels)
+        if M is not F:                                       # a 30 m model can misorder twin summits: label the real one
+            labels.insert(0, (M.SUMMIT[0], M.SUMMIT[1], f"{M.jp}  {M.height:,} m"))
+            peak = None
+        for plon, plat, name in labels:
+            e, n = (plon - M.SUMMIT[0]) * KM * kk, (plat - M.SUMMIT[1]) * KM
+            hx, hy, _ = cam.project(np.array([e]), np.array([n]), height(M, np.array([plon]), np.array([plat])) / 1000)
+            hx, hy = float(hx[0]), float(hy[0])
+            if not (0 < hx < W and 0 < hy < H):
+                continue
+            if hy <= horizon[int(hx)] + 3:                   # on the skyline: a short leader straight up
+                d.line([(hx, hy - 16 * u), (hx, hy - 60 * u)], fill=grey, width=max(1, int(u)))
+                d.text((hx, hy - 72 * u), name, font=f, fill=grey, anchor="ms")
+            else:                                            # on the near face: out into the dark beside it
+                tw = d.textlength(name, font=f)
+                lx = min(hx + 0.09 * W, W - tw - 0.04 * W)
+                ly = horizon[int(lx):int(lx + tw) + 1].min() - 46 * u
+                d.line([(hx, hy - 8 * u), (lx - 6 * u, ly + 6 * u)], fill=grey, width=max(1, int(u)))
+                d.text((lx, ly), name, font=f, fill=grey, anchor="ls")
+        if peak:                                            # the summit, with a leader line
+            px, py, _ = peak
+            d.line([(px, py - 16 * u), (px, py - 70 * u)], fill=grey, width=max(1, int(u)))
+            d.text((px, py - 82 * u), getattr(M, "summit_name", f"{M.jp}  {M.height:,} m"), font=f, fill=grey, anchor="ms")
     where = side(V["cam"]["az_deg"])
     what = "Mount Fuji's summit cone" if M is F else M.en
-    title, desc = text or (f"{M.jp}  {what}", f"{len(rows)} ridge lines {V['step'] * 1000:.0f} m apart, seen from the "
-                                   f"{where}, true vertical scale  ·  {'30 m DEM' if M is F else 'Copernicus DEM'}")
+    title, desc = text or (f"{M.jp}  {what}", f"Ridge lines seen from the {where}"
+                                   f"  ·  {'30 m DEM' if M is F else 'Copernicus DEM'}")
     caption(im, title, desc, ramp=F.RAMP)
     save(im, out)
 

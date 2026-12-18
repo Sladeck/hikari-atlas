@@ -129,8 +129,7 @@ def render(W, H, out, view=None, bare=False):
     lon, lat = F.lonlat(*deepest[1])
     print(f"deepest on the drawn floor: {-deepest[0]:.0f} m at {lat:.2f} N {lon:.2f} E")
     caption(im, "日本海溝  The Japan Trench",
-            f"The sea floor off Tohoku seen from the south, {len(rows)} profiles {V['step']:g} km apart, "
-            f"depth {EXAG:.0f}x  ·  ETOPO 2022",
+            "The sea floor off Tōhoku, seen from the south  ·  ETOPO 2022",
             ramp=[c for _, c in DEPTH[:6]])
     save(im, out)
     return deepest

@@ -48,9 +48,8 @@ def render(W, H):
                 slow=3, bright=lambda s: np.clip((s - lo) / (hi - lo), 0, 1), colour=colour, width=0.45, curve=2.2, floor=0.0015)
     im = c.finish(core=0.7, glow=5, glow_amt=0.3, gain=1.1)
     plate(im, "偏西風", "The jet stream",
-          f"The wind 10 km above Japan at 9 in the morning on 8 February 2025, each line as bright as the air is fast. "
-          f"Over Japan it reached {sp[np.ix_((lat >= 30) & (lat <= 40), (lon >= 130) & (lon <= 145))].max():.0f} m/s, about "
-          f"{sp[np.ix_((lat >= 30) & (lat <= 40), (lon >= 130) & (lon <= 145))].max() * 3.6:.0f} km/h.",
+          f"The wind 10 km up on 8 February 2025, up to "
+          f"{sp[np.ix_((lat >= 30) & (lat <= 40), (lon >= 130) & (lon <= 145))].max() * 3.6:.0f} km/h over Japan.",
           "NOAA GFS analysis, 250 hPa wind, 00 UTC", accent=(0.75, 0.7, 1.0),
           ramp=[(0.35, 0.3, 1.0), (0.75, 0.7, 1.0), (1, 0.97, 1)], ramp_ends=f"{lo} to {hi} m/s")
     return im

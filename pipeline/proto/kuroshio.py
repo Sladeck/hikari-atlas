@@ -128,7 +128,7 @@ def render(W, H, box=DESKTOP_BOX, seed=7, frame=None, note=None):
             c.add_polyline(px[g, k], py[g, k], rgb, w=(0.003 + 0.6 * tt ** 1.8) * fade[g], step=0.8)
     im = c.finish(core=0.7, glow=5, glow_amt=0.35, gain=1.4)
     caption(im, "黒潮  Kuroshio, the black current",
-            (note or "Surface currents around Japan on 1 October 2025, each line as bright as the water is fast")
+            (note or "Surface currents around Japan, 1 October 2025")
             + "  ·  NOAA CoastWatch, geostrophic currents from satellite altimetry")
     return im
 
@@ -137,14 +137,13 @@ if __name__ == "__main__":
     which = sys.argv[1:] or ["desktop", "phone"]
     if "desktop" in which:
         save(render(*DESKTOP), os.path.join(HERE, "out", "proto", "kuroshio_desktop.png"))
-    along = ("The current from the Tokara Strait to the Boso peninsula on 1 October 2025, the map turned so it runs "
-             "{}, each line as bright as the water is fast")
+    along = "The current from the Tokara Strait to the Boso peninsula, 1 October 2025"
     if "along" in which:                                   # the turned pair: up the phone, across the desktop
         F = RotFrame(*PHONE, *AXIS)
         print(f"phone turned {F.deg:.0f} degrees")
-        save(render(*PHONE, frame=F, note=along.format("up the screen")), os.path.join(HERE, "out", "proto", "kuroshio_along_phone.png"))
+        save(render(*PHONE, frame=F, note=along), os.path.join(HERE, "out", "proto", "kuroshio_along_phone.png"))
         F = RotFrame(*DESKTOP, *AXIS, pad=0.06, up=False)
         print(f"desktop turned {F.deg:.0f} degrees")
-        save(render(*DESKTOP, frame=F, note=along.format("across the screen")), os.path.join(HERE, "out", "proto", "kuroshio_along_desktop.png"))
+        save(render(*DESKTOP, frame=F, note=along), os.path.join(HERE, "out", "proto", "kuroshio_along_desktop.png"))
     if "phone" in which:
         save(render(*PHONE, box=PHONE_BOX), os.path.join(HERE, "out", "proto", "kuroshio_phone.png"))

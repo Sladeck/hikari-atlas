@@ -12,6 +12,7 @@ import numpy as np, pandas as pd
 from scipy.stats import theilslopes
 from PIL import ImageDraw, ImageFont
 from common import Canvas, caption, save, DESKTOP, PHONE, F_LIGHT, flower_sprite, add_sprite, dl
+from common import SHOW_LABELS
 
 D = dl("sakura", "data") + "/"
 fl = pd.read_csv(D + "flowering.csv")
@@ -104,21 +105,21 @@ def render(W, H, out):
         add_sprite(cv, x[i], y[i], spr, col[i], 0.55 + 0.75 * t[i])
     im = cv.finish(core=0.7 * max(1, z), glow=9 * z, glow_amt=0.55, gain=2.4, gamma=0.85, black=1.2e-2)
 
-    d = ImageDraw.Draw(im)
-    f = ImageFont.truetype(F_LIGHT, int(19 * z))
-    for city in ["NAHA", "KAGOSHIMA", "KYOTO", "TOKYO", "SENDAI", "SAPPORO"]:
-        r = T[T.romaji == city]
-        if len(r):
-            cx, cy = P(r.lon.iloc[0], r.lat.iloc[0])
-            d.text((cx + 20 * z, cy - 20 * z), city.title(), font=f, fill=(120, 100, 110), anchor="ls")
-    if P.th:                                          # north arrow, bottom right
-        a = P.th + np.pi / 2; dx, dy = np.cos(a), -np.sin(a)
-        cx, cy, L = W - 70 * z, H - 70 * z, 22 * z
-        d.line([(cx - dx * L, cy - dy * L), (cx + dx * L, cy + dy * L)], fill=(100, 90, 95), width=max(1, int(1.5 * z)))
-        d.text((cx + dx * (L + 14 * z), cy + dy * (L + 14 * z)), "N", font=f, fill=(100, 90, 95), anchor="mm")
+    if SHOW_LABELS:                                   # labels on the picture: off, these are wallpapers
+        d = ImageDraw.Draw(im)
+        f = ImageFont.truetype(F_LIGHT, int(19 * z))
+        for city in ["NAHA", "KAGOSHIMA", "KYOTO", "TOKYO", "SENDAI", "SAPPORO"]:
+            r = T[T.romaji == city]
+            if len(r):
+                cx, cy = P(r.lon.iloc[0], r.lat.iloc[0])
+                d.text((cx + 20 * z, cy - 20 * z), city.title(), font=f, fill=(120, 100, 110), anchor="ls")
+        if P.th:                                          # north arrow, bottom right
+            a = P.th + np.pi / 2; dx, dy = np.cos(a), -np.sin(a)
+            cx, cy, L = W - 70 * z, H - 70 * z, 22 * z
+            d.line([(cx - dx * L, cy - dy * L), (cx + dx * L, cy + dy * L)], fill=(100, 90, 95), width=max(1, int(1.5 * z)))
+            d.text((cx + dx * (L + 14 * z), cy + dy * (L + 14 * z)), "N", font=f, fill=(100, 90, 95), anchor="mm")
     caption(im, "桜  Blooming earlier",
-            f"{int((T.slope < 0).mean() * 100)}% of {len(T)} cities bloom earlier than in the 1950s; deeper pink, "
-            f"earlier  ·  JMA", ramp=RAMP)
+            f"{int((T.slope < 0).mean() * 100)}% of {len(T)} cities bloom earlier than in the 1950s  ·  JMA", ramp=RAMP)
     save(im, out)
 
 

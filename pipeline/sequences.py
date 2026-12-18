@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image
 import render_views as rv
 import jma_hypo as J
-from common import caption, save, DESKTOP, PHONE
+from common import caption, save, DESKTOP, PHONE, SHOW_LABELS
 
 SEQS = {
     "tohoku_2011": dict(
@@ -73,11 +73,12 @@ def render(name, W, H, out, label=True):
     arr[buf.max(-1) < 1e-3] = 0                                         # guaranteed #000000
     im = Image.fromarray(arr)
     if label:
-        rv.draw_cities(im, P, view, W, H, phone)
-        rv.north_arrow(im, P, W, H, phone)
+        if SHOW_LABELS:                                   # labels on the picture: off, these are wallpapers
+            rv.draw_cities(im, P, view, W, H, phone)
+            rv.north_arrow(im, P, W, H, phone)
         ramp = time_color(np.geomspace(0.1, d.hours.max(), 6))         # only the span this picture covers
         caption(im, f"{s['jp']}  {s['en']}",
-                f"{len(d):,} quakes M{s['minmag']:g}+ {s['when']}, coloured by time  ·  JMA", ramp=ramp)
+                f"{len(d):,} quakes M{s['minmag']:g}+ {s['when']}  ·  JMA", ramp=ramp)
     save(im, out)
     return len(d)
 

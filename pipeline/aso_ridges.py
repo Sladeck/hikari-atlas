@@ -84,8 +84,8 @@ VIEWS = {
                         cam=dict(dist=24, cam_h=11, az_deg=0, target_h=0.5, fov_deg=24, y_frac=0.43)),
     },
 }
-TEXT = {"ridges": "Ridge lines {step} m apart across the caldera, seen from the {side}",
-        "skyline": "The caldera as layered skylines {step} m apart, seen from the {side}"}
+TEXT = {"ridges": "The caldera in ridge lines, seen from the {side}",
+        "skyline": "The caldera as layered skylines, seen from the {side}"}
 SIDE = {0: "south", 30: "south-south-west", 90: "west", 180: "north"}          # fuji_ridges.Cam's az_deg
 
 
@@ -99,7 +99,7 @@ def render(name, W, H, out):
     finally:
         F.ecolor = fuji_ecolor
     ty = caption(im, "阿蘇カルデラ  The Aso caldera",
-            f"{TEXT[name].format(step=round(V['step'] * 1000), side=SIDE[V['cam']['az_deg']])}, relief {ex:g}x  ·  Copernicus DEM", ramp=RAMP)
+            f"{TEXT[name].format(side=SIDE[V['cam']['az_deg']])}  ·  Copernicus DEM", ramp=RAMP)
     locator(im, *CENTRE, ty)
     save(im, out)
 

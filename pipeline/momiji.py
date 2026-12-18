@@ -19,6 +19,7 @@ import numpy as np
 import pandas as pd
 from PIL import ImageDraw, ImageFont
 from common import Canvas, caption, save, add_sprite, dl, DESKTOP, PHONE, F_LIGHT
+from common import SHOW_LABELS
 
 FILES = {"kaede": "015.csv", "icho": "013.csv"}
 FIX = {597: (140.21, 37.13), 612: (138.25, 37.10), 651: (136.52, 34.73), 741: (133.07, 35.46)}  # as sakura.py
@@ -126,27 +127,28 @@ def front(kind, W, H, out):
     for i in rng.permutation(len(x)):
         add_sprite(cv, x[i], y[i], sprites[i % 8], col[i], 0.42)
     im = cv.finish(core=0.6, glow=6 * z, glow_amt=0.25, gain=2.4, gamma=0.8, black=1.5e-2)
-    d = ImageDraw.Draw(im)
-    u = min(W, H) / 2160 * (1.5 if phone else 1)
-    f = ImageFont.truetype(F_LIGHT, int(18 * u))
-    for name, doy in MONTHS:
-        p = (doy - DOY0) / (DOY1 - DOY0)
-        if phone:
-            d.text((W * 0.035, H * my + p * H * (1 - 2 * my - 0.05)), name, font=f, fill=(80, 72, 66), anchor="lm")
-        else:
-            d.text((W * mx + p * W * (1 - 2 * mx), H * (1 - my) + 34 * u), name, font=f, fill=(80, 72, 66), anchor="mm")
-    for city in ["KAGOSHIMA", "FUKUOKA", "KYOTO", "TOKYO", "SENDAI", "SAPPORO", "ASAHIKAWA"]:
-        r_ = df[df.romaji == city]
-        if not len(r_):
-            continue
-        lat, doy = r_.lat.iloc[0], np.percentile(r_.doy, 98)        # just after the latest dates
-        a_, b_ = (doy - DOY0) / (DOY1 - DOY0), (lat - lat0) / (lat1 - lat0)
-        if phone:
-            d.text((W * mx + b_ * W * (1 - 2 * mx), H * my + a_ * H * (1 - 2 * my - 0.05) + 24 * u), city.title(),
-                   font=f, fill=(110, 100, 94), anchor="mt")
-        else:
-            d.text((W * mx + a_ * W * (1 - 2 * mx) + 22 * u, H * (1 - my) - b_ * H * (1 - 2 * my)), city.title(),
-                   font=f, fill=(110, 100, 94), anchor="lm")
+    if SHOW_LABELS:                                   # labels on the picture: off, these are wallpapers
+        d = ImageDraw.Draw(im)
+        u = min(W, H) / 2160 * (1.5 if phone else 1)
+        f = ImageFont.truetype(F_LIGHT, int(18 * u))
+        for name, doy in MONTHS:
+            p = (doy - DOY0) / (DOY1 - DOY0)
+            if phone:
+                d.text((W * 0.035, H * my + p * H * (1 - 2 * my - 0.05)), name, font=f, fill=(80, 72, 66), anchor="lm")
+            else:
+                d.text((W * mx + p * W * (1 - 2 * mx), H * (1 - my) + 34 * u), name, font=f, fill=(80, 72, 66), anchor="mm")
+        for city in ["KAGOSHIMA", "FUKUOKA", "KYOTO", "TOKYO", "SENDAI", "SAPPORO", "ASAHIKAWA"]:
+            r_ = df[df.romaji == city]
+            if not len(r_):
+                continue
+            lat, doy = r_.lat.iloc[0], np.percentile(r_.doy, 98)        # just after the latest dates
+            a_, b_ = (doy - DOY0) / (DOY1 - DOY0), (lat - lat0) / (lat1 - lat0)
+            if phone:
+                d.text((W * mx + b_ * W * (1 - 2 * mx), H * my + a_ * H * (1 - 2 * my - 0.05) + 24 * u), city.title(),
+                       font=f, fill=(110, 100, 94), anchor="mt")
+            else:
+                d.text((W * mx + a_ * W * (1 - 2 * mx) + 22 * u, H * (1 - my) - b_ * H * (1 - 2 * my)), city.title(),
+                       font=f, fill=(110, 100, 94), anchor="lm")
     if kind == "kaede":
         text = ("紅葉前線  The autumn leaf front",
                 f"First red maple at {df.l_code.nunique()} cities, {y0} in gold to {y1} in crimson  ·  JMA")
@@ -190,21 +192,21 @@ def leaf_map(W, H, out):
     for i in np.argsort(tt):
         add_sprite(cv, x[i], y[i], sprites[(1 if tt[i] > 0.5 else 0) * 4 + rng.integers(4)], col[i], 0.55 + 0.7 * tt[i])
     im = cv.finish(core=0.7 * max(1, z), glow=9 * z, glow_amt=0.55, gain=2.4, gamma=0.85, black=1.2e-2)
-    d = ImageDraw.Draw(im)
-    f = ImageFont.truetype(F_LIGHT, int(19 * z))
-    for city in ["KAGOSHIMA", "KYOTO", "TOKYO", "SENDAI", "SAPPORO"]:
-        r_ = T[T.romaji == city]
-        if len(r_):
-            cx, cy = P(r_.lon.iloc[0], r_.lat.iloc[0])
-            d.text((cx + 22 * z, cy - 22 * z), city.title(), font=f, fill=(120, 104, 96), anchor="ls")
-    if P.th:
-        a = P.th + np.pi / 2; dx, dy = np.cos(a), -np.sin(a)
-        cx, cy, L = W - 70 * z, H - 70 * z, 22 * z
-        d.line([(cx - dx * L, cy - dy * L), (cx + dx * L, cy + dy * L)], fill=(100, 90, 85), width=max(1, int(1.5 * z)))
-        d.text((cx + dx * (L + 14 * z), cy + dy * (L + 14 * z)), "N", font=f, fill=(100, 90, 85), anchor="mm")
+    if SHOW_LABELS:                                   # labels on the picture: off, these are wallpapers
+        d = ImageDraw.Draw(im)
+        f = ImageFont.truetype(F_LIGHT, int(19 * z))
+        for city in ["KAGOSHIMA", "KYOTO", "TOKYO", "SENDAI", "SAPPORO"]:
+            r_ = T[T.romaji == city]
+            if len(r_):
+                cx, cy = P(r_.lon.iloc[0], r_.lat.iloc[0])
+                d.text((cx + 22 * z, cy - 22 * z), city.title(), font=f, fill=(120, 104, 96), anchor="ls")
+        if P.th:
+            a = P.th + np.pi / 2; dx, dy = np.cos(a), -np.sin(a)
+            cx, cy, L = W - 70 * z, H - 70 * z, 22 * z
+            d.line([(cx - dx * L, cy - dy * L), (cx + dx * L, cy + dy * L)], fill=(100, 90, 85), width=max(1, int(1.5 * z)))
+            d.text((cx + dx * (L + 14 * z), cy + dy * (L + 14 * z)), "N", font=f, fill=(100, 90, 85), anchor="mm")
     caption(im, "紅葉  Turning later",
-            f"{int((T.slope > 0).mean() * 100)}% of {len(T)} cities see red maples later than in the 1950s; deeper red, "
-            f"later  ·  JMA",
+            f"{int((T.slope > 0).mean() * 100)}% of {len(T)} cities see red maples later than in the 1950s  ·  JMA",
             ramp=[PALE_L, (PALE_L + VIVID_L) / 2, VIVID_L])
     save(im, out)
 
@@ -249,25 +251,26 @@ def stripes(W, H, out, k=3.0):
                 xs, ys = W * mx + jj * cw, np.full(len(jj), H * (1 - my) - i * ch)
             cv.add_polyline(xs, ys, cc, ww)
     im = cv.finish(core=2.2 * z, glow=7 * z, glow_amt=0.4, gain=2.2, gamma=0.85, black=1.5e-2)
-    dr = ImageDraw.Draw(im)
-    u = z * (1.5 if phone else 1)
-    f = ImageFont.truetype(F_LIGHT, int(18 * u))
-    tick = (80, 72, 66)
-    for yr in (1960, 1980, 2000, y1):
-        j = yr - y0 + 0.5
-        if phone:
-            dr.text((W * mx - 14 * u, H * my + j * ch), str(yr), font=f, fill=tick, anchor="rm")
-        else:
-            dr.text((W * mx + j * cw, H * (1 - my) + 30 * u), str(yr), font=f, fill=tick, anchor="mm")
-    for name in ("KAGOSHIMA", "TOKYO", "SENDAI", "SAPPORO", "ASAHIKAWA"):
-        hit = cities[cities.name == name]
-        if not len(hit):
-            continue
-        i = row[hit.index[0]] + 0.5
-        if phone:
-            dr.text((W * mx + i * cw, H * my - 16 * u), name.title(), font=f, fill=tick, anchor="ls")
-        else:
-            dr.text((W * mx - 14 * u, H * (1 - my) - i * ch), name.title(), font=f, fill=tick, anchor="rm")
+    if SHOW_LABELS:                                   # labels on the picture: off, these are wallpapers
+        dr = ImageDraw.Draw(im)
+        u = z * (1.5 if phone else 1)
+        f = ImageFont.truetype(F_LIGHT, int(18 * u))
+        tick = (80, 72, 66)
+        for yr in (1960, 1980, 2000, y1):
+            j = yr - y0 + 0.5
+            if phone:
+                dr.text((W * mx - 14 * u, H * my + j * ch), str(yr), font=f, fill=tick, anchor="rm")
+            else:
+                dr.text((W * mx + j * cw, H * (1 - my) + 30 * u), str(yr), font=f, fill=tick, anchor="mm")
+        for name in ("KAGOSHIMA", "TOKYO", "SENDAI", "SAPPORO", "ASAHIKAWA"):
+            hit = cities[cities.name == name]
+            if not len(hit):
+                continue
+            i = row[hit.index[0]] + 0.5
+            if phone:
+                dr.text((W * mx + i * cw, H * my - 16 * u), name.title(), font=f, fill=tick, anchor="ls")
+            else:
+                dr.text((W * mx - 14 * u, H * (1 - my) - i * ch), name.title(), font=f, fill=tick, anchor="rm")
     caption(im, f"紅葉の縞  Autumn leaf stripes, {y0}–{y1}",
             f"Each of {len(cities)} cities against its own average: red late, blue early  ·  JMA",
             ramp=[EARLY_S * 0.5, MID_S * 0.4, LATE_S])

@@ -8,6 +8,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import typhoons as ty
 from common import caption, save, DESKTOP, PHONE, F_LIGHT
+from common import SHOW_LABELS
 
 BOX = (112, 166, 6, 52)                          # the phone view's box: near square, Japan in frame
 storms = [s for s in ty.load(ty.BST) if s[0, 0] <= ty.LAST]
@@ -28,10 +29,11 @@ def render(W, H, out):
     pw = int((W - 2 * mx - (cols - 1) * gap) / cols)
     ph = int((H - top - bottom - (rows - 1) * gap) / rows)
     im = Image.new("RGB", (W, H))
-    dr = ImageDraw.Draw(im)
-    u = min(W, H) / 2160 * (1.5 if phone else 1)
-    f = ImageFont.truetype(F_LIGHT, int(20 * u))
-    f2 = ImageFont.truetype(F_LIGHT, int(15 * u))
+    if SHOW_LABELS:
+        dr = ImageDraw.Draw(im)
+        u = min(W, H) / 2160 * (1.5 if phone else 1)
+        f = ImageFont.truetype(F_LIGHT, int(20 * u))
+        f2 = ImageFont.truetype(F_LIGHT, int(15 * u))
     total_strong = 0
     for i, (a, b) in enumerate(DECADES):
         sel = [s for s in storms if a <= s[0, 0] <= b]
@@ -45,9 +47,10 @@ def render(W, H, out):
         total_strong += n_strong
         x0 = int(mx + (i % cols) * (pw + gap)); y0 = int(top + (i // cols) * (ph + gap))
         im.paste(panel, (x0, y0))
-        dr.text((x0 + 14 * u, y0 + ph - 38 * u), label(a, b), font=f, fill=(120, 140, 150), anchor="ls")
-        dr.text((x0 + 14 * u, y0 + ph - 14 * u), f"{len(sel)} storms · {n_strong} below 930 hPa", font=f2,
-                fill=(80, 95, 105), anchor="ls")
+        if SHOW_LABELS:                                   # labels on the picture: off, these are wallpapers
+            dr.text((x0 + 14 * u, y0 + ph - 38 * u), label(a, b), font=f, fill=(120, 140, 150), anchor="ls")
+            dr.text((x0 + 14 * u, y0 + ph - 14 * u), f"{len(sel)} storms · {n_strong} below 930 hPa", font=f2,
+                    fill=(80, 95, 105), anchor="ls")
     arr = np.asarray(im).copy()
     arr[arr.max(-1) <= 2] = 0                    # guaranteed #000000 between and around the panels
     im = Image.fromarray(arr)

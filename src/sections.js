@@ -54,7 +54,7 @@ const CHAPTERS = [
       ['Lines', 'Contours traced every 10 m with marching squares; every 100 m slightly brighter. Low hills are dimmed so the cone stays the subject.'],
       ['Ridge lines', 'Profiles across the line of sight are drawn near to far; a running horizon per pixel column keeps only what rises above the lines already drawn, so each line hides the ones behind it. In the close-ups of the Alps the light fades with distance from the summit.'],
       ['Mountains of light', 'Height here is light, from NASA\'s Black Marble 2016 (Japan\'s land only), drawn in ridge lines the same way. NASA\'s image is pure white over the city cores, so the height is the light averaged over a few kilometres, which makes the widest lit area the highest summit. The vertical scale is arbitrary.'],
-      ['The Alps', 'Kita-dake and Oku-hotaka-dake come from the Copernicus DEM GLO-30, also 30 m. A grid that coarse rounds the sharpest summits off and even ranks Aino-dake above Kita-dake, so the labels give the official heights. On ground that steep, 10 m contour rings pile into solid bands, so their side views show the ranges as layered skylines instead.'],
+      ['The Alps', 'Kita-dake and Oku-hotaka-dake come from the Copernicus DEM GLO-30, also 30 m. A grid that coarse rounds the sharpest summits off and even ranks Aino-dake above Kita-dake. On ground that steep, 10 m contour rings pile into solid bands, so their side views show the ranges as layered skylines instead.'],
     ],
     sources: [['geovista-data: Fuji DEM', 'https://github.com/bjlittle/geovista-data'],
       ['Copernicus DEM GLO-30, produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved', 'https://registry.opendata.aws/copernicus-dem/'],
@@ -111,7 +111,7 @@ const CHAPTERS = [
     method: [
       ['Data', 'USGS earthquake catalogue (ComCat), magnitude 4.5 and up, 1973 to October 2026, box 121 to 150°E, 23 to 47°N. Nuclear tests and landslides are filtered out.'],
       ['Light', 'Each quake is a Gaussian glow added into a float buffer, never painted over, so dense trenches build up light on their own. Quakes of M7+ get four faint rings.'],
-      ['Rotation', 'The national view is rotated along its main axis (found with PCA) so the arc fills the long side of the screen. A small arrow marks north.'],
+      ['Rotation', 'The national view is rotated along its main axis (found with PCA) so the arc fills the long side of the screen.'],
       ['Sequences', 'The Tōhoku and Kumamoto pictures use the JMA earthquake catalogue, which records far smaller quakes than the USGS one. Colour there is time since the first big shock, on a log scale, from white to deep red.'],
       ['3D view', 'Each quake is placed at its longitude, latitude and depth in kilometres, depth stretched twice, and seen through a perspective camera from above the Pacific. West of 136°E the quakes fade out, so the view holds the Pacific plate alone.'],
       ['The trench', 'The sea floor from ETOPO 2022 at 1 arc-minute (about 1.85 km), cut into profiles across the trench\'s general line off Tōhoku, which runs roughly 15 to 20° east of north, and drawn in ridge lines from the south like Fuji\'s, each line hiding what lies behind it. Colour is depth; depth is stretched eight times.'],
@@ -207,7 +207,7 @@ const CHAPTERS = [
       { id: 'marks', en: 'What it left on the coast', jp: '海岸に残した跡', files: ['tsunami_heights', 'tsunami_inland'] },
     ],
     wallpapers: [
-      { file: 'tsunami', jp: '津波', en: 'Tōhoku tsunami, 2011', note: 'The highest wave reached at every point of the Pacific in the 24 hours after the earthquake. Faint rings mark each hour of travel time. Japan is the lit land; the labels give when the first wave reached each coast, rounded to the half hour.' },
+      { file: 'tsunami', jp: '津波', en: 'Tōhoku tsunami, 2011', note: 'The highest wave reached at every point of the Pacific in the 24 hours after the earthquake. Faint rings mark each hour of travel time. Japan is the lit land.' },
       { file: 'tsunami_heights', jp: '津波の高さ', en: 'How high it reached', note: 'Every mark the 2011 tsunami left on the coast that the joint survey measured and graded reliable: 5,476 points from Hokkaido to Kyushu. Colour is the height above the tide, up to 40.0 m at Ryōri, Ōfunato.' },
       { file: 'tsunami_inland', jp: '浸水', en: 'How far it came inland', note: 'The Sendai plain and Ishinomaki, from Sōma to the Oshika peninsula. Each mark sits where the water reached; colour is its distance from the shore, teal at the beach, white 5 km inland. On the Kitakami river a mark was measured 14.5 km from the shore.' },
     ],

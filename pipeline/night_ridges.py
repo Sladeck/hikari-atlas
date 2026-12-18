@@ -15,6 +15,7 @@ from PIL import ImageDraw, ImageFont
 from scipy.ndimage import gaussian_filter, map_coordinates
 import night as N
 from common import Canvas, caption, save, F_LIGHT, DESKTOP, PHONE
+from common import SHOW_LABELS
 
 KM = 111.32
 
@@ -118,30 +119,31 @@ def render(W, H, out, A, view=None, bare=False):
         save(im, out)
         return
 
-    d = ImageDraw.Draw(im)
-    u = H / 2160 if not phone else W / 1290 * 0.9
-    f = ImageFont.truetype(F_LIGHT, int(17 * u))
-    grey = (110, 110, 110)
-    for j in V.get("cities", range(len(CITIES))):
-        lon, lat, name = CITIES[j]
-        e, n = G.en(lon, lat)
-        # the highest point of the surface within 6 km: where the summit actually is
-        ee, nn = np.meshgrid(np.linspace(-6, 6, 25), np.linspace(-6, 6, 25))
-        hh = height(S, G, e + ee.ravel(), n + nn.ravel())
-        k = np.argmax(hh)
-        hx, hy, _ = cam.project(np.array([e + ee.ravel()[k]]), np.array([n + nn.ravel()[k]]), np.array([hh[k] * V["top"]]))
-        hx, hy = float(hx[0]), float(hy[0])
-        if not (0 < hx < W and 0 < hy < H):
-            continue
-        # from the summit up past the skyline; looking along the corridor the near cities stand in
-        # front of the far ones, so each label sits just above its own summit instead
-        top = hy if V.get("look") else horizon[max(int(hx) - 4, 0):int(hx) + 5].min()
-        d.line([(hx, hy - 14 * u), (hx, top - 60 * u)], fill=grey, width=max(1, int(u)))
-        d.text((hx, top - 72 * u), name, font=f, fill=grey, anchor="ms",                   # a dark halo where it sits on the lines
-               stroke_width=int(4 * u) if V.get("look") else 0, stroke_fill=(0, 0, 0))
+    if SHOW_LABELS:                                   # labels on the picture: off, these are wallpapers
+        d = ImageDraw.Draw(im)
+        u = H / 2160 if not phone else W / 1290 * 0.9
+        f = ImageFont.truetype(F_LIGHT, int(17 * u))
+        grey = (110, 110, 110)
+        for j in V.get("cities", range(len(CITIES))):
+            lon, lat, name = CITIES[j]
+            e, n = G.en(lon, lat)
+            # the highest point of the surface within 6 km: where the summit actually is
+            ee, nn = np.meshgrid(np.linspace(-6, 6, 25), np.linspace(-6, 6, 25))
+            hh = height(S, G, e + ee.ravel(), n + nn.ravel())
+            k = np.argmax(hh)
+            hx, hy, _ = cam.project(np.array([e + ee.ravel()[k]]), np.array([n + nn.ravel()[k]]), np.array([hh[k] * V["top"]]))
+            hx, hy = float(hx[0]), float(hy[0])
+            if not (0 < hx < W and 0 < hy < H):
+                continue
+            # from the summit up past the skyline; looking along the corridor the near cities stand in
+            # front of the far ones, so each label sits just above its own summit instead
+            top = hy if V.get("look") else horizon[max(int(hx) - 4, 0):int(hx) + 5].min()
+            d.line([(hx, hy - 14 * u), (hx, top - 60 * u)], fill=grey, width=max(1, int(u)))
+            d.text((hx, top - 72 * u), name, font=f, fill=grey, anchor="ms",                   # a dark halo where it sits on the lines
+                   stroke_width=int(4 * u) if V.get("look") else 0, stroke_fill=(0, 0, 0))
     where = V.get("where", "Tokyo to Osaka from the Pacific")
     caption(im, "光の山  Mountains of light",
-            f"{where}, {len(rows)} lines {V['step'] * 1000:.0f} m apart, height = light at night  ·  NASA Black Marble",
+            f"{where}, the light at night drawn as height  ·  NASA Black Marble",
             ramp=[c for _, c in N.LAMP])
     save(im, out)
 

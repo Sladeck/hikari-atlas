@@ -61,8 +61,7 @@ def render(W, H):
                 bright=lambda s: np.clip((s - 0.08) / 0.9, 0, 1), colour=colour, width=0.5, curve=1.5, floor=0.006)
     im = c.finish(core=0.7, glow=5, glow_amt=0.35, gain=1.3)
     plate(im, "潮目", "Where the currents meet",
-          "Off Tōhoku on 15 March 2025, the warm Kuroshio from the south runs into the cold Oyashio from the north. "
-          "Each line is as bright as the water is fast and coloured by the temperature of the sea it crosses.",
+          "The warm Kuroshio meets the cold Oyashio off Tōhoku, 15 March 2025.",
           "NOAA CoastWatch: geostrophic currents from altimetry, MUR sea surface temperature",
           accent=(0.45, 0.85, 1.0), ramp=[s[1] for s in STOPS], ramp_ends="4 to 21 °C")
     return im

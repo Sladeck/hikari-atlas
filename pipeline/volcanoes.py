@@ -16,6 +16,7 @@ import urllib.request
 import numpy as np
 from PIL import ImageDraw, ImageFont
 from common import Canvas, caption, save, EquiProj, dl, DESKTOP, PHONE, F_LIGHT
+from common import SHOW_LABELS
 
 WFS = ("https://webservices.volcano.si.edu/geoserver/GVP-VOTW/ows?service=WFS&version=1.0.0"
        "&request=GetFeature&outputFormat=application%2Fjson")
@@ -210,24 +211,24 @@ def render_stripes(W, H, out):
         xm, ym = at(s, i)
         splat(cv.buf, xm, ym, (2.4 + 0.8 * k) * z, c, 0.08 + 0.045 * k)       # the burst at its start
     im = cv.finish(core=0.8, glow=5 * max(z, 0.6), glow_amt=0.35, gain=2.2, black=1.2e-2)
-    d = ImageDraw.Draw(im)
-    f = ImageFont.truetype(F_LIGHT, int(20 * z))
-    for n, (jp, en) in (LABELS.items() if not phone else []):    # 68 phone columns are too narrow to name
-        hit = [v for v in vols if name[v] == n]
-        if not hit:
-            continue
-        x, y = at(Y1, row[hit[0]])
-        if phone:
-            d.text((x, y + 14 * z), jp, font=f, fill=(120, 110, 104), anchor="mt")
-        else:
-            d.text((x + 18 * z, y), f"{jp}  {en}", font=f, fill=(120, 110, 104), anchor="lm")
-    ticks = [1600, 1700, 1800, 1900, 2000]
-    for yr in ticks:
-        x, y = at(yr, -1.6) if not phone else at(yr, -1.2)
-        d.text((x, y), str(yr), font=f, fill=(85, 85, 85), anchor="mm" if not phone else "rm")
+    if SHOW_LABELS:                                   # labels on the picture: off, these are wallpapers
+        d = ImageDraw.Draw(im)
+        f = ImageFont.truetype(F_LIGHT, int(20 * z))
+        for n, (jp, en) in (LABELS.items() if not phone else []):    # 68 phone columns are too narrow to name
+            hit = [v for v in vols if name[v] == n]
+            if not hit:
+                continue
+            x, y = at(Y1, row[hit[0]])
+            if phone:
+                d.text((x, y + 14 * z), jp, font=f, fill=(120, 110, 104), anchor="mt")
+            else:
+                d.text((x + 18 * z, y), f"{jp}  {en}", font=f, fill=(120, 110, 104), anchor="lm")
+        ticks = [1600, 1700, 1800, 1900, 2000]
+        for yr in ticks:
+            x, y = at(yr, -1.6) if not phone else at(yr, -1.2)
+            d.text((x, y), str(yr), font=f, fill=(85, 85, 85), anchor="mm" if not phone else "rm")
     caption(im, "噴火の縞  Eruption stripes, since 1600",
-            f"{len(conf)} eruptions at {len(vols)} volcanoes, south at the {'left' if phone else 'bottom'}, brighter "
-            f"for larger ones  ·  GVP", ramp=VEI_RGB)
+            f"{len(conf)} eruptions at {len(vols)} volcanoes, the larger ones brighter  ·  GVP", ramp=VEI_RGB)
     save(im, out)
 
 

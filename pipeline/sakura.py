@@ -9,6 +9,7 @@ Data: JMA さくらの開花日 (via github.com/akg314/sakura, flowering.csv).
 import numpy as np, pandas as pd
 from PIL import ImageDraw, ImageFont
 from common import Canvas, caption, save, DESKTOP, PHONE, F_LIGHT, flower_sprite, add_sprite, dl
+from common import SHOW_LABELS
 
 D = dl("sakura", "data") + "/"
 fl = pd.read_csv(D + "flowering.csv")
@@ -53,30 +54,31 @@ def render(W, H, out):
         add_sprite(cv, x[i], y[i], sprites[i % 8], col[i], 0.55)
     im = cv.finish(core=0.6, glow=6 * z, glow_amt=0.25, gain=2.4, gamma=0.8, black=1.5e-2)
 
-    # faint month ticks so the chart can be read
-    d = ImageDraw.Draw(im)
-    u = min(W, H) / 2160 * (1.5 if phone else 1)
-    f = ImageFont.truetype(F_LIGHT, int(18 * u))
-    for name, doy in [("Jan", 1), ("Feb", 32), ("Mar", 60), ("Apr", 91), ("May", 121), ("Jun", 152)]:
-        p = (doy - DOY0) / (DOY1 - DOY0)
-        if phone:
-            yy = H * my + p * H * (1 - 2 * my - 0.05)
-            d.text((W * 0.035, yy), name, font=f, fill=(80, 70, 75), anchor="lm")
-        else:
-            xx = W * mx + p * W * (1 - 2 * mx)
-            d.text((xx, H * (1 - my) + 34 * u), name, font=f, fill=(80, 70, 75), anchor="mm")
-    for city in ["NAHA", "KAGOSHIMA", "TOKYO", "SENDAI", "SAPPORO", "WAKKANAI"]:
-        r = df[df.romaji == city]
-        if not len(r):
-            continue
-        lat, doy = r.lat.iloc[0], np.percentile(r.doy, 2)        # just before the earliest blooms
-        a_, b_ = (doy - DOY0) / (DOY1 - DOY0), (lat - LAT0) / (LAT1 - LAT0)
-        if phone:
-            px, py = W * mx + b_ * W * (1 - 2 * mx), H * my + a_ * H * (1 - 2 * my - 0.05) - 22 * u
-            d.text((px, py), city.title(), font=f, fill=(110, 100, 105), anchor="mb")
-        else:
-            px, py = W * mx + a_ * W * (1 - 2 * mx) - 22 * u, H * (1 - my) - b_ * H * (1 - 2 * my)
-            d.text((px, py), city.title(), font=f, fill=(110, 100, 105), anchor="rm")
+    if SHOW_LABELS:                                   # labels on the picture: off, these are wallpapers
+        # faint month ticks so the chart can be read
+        d = ImageDraw.Draw(im)
+        u = min(W, H) / 2160 * (1.5 if phone else 1)
+        f = ImageFont.truetype(F_LIGHT, int(18 * u))
+        for name, doy in [("Jan", 1), ("Feb", 32), ("Mar", 60), ("Apr", 91), ("May", 121), ("Jun", 152)]:
+            p = (doy - DOY0) / (DOY1 - DOY0)
+            if phone:
+                yy = H * my + p * H * (1 - 2 * my - 0.05)
+                d.text((W * 0.035, yy), name, font=f, fill=(80, 70, 75), anchor="lm")
+            else:
+                xx = W * mx + p * W * (1 - 2 * mx)
+                d.text((xx, H * (1 - my) + 34 * u), name, font=f, fill=(80, 70, 75), anchor="mm")
+        for city in ["NAHA", "KAGOSHIMA", "TOKYO", "SENDAI", "SAPPORO", "WAKKANAI"]:
+            r = df[df.romaji == city]
+            if not len(r):
+                continue
+            lat, doy = r.lat.iloc[0], np.percentile(r.doy, 2)        # just before the earliest blooms
+            a_, b_ = (doy - DOY0) / (DOY1 - DOY0), (lat - LAT0) / (LAT1 - LAT0)
+            if phone:
+                px, py = W * mx + b_ * W * (1 - 2 * mx), H * my + a_ * H * (1 - 2 * my - 0.05) - 22 * u
+                d.text((px, py), city.title(), font=f, fill=(110, 100, 105), anchor="mb")
+            else:
+                px, py = W * mx + a_ * W * (1 - 2 * mx) - 22 * u, H * (1 - my) - b_ * H * (1 - 2 * my)
+                d.text((px, py), city.title(), font=f, fill=(110, 100, 105), anchor="rm")
     caption(im, "桜前線  The sakura front",
             f"First bloom at {df.l_code.nunique()} cities, {Y0} in white to {Y1} in pink  ·  JMA", ramp=[WHITE, PINK])
     save(im, out)

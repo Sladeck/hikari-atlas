@@ -96,6 +96,5 @@ if __name__ == "__main__":
                 continue
             side = fuji_ridges.side(v["cam"]["az_deg"])
             fuji_ridges.render(W, H, f"out/{n}_side_{kind}.png", M, v,
-                               text=(f"{M.jp}  {M.en} from the {side}", f"The range as layered skylines "
-                                     f"{v['step'] * 1000:.0f} m apart, true vertical scale  ·  Copernicus DEM"))
+                               text=(f"{M.jp}  {M.en} from the {side}", "The range as layered skylines  ·  Copernicus DEM"))
             fuji_ridges.render(W, H, f"out/{n}_ridges_{kind}.png", M, VIEWS[n]["ridges"][kind])

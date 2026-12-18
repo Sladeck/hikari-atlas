@@ -15,6 +15,7 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 from common import Canvas, caption, save, dl, DESKTOP, PHONE
+from common import SHOW_LABELS
 from volcanoes import splat
 import rivers
 
@@ -106,8 +107,9 @@ def render(name, v, W, H, out):
     else:
         text = f"{shown.sum():,} survey marks, coloured by distance from the shore, 30 m to 5 km  ·  TTJS Group"
     caption(im, f"{v['jp']}  {v['en']}", text, ramp=RAMP)
-    import render_views as rv                                  # both views are turned: mark north, as the quakes do
-    rv.north_arrow(im, SimpleNamespace(theta=P.th), W, H, phone)
+    if SHOW_LABELS:                                   # labels on the picture: off, these are wallpapers
+        import render_views as rv                                  # both views are turned: mark north, as the quakes do
+        rv.north_arrow(im, SimpleNamespace(theta=P.th), W, H, phone)
     save(im, out)
 
 

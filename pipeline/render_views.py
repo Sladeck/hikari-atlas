@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 OUT = "out"
 import common
+from common import SHOW_LABELS
 from common import DESKTOP, PHONE, F_LIGHT, F_REG
 DATA_CLIP = (121, 150, 23, 47)  # lon0, lon1, lat0, lat1 of the USGS query box
 
@@ -160,9 +161,10 @@ def render(df, name, view, W, H, phone):
     arr = (img * 255 + 0.5).astype(np.uint8)
     arr[buf.max(-1) < 1e-3] = 0                              # guaranteed #000000
     im = Image.fromarray(arr)
-    draw_cities(im, P, view, W, H, phone)
-    if P.theta:
-        north_arrow(im, P, W, H, phone)
+    if SHOW_LABELS:                                   # labels on the picture: off, these are wallpapers
+        draw_cities(im, P, view, W, H, phone)
+        if P.theta:
+            north_arrow(im, P, W, H, phone)
     stats = caption(im, d[fade > 0.5], view, W, H, phone)
     os.makedirs(OUT, exist_ok=True)
     kind = "phone" if phone else "desktop"

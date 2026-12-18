@@ -10,6 +10,7 @@ Data: Aono & Kazui (2008), Aono & Saito (2010), Katata (2026), via Our World in 
 import numpy as np, pandas as pd
 from PIL import ImageDraw, ImageFont
 from common import Canvas, caption, save, dl, DESKTOP, PHONE, F_LIGHT, flower_sprite, add_sprite
+from common import SHOW_LABELS
 
 d = pd.read_csv(dl("kyoto", "kyoto_peak_bloom.csv")).rename(
     columns={"Year": "year", "Day of the year with peak cherry blossom": "doy", "Thirty-year average": "avg"})
@@ -55,32 +56,33 @@ def render(W, H, out):
         add_sprite(cv, x[i], y[i], sprites[i % 8], col[i], 0.40 + 0.30 * early[i])
     im = cv.finish(core=0.9, glow=9 * z, glow_amt=0.45, gain=2.4, gamma=0.8, black=1.5e-2)
 
-    # faint ticks: centuries and dates, so the chart can be read
-    dr = ImageDraw.Draw(im)
-    u = z * (1.5 if phone else 1)
-    f = ImageFont.truetype(F_LIGHT, int(18 * u))
-    tick = (80, 70, 75)
-    for yr in (900, 1200, 1500, 1800, 2000):
-        px, py = xy(yr, D0)
+    if SHOW_LABELS:                                   # labels on the picture: off, these are wallpapers
+        # faint ticks: centuries and dates, so the chart can be read
+        dr = ImageDraw.Draw(im)
+        u = z * (1.5 if phone else 1)
+        f = ImageFont.truetype(F_LIGHT, int(18 * u))
+        tick = (80, 70, 75)
+        for yr in (900, 1200, 1500, 1800, 2000):
+            px, py = xy(yr, D0)
+            if phone:
+                dr.text((W * 0.035, py), str(yr), font=f, fill=tick, anchor="lm")
+            else:
+                dr.text((px, H * (1 - my) + 34 * u), str(yr), font=f, fill=tick, anchor="mm")
+        for name, doy in (("1 Apr", 91), ("15 Apr", 105), ("1 May", 121)):
+            px, py = xy(Y0, doy)
+            if phone:
+                dr.text((px, H * my - 30 * u), name, font=f, fill=tick, anchor="mm")
+            else:
+                dr.text((W * mx - 20 * u, py), name, font=f, fill=tick, anchor="rm")
+        first = pts.loc[pts.doy.idxmin()]                         # the earliest spring on record
+        px, py = xy(first.year, first.doy)
+        label = f"{int(first.year)}, the earliest on record"
         if phone:
-            dr.text((W * 0.035, py), str(yr), font=f, fill=tick, anchor="lm")
+            dr.text((px, py + 30 * u), label, font=f, fill=(150, 110, 125), anchor="lt")
         else:
-            dr.text((px, H * (1 - my) + 34 * u), str(yr), font=f, fill=tick, anchor="mm")
-    for name, doy in (("1 Apr", 91), ("15 Apr", 105), ("1 May", 121)):
-        px, py = xy(Y0, doy)
-        if phone:
-            dr.text((px, H * my - 30 * u), name, font=f, fill=tick, anchor="mm")
-        else:
-            dr.text((W * mx - 20 * u, py), name, font=f, fill=tick, anchor="rm")
-    first = pts.loc[pts.doy.idxmin()]                         # the earliest spring on record
-    px, py = xy(first.year, first.doy)
-    label = f"{int(first.year)}, the earliest on record"
-    if phone:
-        dr.text((px, py + 30 * u), label, font=f, fill=(150, 110, 125), anchor="lt")
-    else:
-        dr.text((px - 26 * u, py + 6 * u), label, font=f, fill=(150, 110, 125), anchor="rt")
+            dr.text((px - 26 * u, py + 6 * u), label, font=f, fill=(150, 110, 125), anchor="rt")
     caption(im, f"桜  Kyoto, {int(pts.year.min())}–{int(pts.year.max())}",
-            f"Peak bloom in {len(pts)} years of records; deeper pink, earlier than before 1850  ·  Aono et al.",
+            f"Peak bloom in {len(pts)} years of records, deeper pink when early  ·  Aono et al.",
             ramp=[WHITE, PINK])
     save(im, out)
 

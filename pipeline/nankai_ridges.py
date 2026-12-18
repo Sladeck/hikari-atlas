@@ -96,7 +96,7 @@ def render(name, W, H, out):
         cv.add_polyline(cols, yc, colour(zc), w, step=0.5)
     im = cv.finish(core=0.45, glow=4, glow_amt=0.4, gain=3.0, black=1.5e-2)
     ty = caption(im, "南海トラフ  The Nankai Trough",
-            f"{TEXT[name]}, {len(rows)} lines {V['step']:g} km apart, relief {EXAG:.0f}x  ·  ETOPO 2022",
+            f"{TEXT[name]}  ·  ETOPO 2022",
             ramp=[c for _, c in DEPTH[:6]])
     locator(im, *TROUGH, ty)
     save(im, out)

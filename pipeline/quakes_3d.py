@@ -14,7 +14,7 @@ from common import caption, save, DESKTOP, PHONE
 LON0, LAT0 = 138.0, 36.0                      # centre of the scene
 KM = 111.32
 K = np.cos(np.radians(LAT0))
-VEX = 2.0                                     # vertical exaggeration, stated in the caption
+VEX = 2.0                                     # vertical exaggeration (the chapter text states it)
 WEST = (134.0, 137.0)                         # the Pacific plate only: fade out west of here
 CAMERA = {"desktop": (125, 22), "phone": (195, 35)}   # azimuth, elevation (deg)
 
@@ -74,8 +74,7 @@ def render(df, W, H, az, el, out, label=True):
     im = Image.fromarray(arr)
     if label:
         caption(im, "地震  The plates in 3D",
-                f"{int((f > 0.5).sum()):,} quakes M4.5+, {df.time.min().year}–{df.time.max().year}, depth stretched "
-                f"×{VEX:g}  ·  USGS",
+                f"{int((f > 0.5).sum()):,} quakes M4.5+, {df.time.min().year}–{df.time.max().year}  ·  USGS",
                 ramp=[c for _, c in rv.RAMP])
     save(im, out)
 
