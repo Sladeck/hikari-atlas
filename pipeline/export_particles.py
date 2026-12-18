@@ -20,7 +20,7 @@ OUT = ARGS[ARGS.index("--out") + 1] if "--out" in ARGS else os.path.join(os.path
 os.makedirs(OUT, exist_ok=True)
 SETS = {"d": ("desktop", 36000), "p": ("phone", 22000)}
 SCENES = ["japan", "tsunami", "typhoons", "fuji3d", "sakura", "trains_tokyo", "rivers_japan", "volcanoes_japan", "momiji", "night_japan",
-          "kitadake_side", "night_ridges"]
+          "kitadake_side", "night_ridges", "turtles"]
 ONLY = [a for a in ARGS if a in SCENES] or SCENES
 # how strongly a scene's points follow its brightness: city lights are mostly faint towns around a few
 # blinding cores, so the night scene samples gently, or every point would pile into Tokyo and Osaka

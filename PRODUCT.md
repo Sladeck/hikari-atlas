@@ -36,8 +36,8 @@ Hikari Atlas takes it to Japan with its own data, renders and code.
   host must fall back to `index.html` for paths that are not files, as `nginx.conf` does.
 - Wallpapers and animation data are produced offline by the Python pipeline in `pipeline/`
   (render, then `publish.py`, then `npm run sizes`), and served from `public/`.
-- Chapters (ten): Mount Fuji and other summits, Earthquakes, Volcanoes, Tsunami, Typhoons, Rivers, Sakura front,
-  Autumn leaves, Railways, Japan at night.
+- Chapters (eleven): Mount Fuji and other summits, Earthquakes, Volcanoes, Tsunami, Typhoons, Rivers, Journeys,
+  Sakura front, Autumn leaves, Railways, Japan at night.
 - Every page holds a departure board of the chapters in a rail; pointing at a row shows that
   chapter's particle scene on a live stage, clicking opens it. This scales to ten chapters.
 
@@ -55,7 +55,7 @@ Hikari Atlas takes it to Japan with its own data, renders and code.
 
 - Name: Hikari Atlas · 光の地図. The 光 glyph is the mark (loading screen, header).
 - Each chapter keeps its kanji name and its own light: amber quakes, aqua tsunami, ice typhoons,
-  lava red, red Fuji, river blue, pink sakura, autumn crimson, line-colour railways, night lavender.
+  lava red, red Fuji, river blue, pink sakura, autumn crimson, line-colour railways, night lavender, journey lime.
 - Voice: plain, precise English; honest about method (approximations and exaggerations are stated,
   as with the tsunami source model and the ×2 depth of the 3D plates).
 - Credit to Blackbody / Alistair Roberts stays.
@@ -74,7 +74,7 @@ Hikari Atlas takes it to Japan with its own data, renders and code.
 2. Black is free light: every element earns its pixels on an OLED screen.
 3. Wonder first, then the download: the animations draw visitors in, the wallpapers reward them.
 4. Every claim is cited and every approximation is stated.
-5. Japan only, with all four islands of the Northern Territories (Kunashir, Iturup, Shikotan, the Habomai islets) wherever the data covers them.
+5. Japan only, with all four islands of the Northern Territories (Kunashir, Iturup, Shikotan, the Habomai islets) wherever the data covers them. Two exceptions, framed on the Pacific: the 2011 tsunami, and the Journeys of animals that pass through Japan's waters or land, framed on the ocean they cross.
 
 ## Accessibility & Inclusion
 

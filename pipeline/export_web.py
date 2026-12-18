@@ -4,7 +4,7 @@ Coordinates are pre-projected with the same projections as the wallpapers and
 normalised to 0..1 of a 16:9 (desktop) and a 1290x2796 (phone) frame, so the
 browser only has to scale and draw.
 
-Usage: python export_web.py [quakes] [typhoons] [sakura] [trains] [rivers] [volcanoes] [momiji] [night] [--out DIR]
+Usage: python export_web.py [quakes] [typhoons] [sakura] [trains] [rivers] [volcanoes] [momiji] [night] [journeys] [--out DIR]
 With no names every dataset is exported; meta.json keeps the entries of the ones left out.
 """
 import json, os, sys, warnings
@@ -27,7 +27,7 @@ class Band:
     def __call__(self, lon, lat):
         x, y = self.P(lon, lat)
         return x, y + self.dy
-NAMES = ("quakes", "typhoons", "sakura", "trains", "rivers", "volcanoes", "momiji", "night")
+NAMES = ("quakes", "typhoons", "sakura", "trains", "rivers", "volcanoes", "momiji", "night", "journeys")
 
 
 # ---------------------------------------------------------------- earthquakes
@@ -211,6 +211,60 @@ def night(OUT):
     p0, p1 = nt.export_nightfall(OUT, 430, 932, "p", A, view=round(430 * 4 / 3))
     print("night", d0, d1, p0, p1)
     return {"d": [d0, d1], "p": [p0, p1], "date": "2025-09-23"}
+
+
+# ---------------------------------------------------------------- journeys
+def journeys(OUT):
+    """The loggerheads' satellite tracks, each point with the days since its turtle's first fix, so the
+    animation can set every turtle off together; the tracks broken where the tag fell silent or jumped,
+    as on the wallpaper. And the coasts of the North Pacific, faint behind them."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "proto"))
+    import journeys as J
+    box = (121, 251, 6, 58)                                    # the turtles' wallpaper frame
+    Pd = EquiProj(DW, DH, *box, margin=0.01)
+    Pp = Band(J.TurnProj(PW, PV, *box, margin=0.03, foot=0.12, north="left"))   # east climbs the phone; Japan clear of the counter
+    df = J.turtle_table()
+    pts, offs, turtles, days = [], [0], 0, 0
+    for k, d in df.groupby("id"):
+        if len(d) < 10:                                        # as the wallpaper: too short to be a track
+            continue
+        turtles += 1
+        lo, la, t = d.lon.values, d.lat.values, d.t.values
+        day = (t - t[0]) / np.timedelta64(1, "D")
+        f = np.linspace(0, 1, len(d))
+        days = max(days, day[-1])
+        for g in J.pieces(lo, la, t)[0]:
+            a, b = Pd(lo[g], la[g]); c, e = Pp(lo[g], la[g])
+            pts.append(np.stack([a / DW, b / DH, c / PW, e / PH, day[g], f[g]], 1))
+            offs.append(offs[-1] + len(g))
+    P = np.concatenate(pts).astype(np.float32)
+    P.tofile(f"{OUT}/journeys.f32")
+    np.array(offs, np.uint32).tofile(f"{OUT}/journeys_offsets.u32")
+    # the coasts, a point every ~0.1 degree, broken at the antimeridian
+    g = json.load(open(J.dl("ne", "land10.geojson")))
+    rings, roffs = [], [0]
+    for feat in g["features"]:
+        geom = feat["geometry"]
+        for poly in (geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]):
+            for ring in poly:
+                r = np.asarray(ring, float)
+                lo, la = r[:, 0] % 360, r[:, 1]
+                if not ((lo > box[0]) & (lo < box[1]) & (la > box[2]) & (la < box[3])).any():
+                    continue
+                for run in np.split(np.arange(len(lo)), np.where(np.abs(np.diff(lo)) > 20)[0] + 1):
+                    keep = [run[0]]
+                    for i in run[1:]:
+                        if np.hypot(lo[i] - lo[keep[-1]], la[i] - la[keep[-1]]) >= 0.1:
+                            keep.append(i)
+                    if len(keep) < 2:
+                        continue
+                    a, b = Pd(lo[keep], la[keep]); c, e = Pp(lo[keep], la[keep])
+                    rings.append(np.stack([a / DW, b / DH, c / PW, e / PH], 1))
+                    roffs.append(roffs[-1] + len(keep))
+    np.concatenate(rings).astype(np.float32).tofile(f"{OUT}/journeys_coast.f32")
+    np.array(roffs, np.uint32).tofile(f"{OUT}/journeys_coast_offsets.u32")
+    print("journeys", P.shape, "in", len(offs) - 1, "pieces,", turtles, "turtles; coast", roffs[-1], "points")
+    return {"n_points": len(P), "turtles": turtles, "days": round(float(days), 2), "fields": ["xd", "yd", "xp", "yp", "day", "along"]}
 
 
 if __name__ == "__main__":

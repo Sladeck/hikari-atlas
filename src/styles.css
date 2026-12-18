@@ -1,6 +1,6 @@
 /* Hikari Atlas
    Layout: an OLED night atlas. Pure black page; every section re-tints the interface with its own
-   light (amber quakes, aqua tsunami, ice typhoons, red Fuji, pink sakura, line-colour railways).
+   light (amber quakes, aqua tsunami, ice typhoons, red Fuji, pink sakura, line-colour railways, lime journeys).
    Section names stand vertically in Japanese (tategaki) beside a live canvas; wallpapers below.
    Mono is reserved for measurements: counters, sizes, scales. */
 :root {

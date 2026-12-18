@@ -1,8 +1,8 @@
 # Hikari Atlas · 光の地図
 
 Japan drawn only with light, from real scientific data: earthquakes, volcanoes, the 2011 tsunami,
-typhoons, Mount Fuji, the rivers, the cherry blossom front, the autumn leaves, the railways and the
-islands' own lights at night. Every image is a free OLED wallpaper:
+typhoons, Mount Fuji, the rivers, the journeys of Japan's turtles, whales and curlews, the cherry blossom
+front, the autumn leaves, the railways and the islands' own lights at night. Every image is a free OLED wallpaper:
 every unlit pixel is exactly `#000000`, so OLED screens switch it off.
 
 ## Chapters
@@ -15,6 +15,7 @@ every unlit pixel is exactly `#000000`, so OLED screens switch it off.
 | 津波 Tsunami | The 2011 Tōhoku tsunami simulated from the shallow-water equations, striking Japan's coast (the animation) and crossing the Pacific, and the marks it left on Japan's coast | 3: the Pacific, how high it reached, how far inland on the Sendai plain |
 | 台風 Typhoons | 1,951 storms tracked by JMA, 1951 to 2025, coloured by central pressure | 4: all storms, decade by decade, Vera 1959, Hagibis 2019 |
 | 川 Rivers | 42,984 river reaches from HydroRIVERS, each as bright as its average flow | 4: Japan, river systems, Kantō, Hokkaido |
+| 旅 Journeys | Where Japan's animals go, across the North Pacific: 153 loggerhead turtles' satellite tracks, 587 humpback whales known by their tails, 21 Far Eastern Curlews' GPS tracks | 7: the turtles, one turtle, the turtles' seasons, turtles in the Kuroshio, the whales' journeys, one whale, the curlews |
 | 桜 Sakura | The first-bloom front at 102 cities, 1953 to 2018, a map of how much earlier each city now blooms, Kyoto since 812, and stripes for every city | 4 |
 | 紅葉 Autumn leaves | The first red maple at 90 JMA cities, 1953 to 2025, and the ginkgo's first yellow; both now come later | 4: the leaf front, ginkgo gold, a map of how much later, stripes |
 | 鉄道 Railways | Every line in its official colour, Shinkansen in white | Tokyo, Kansai, Japan |
@@ -118,6 +119,7 @@ the two `export_*` scripts write the site's data straight into `public/data` and
 | `momiji.py` | Autumn leaf front, ginkgo, map and stripes | JMA phenology CSVs (かえで紅葉, いちょう黄葉), sakura station positions |
 | `trains.py` | Railway views | 国土数値情報 railway data |
 | `night.py` | Japan at night views, and the nightfall layers for the animation | NASA Black Marble 2016 tile D1, the rivers.py land mask |
+| `proto/journeys.py` (+ `proto/tracks.py`) | The Journeys chapter: turtle tracks, whale journeys, curlews (the first run fetches and caches `dl/gbif/`) | NMFS Turtle Tracking and Happywhale via the GBIF API, the curlew tracks via the OBIS API, Natural Earth land, the Kuroshio currents |
 | `export_web.py`, `export_particles.py` | Data for the site's animations | the renders and datasets above |
 | `publish.py` | Copies renders to `public/` and writes the previews and the chapter pages' pictures (`--cards` rewrites them all) | the renders above |
 | `og.py` | The share card `public/og.png` (Fuji in ridge lines, 1200×630) | `fuji_ridges.py` |
@@ -176,6 +178,9 @@ the providers state them, and the credit to use.
 | [国土数値情報 鉄道データ](https://nlftp.mlit.go.jp/ksj/) | Ministry of Land, Infrastructure, Transport and Tourism (国土交通省), via [paithiov909/jprailway](https://github.com/paithiov909/jprailway) | MLIT terms (CC BY 4.0 for 2020 and later, 商用可 before); jprailway CC BY 4.0 | Railways |
 | [Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/) (Suomi NPP VIIRS) | NASA Earth Observatory | NASA imagery, credit requested | Japan at night, Mountains of light |
 | [Solar position equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF) | NOAA Global Monitoring Laboratory | Public domain | Japan at night (nightfall) |
+| [NMFS Turtle Tracking](https://www.gbif.org/dataset/fcd286f9-7e0f-4584-81dd-b50e932fecc7) | NOAA NMFS, published by OBIS-SEAMAP, via GBIF.org | CC BY-NC 4.0 | Journeys (turtles) |
+| [Happywhale, Humpback whale in North Pacific Ocean](https://www.gbif.org/dataset/6cb6ab2b-b5ac-4134-9b25-574dcfcbef09) | Happywhale, published by OBIS-SEAMAP, via GBIF.org | CC BY-NC 4.0 | Journeys (whales) |
+| [Tracking of Far Eastern Curlew along the EAAF (2017-2021)](https://obis.org/dataset/8e323d59-ae6c-4b62-840e-8f6eb68e40ed) | Morrick et al. (2021), CSIRO IPT, via OBIS | CC BY-NC 4.0 | Journeys (curlews) |
 | [Natural Earth](https://www.naturalearthdata.com/) coastline | Natural Earth | Public domain | Coastlines, the land mask |
 
 Credits in the providers' own form:
@@ -208,7 +213,9 @@ Credits in the providers' own form:
   https://doi.org/10.25921/fd45-gt74. Mori, N., Takahashi, T., and The
   2011 Tohoku Earthquake Tsunami Joint Survey Group (2012), Nationwide survey of the 2011 Tohoku
   earthquake tsunami, *Coastal Engineering Journal* 54(1): 1-27,
-  https://doi.org/10.1142/S0578563412500015.
+  https://doi.org/10.1142/S0578563412500015. Morrick, Z. N., Lilleyman, A., Fuller, R. A., et al.
+  (2021), Differential population trends align with migratory connectivity in an endangered
+  shorebird, *Conservation Science and Practice*, https://doi.org/10.1111/csp2.594.
 
 None of the providers has evaluated or endorsed these images. The tsunami starts from an idealised
 seafloor uplift, not the published rupture model, so its wave heights are approximate.

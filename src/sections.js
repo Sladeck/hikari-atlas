@@ -499,6 +499,57 @@ const CHAPTERS = [
       ['OpenStreetMap contributors (ODbL), Geofabrik extract of Japan', 'https://download.geofabrik.de/asia/japan/index.html'],
     ],
   },
+  {
+    id: 'journeys',
+    code: 'JN',
+    kind: { jp: '生き物', en: 'Wildlife' },
+    record: '153 turtles',
+    scene: { file: 'turtles', title: 'The journeys of the loggerheads', line: 'The satellite tracks of 153 loggerhead turtles, most of them tagged off Japan, across the North Pacific as far as Baja California.' },
+    still: 'turtles',
+    short: 'Journeys',
+    kanji: '旅',
+    kana: 'たび',
+    title: 'Journeys',
+    accent: '#c9f27a',
+    anim: 'journeys',
+    lede:
+      'Where Japan\'s animals go. Loggerhead turtles followed by satellite, humpback whales known by the pattern under their tails, and Far Eastern Curlews carrying GPS tags between Australia and the Russian Far East. Like the tsunami, the chapter leaves Japan, because the journeys do: the frame is the ocean, with the coasts drawn faintly behind the paths.',
+    facts: [
+      ['153', 'loggerhead turtles'],
+      ['587', 'humpback whales'],
+      ['8,269 km', 'one curlew, nonstop'],
+    ],
+    scale: { label: 'Along each track', from: 'tagged', to: 'last fix', stops: ['#40ff99', '#ffcc4d'] },
+    // the wallpapers' tabs on the chapter page: those that show the same thing share one
+    groups: [
+      { id: 'turtles', en: 'Loggerhead turtles', jp: 'アカウミガメ', files: ['turtles', 'turtle_one', 'turtle_seasons', 'turtle_current'] },
+      { id: 'whales', en: 'Humpback whales', jp: 'ザトウクジラ', files: ['whales', 'whale_one'] },
+      { id: 'curlews', en: 'Far Eastern Curlews', jp: 'ホウロクシギ', files: ['curlews'] },
+    ],
+    wallpapers: [
+      { file: 'turtles', jp: '海亀', en: 'The loggerhead turtles', note: 'The satellite tracks of 153 loggerheads from 1997 to 2013, each running from green where it was tagged to gold at its last fix. 120 were tagged off Japan, 29 in the open Pacific east of the date line and 2 off Baja California. Together they span the ocean, from Okinawa to the coast of Baja California.' },
+      { file: 'turtle_one', jp: '一匹の海亀', en: 'One loggerhead turtle', note: 'The turtle followed longest of those tagged off Japan: 861 days, from July 2011 off Ibaraki to November 2013, about 19,500 km between its 591 positions. It went east past the date line and came back west, its last fix about 1,100 km east of Tōhoku, bright over the faint tracks of the others.' },
+      { file: 'turtle_seasons', jp: '海亀の四季', en: 'The turtles\' seasons', note: 'The same tracks, each position coloured by its month: blue in winter, green in spring, gold in summer, red in autumn. On average the turtles are furthest south in March, at 33.3°N, and furthest north in September, at 41.6°N.' },
+      { file: 'turtle_current', jp: '黒潮の海亀', en: 'Turtles in the black current', note: 'The 120 tracks that pass through the seas off Japan (109 in the closer phone frame), in gold, over the Kuroshio\'s surface currents in blue. The currents are those of one day, 1 October 2025, from the Rivers chapter: a picture of the place, not of the days the turtles swam.' },
+      { file: 'whales', jp: '鯨の旅', en: 'The whales\' journeys', note: '587 humpbacks photographed around Japan since 1987, each known by the pattern under its tail. 144 of them were photographed again at least 150 km away: 192 journeys, each an arc from one sighting to the next, blue going north, amber going south. Nearly all the sightings off Okinawa and Ogasawara fall between January and April; the arcs reach Kamchatka, Alaska, Hawaii and the Philippines. An arc means seen here, later seen there, not the path the whale swam.' },
+      { file: 'whale_one', jp: '一頭の鯨', en: 'One whale, Exited', note: 'A humpback called Exited, seen on 9 days from 2001 to 2019: off the Babuyan Islands of the Philippines, in summer off Kamchatka, in winter off Okinawa and last off Amami. At least 12,718 km between the places it was seen, over the faint arcs of the others.' },
+      { file: 'curlews', jp: '大杓鷸', en: 'The Far Eastern Curlew', note: 'The GPS tracks of 21 Far Eastern Curlews from 2017 to 2021, between Australia and the Russian Far East, blue flying north, amber flying south. They cross the sea without stopping: one left Victoria on 14 March 2020 and was over the sea off southern Kyushu five days later, 8,269 km on, before going on to Korea. Five of the birds landed in Japan.' },
+    ],
+    method: [
+      ['Turtles', 'NOAA NMFS Turtle Tracking via GBIF: satellite positions of loggerheads from 1997 to 2013 (ten olive ridleys in the same dataset are left out, and turtles with fewer than 10 positions). A track is broken where the tag fell silent for more than 5 days or jumped more than 300 km.'],
+      ['Whales', 'Happywhale via GBIF: humpbacks identified by photographs of the underside of their tails. Every whale seen between 24 and 46°N and 122 and 150°E, then all of its sightings. Arcs join consecutive sightings of the same whale at least 150 km apart, bowed to the right of travel, so a journey out and a journey back draw two curves.'],
+      ['Curlews', 'GPS tags fitted in Australia, via OBIS, from Morrick et al. (2021). Position errors, a fix far from both its neighbours that is reached or left faster than 150 km/h, are removed. Each fix is coloured by whether the bird was heading north or south, from the twelfth fix before it to the twelfth after.'],
+      ['Frame', 'The North Pacific in an equirectangular view that runs across the date line, so the tracks are not cut. On the phone the ocean is turned a quarter, east up the screen, so a journey across it climbs the screen; the curlews, which fly north and south, are turned on the desktop instead, and the turtles in the Kuroshio keep north up. The coasts are Natural Earth 10 m land, dimmed.'],
+      ['Animation', 'Every turtle sets off at once: each track is replayed from its own first fix, so the counter is the days since tagging, not a date. The longest track runs for 861 days.'],
+    ],
+    sources: [
+      ['NMFS Turtle Tracking, OBIS-SEAMAP via GBIF.org (CC BY-NC 4.0)', 'https://www.gbif.org/dataset/fcd286f9-7e0f-4584-81dd-b50e932fecc7'],
+      ['Happywhale, Humpback whale in North Pacific Ocean, OBIS-SEAMAP via GBIF.org (CC BY-NC 4.0)', 'https://www.gbif.org/dataset/6cb6ab2b-b5ac-4134-9b25-574dcfcbef09'],
+      ['Morrick et al. (2021), Tracking of Far Eastern Curlew along the East Asian-Australasian Flyway, via OBIS (CC BY-NC 4.0)', 'https://obis.org/dataset/8e323d59-ae6c-4b62-840e-8f6eb68e40ed'],
+      ['NOAA CoastWatch, sea surface height and geostrophic currents (nesdisSSH1day)', 'https://coastwatch.pfeg.noaa.gov/erddap/info/nesdisSSH1day/index.html'],
+      ['Natural Earth 10 m land', 'https://www.naturalearthdata.com/'],
+    ],
+  },
 ]
 
 // The subjects, in board order, each with its chapters as stops (by id). code is the subject's line
@@ -506,7 +557,7 @@ const CHAPTERS = [
 export const SUBJECTS = [
   { id: 'mountains', code: 'MT', kanji: '山', name: { en: 'Mountains', ja: '山' }, chapters: ['fuji', 'volcanoes'] },
   { id: 'quakes', code: 'EQ', kanji: '地震', name: { en: 'Earthquakes', ja: '地震' }, chapters: ['earthquakes', 'tsunami'] },
-  { id: 'water', code: 'WS', kanji: '水', name: { en: 'Water and sky', ja: '水と空' }, chapters: ['rivers', 'typhoons'] },
+  { id: 'water', code: 'WS', kanji: '水', name: { en: 'Water and sky', ja: '水と空' }, chapters: ['rivers', 'typhoons', 'journeys'] },
   { id: 'seasons', code: 'SE', kanji: '季節', name: { en: 'Seasons', ja: '季節' }, chapters: ['sakura', 'momiji'] },
   { id: 'life', code: 'LF', kanji: '暮らし', name: { en: 'Life', ja: '暮らし' }, chapters: ['night', 'railways'] },
 ]
